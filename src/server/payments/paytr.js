@@ -15,6 +15,8 @@ export const paytrConfig = (env = process.env) => ({
   callbackUrl: String(env.PAYTR_CALLBACK_URL || ""),
   liveApproved: String(env.PAYTR_LIVE_APPROVED || "") === "1",
   liveRuntimeVerified: String(env.PAYTR_LIVE_RUNTIME_VERIFIED || "") === "1",
+  tokenEncryptionConfigured: Boolean(String(env.PAYTR_TOKEN_ENCRYPTION_KEY || "").trim()),
+  tokenKeyVersion: String(env.PAYTR_TOKEN_ENCRYPTION_KEY_VERSION || "v1").trim() || "v1",
 });
 
 function isLoopbackHost(hostname) {
@@ -79,6 +81,8 @@ export function paytrRuntime(env = process.env) {
     liveApproved: c.liveApproved,
     liveRuntimeVerified: c.liveRuntimeVerified,
     returnUrlsConfigured,
+    tokenEncryptionConfigured: c.tokenEncryptionConfigured,
+    tokenKeyVersion: c.tokenKeyVersion,
   };
 }
 

@@ -11,11 +11,11 @@ import { createDisposableDatabase } from "./disposable-test-db.mjs";
 import { createStudentCommerceOrder } from "../src/server/domain/student-commerce.js";
 
 const root = process.cwd();
-const integration = path.resolve(root, "..", "integration");
-const envPath = path.join(integration, ".env.local");
-assert.ok(fs.existsSync(envPath), "SOURCE_ENV_MISSING");
-const env = Object.fromEntries(fs.readFileSync(envPath, "utf8").split(/\r?\n/u).filter((line) => /^[A-Z][A-Z0-9_]*=/u.test(line)).map((line) => { const index = line.indexOf("="); return [line.slice(0, index), line.slice(index + 1)]; }));
-assert.ok(env.DATABASE_URL && env.BETTER_AUTH_SECRET, "SAFE_FIXTURE_ENV_MISSING");
+const env = {
+  DATABASE_URL: process.env.TEST_DATABASE_URL || process.env.DATABASE_URL,
+  BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET || "r412-family-cart-disposable-secret-32bytes",
+};
+assert.ok(env.DATABASE_URL, "DISPOSABLE_DATABASE_URL_MISSING");
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "fixoku-family-cart-0037-"));
 fs.mkdirSync(path.join(temp, "meta"), { recursive: true });
@@ -44,7 +44,7 @@ const login = async (email) => {
 };
 
 try {
-  fixture = await createDisposableDatabase(env.DATABASE_URL, { migrationsFolder: temp });
+  fixture = await createDisposableDatabase(env.DATABASE_URL, { migrationsFolder: temp, testFixtureCompatibility: true });
   const pool = fixture.pool;
   const c = await pool.connect();
   const platform = {};

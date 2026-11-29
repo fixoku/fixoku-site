@@ -216,6 +216,14 @@ function betterAuthApi() {
           import('./api/admin/students.js').then(({ default: handler }) => handler(request, response)).catch(next)
           return
         }
+        if (request.url?.startsWith('/api/admin/student-profile-photo')) {
+          import('./api/admin/student-profile-photo.js').then(({ default: handler }) => handler(request, response)).catch(next)
+          return
+        }
+        if (request.url?.startsWith('/api/admin/trainer-profile-photo')) {
+          import('./api/admin/trainer-profile-photo.js').then(({ default: handler }) => handler(request, response)).catch(next)
+          return
+        }
         if (request.url === '/api/admin/payments' || request.url?.startsWith('/api/admin/payments?')) {
           import('./api/admin/payments.js').then(({ default: handler }) => handler(request, response)).catch(next)
           return

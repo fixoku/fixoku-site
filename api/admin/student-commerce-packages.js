@@ -5,6 +5,7 @@ import { UUID_PATTERN, normalizeCurrency } from "../../src/server/domain/commerc
 import { validateEducationSegment, EDUCATION_STAGE_GRADES } from "../../src/server/domain/student-segment.js";
 import { publishPackageVersionsAtomically } from "../../src/server/domain/package-version.js";
 import { snapshotComponentPricing, restoreComponentPricing } from "../../src/server/domain/package-component-pricing.js";
+import { synchronizeStudentTrainingDefinitions } from "../../src/server/domain/student-package-entitlements.js";
 
 const json = (res, status, body) => { res.statusCode = status; res.setHeader("Content-Type", "application/json; charset=utf-8"); res.setHeader("Cache-Control", "no-store"); res.end(JSON.stringify(body)); };
 const headers = (req) => new Headers(Object.entries(req.headers || {}).map(([key, value]) => [key, String(value)]));
@@ -50,6 +51,11 @@ const PUBLICATION_CONDITION_TEXT = Object.freeze({
   COMPONENT_PRICING_ARITHMETIC_INVALID: "Bileşen fiyatında brüt, indirim, net veya KDV aritmetiği tutarsız.",
   COMPONENT_PRICING_REVIEW_REQUIRED: "Yeni bileşen için Owner fiyat düzenlemesi gerekli; işlem geri alındı.",
   COMPONENT_PRICING_MAPPING_AMBIGUOUS: "Tekrarlanan bileşenlerin fiyat eşlemesi belirsiz; işlem geri alındı.",
+  TRAINING_PROGRAM_CANONICAL_MAPPING_REQUIRED: "Eğitmen hizmeti için doğrulanmış eğitim programı eşleşmesi bulunamadı; yayınlama engellendi.",
+  TRAINING_PROGRAM_CANONICAL_MAPPING_UNSUPPORTED: "Eğitmen hizmetinin eğitim türü veya kademesi desteklenen kanonik eşleşmeyle uyuşmuyor.",
+  TRAINING_PROGRAM_CANONICAL_PROGRAM_MISSING: "Eğitmen hizmetinin kanonik öğrenci eğitim programı katalogda bulunamadı.",
+  TRAINING_PROGRAM_CANONICAL_MAPPING_AMBIGUOUS: "Eğitmen hizmeti birden fazla eğitim programına belirsiz eşleşiyor.",
+  TRAINING_SERVICE_METADATA_INVALID: "Eğitmen hizmetinin kademe ve hizmet bilgisi eksik veya geçersiz.",
 });
 
 function publicationGateResponse(error) {
@@ -67,7 +73,7 @@ function publicationGateResponse(error) {
 
 function isPublicationGateError(error) {
   const code = String(error?.code || "");
-  return code === "FORBIDDEN" || code === "PACKAGE_PERMISSION_REQUIRED" || code === "AUTHENTICATED_ACTOR_REQUIRED" || code.startsWith("AUDIT_") || code.startsWith("CORE001_") || code.startsWith("PACKAGE_") || code.startsWith("ACTIVE_") || code.startsWith("COMPONENT_");
+  return code === "FORBIDDEN" || code === "PACKAGE_PERMISSION_REQUIRED" || code === "AUTHENTICATED_ACTOR_REQUIRED" || code.startsWith("AUDIT_") || code.startsWith("CORE001_") || code.startsWith("PACKAGE_") || code.startsWith("ACTIVE_") || code.startsWith("COMPONENT_") || code.startsWith("TRAINING_");
 }
 
 export function packageFields(input) {
@@ -124,12 +130,13 @@ async function readCatalog(client) {
   return { packages: [...map.values()], products };
 }
 
-async function replaceComponents(client, versionId, products) {
+async function replaceComponents(client, versionId, products, educationStage) {
   await client.query("update package_components set is_active=false where package_version_id=$1 and component_type in ('PHYSICAL_PRODUCT','DIGITAL_ACCESS','TRAINER_SERVICE')", [versionId]);
   for (const product of products) {
     const componentType = product.productType === "PHYSICAL" ? "PHYSICAL_PRODUCT" : product.productType === "SOFTWARE" || product.productType === "DIGITAL" ? "DIGITAL_ACCESS" : "TRAINER_SERVICE";
-    await client.query("insert into package_components(package_version_id,component_type,reference_id,physical_product_id,title_snapshot,display_label,is_active,quantity,display_order,metadata_json) values($1,$2,$3,$4,$5,$6,true,$7,$8,$9)", [versionId, componentType, componentType === "PHYSICAL_PRODUCT" ? product.id : null, componentType === "PHYSICAL_PRODUCT" ? product.id : null, product.title, product.title, product.quantity, product.displayOrder, JSON.stringify({ sku: product.sku, fulfillmentType: product.productType })]);
+    await client.query("insert into package_components(package_version_id,component_type,reference_id,physical_product_id,title_snapshot,display_label,is_active,quantity,display_order,metadata_json) values($1,$2,$3,$4,$5,$6,true,$7,$8,$9)", [versionId, componentType, product.id, componentType === "PHYSICAL_PRODUCT" ? product.id : null, product.title, product.title, product.quantity, product.displayOrder, JSON.stringify({ sku: product.sku, fulfillmentType: product.productType, r6ProductType: product.r6ProductType })]);
   }
+  await synchronizeStudentTrainingDefinitions(client, versionId, educationStage);
 }
 
 export async function replaceStructuredComponents(client, versionId, components, educationStage = null) {
@@ -206,6 +213,7 @@ export async function replaceStructuredComponents(client, versionId, components,
   if (unusedTextIds.length) await client.query("delete from package_components where package_version_id=$1 and id=any($2::uuid[])", [versionId, unusedTextIds]);
   if (existing.length) await client.query("update package_components set is_active=false where package_version_id=$1 and not (id=any($2::uuid[]))", [versionId, [...used]]);
   await restoreComponentPricing(client, versionId, priorPricing);
+  await synchronizeStudentTrainingDefinitions(client, versionId, educationStage);
 }
 
 // Published versions are immutable. Resolve an editable draft while holding
@@ -222,6 +230,7 @@ export async function resolveEditableStudentVersion(client, packageId, requested
   const nextVersion = Number((await client.query("select coalesce(max(version_number),0)+1 as version from package_versions where package_id=$1", [packageId])).rows[0].version);
   const draft = (await client.query("insert into package_versions(package_id,version_number,title,description,short_description,features_json,sku,invoice_product_code,invoice_product_name,invoice_description,unit,vat_rate_bps,price_net_minor,price_gross_minor,price_minor,currency,purchase_enabled,status) select package_id,$2,title,description,short_description,features_json,sku,invoice_product_code,invoice_product_name,invoice_description,unit,vat_rate_bps,price_net_minor,price_gross_minor,price_minor,currency,false,'DRAFT' from package_versions where id=$1 returning *", [requested.id, nextVersion])).rows[0];
   await client.query("insert into package_components(package_version_id,component_type,reference_id,physical_product_id,title_snapshot,display_label,is_active,quantity,display_order,metadata_json) select $1,component_type,reference_id,physical_product_id,title_snapshot,display_label,is_active,quantity,display_order,metadata_json from package_components where package_version_id=$2", [draft.id, requested.id]);
+  await client.query("insert into package_entitlement_definitions(package_version_id,training_program_id,delivery_mode) select $1,training_program_id,delivery_mode from package_entitlement_definitions where package_version_id=$2", [draft.id, requested.id]);
   await restoreComponentPricing(client, draft.id, await snapshotComponentPricing(client, requested.id));
   return { version: draft, draftCreated: true, previousVersionId: requested.id };
 }
@@ -240,8 +249,14 @@ export default async function handler(req, res) {
       await client.query("begin");
       const target = (await client.query("select pv.id as version_id,pv.package_id,p.slug,p.audience,p.catalog_scope as \"catalogScope\",pv.version_number,coalesce(pv.price_gross_minor,pv.price_minor) as price_minor,pv.currency from package_versions pv join packages p on p.id=pv.package_id where pv.id=$1 and p.audience='STUDENT' and p.catalog_scope='STUDENT_COMMERCE'", [input.versionId])).rows[0];
       if (!target) throw bad("PACKAGE_VERSION_NOT_FOUND", 404);
-      const result = await publishPackageVersionsAtomically(client, { targets: [target], principal });
-      await client.query("commit"); return json(res, 200, result);
+      try {
+        const result = await publishPackageVersionsAtomically(client, { targets: [target], principal });
+        await client.query("commit"); return json(res, 200, result);
+      } catch (publicationError) {
+        if (!isPublicationGateError(publicationError)) throw publicationError;
+        await client.query("rollback");
+        return json(res, 409, publicationGateResponse(publicationError));
+      }
     }
     if (req.method === "POST" && action === "retire") {
       if (!UUID_PATTERN.test(String(input.versionId || ""))) throw bad("PACKAGE_VERSION_ID_INVALID");
@@ -265,6 +280,7 @@ export default async function handler(req, res) {
       const next = Number(source.version_number) + 1;
       const draft = (await client.query("insert into package_versions(package_id,version_number,title,description,short_description,features_json,sku,invoice_product_code,invoice_product_name,invoice_description,unit,vat_rate_bps,price_net_minor,price_gross_minor,price_minor,currency,purchase_enabled,status) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,false,'DRAFT') returning id", [input.packageId, next, source.title, source.description, source.short_description, source.features_json, source.sku, source.invoice_product_code, source.invoice_product_name, source.invoice_description, source.unit, source.vat_rate_bps, source.price_net_minor, source.price_gross_minor, source.price_minor, source.currency])).rows[0];
       await client.query("insert into package_components(package_version_id,component_type,reference_id,physical_product_id,title_snapshot,display_label,is_active,quantity,display_order,metadata_json) select $1,component_type,reference_id,physical_product_id,title_snapshot,display_label,is_active,quantity,display_order,metadata_json from package_components where package_version_id=$2 and is_active=true", [draft.id, source.id]);
+      await client.query("insert into package_entitlement_definitions(package_version_id,training_program_id,delivery_mode) select $1,training_program_id,delivery_mode from package_entitlement_definitions where package_version_id=$2", [draft.id, source.id]);
       await restoreComponentPricing(client, draft.id, await snapshotComponentPricing(client, source.id));
       await client.query("commit"); return json(res, 201, { packageVersionId: draft.id });
     }
@@ -318,7 +334,7 @@ export default async function handler(req, res) {
     if (req.method === "POST") {
       const pkg = (await client.query("insert into packages(slug,audience,catalog_scope,education_stage,eligible_grades_json,display_order,status,physical_product,shipping_policy,shipping_price_minor) values($1,'STUDENT','STUDENT_COMMERCE',$2::education_stage,$3,$4,'DRAFT',$5,$6,$7) returning id", [fields.slug, fields.educationStage, JSON.stringify(fields.eligibleGrades), fields.displayOrder, requiresShipping, shippingFeeMinor > 0 ? "FIXED_PRICE" : "FREE", shippingFeeMinor])).rows[0];
       const version = (await client.query("insert into package_versions(package_id,version_number,title,description,short_description,features_json,price_minor,currency,purchase_enabled,status) values($1,1,$2,$3,$4,$5,$6,$7,false,'DRAFT') returning id", [pkg.id, fields.title, fields.description, fields.subtitle, JSON.stringify(fields.features), fields.priceMinor, fields.currency])).rows[0];
-      await replaceComponents(client, version.id, products); await client.query("commit"); return json(res, 201, { packageId: pkg.id, packageVersionId: version.id });
+      await replaceComponents(client, version.id, products, fields.educationStage); await client.query("commit"); return json(res, 201, { packageId: pkg.id, packageVersionId: version.id });
     }
     if (!UUID_PATTERN.test(String(input.packageId || "")) || !UUID_PATTERN.test(String(input.versionId || ""))) throw bad("PACKAGE_ID_INVALID");
     const requestedStatus = (await client.query("select status from package_versions where id=$1 and package_id=$2", [input.versionId, input.packageId])).rows[0]?.status;
@@ -336,7 +352,7 @@ export default async function handler(req, res) {
     await client.query("update packages set icon_reference=$1 where id=$2 and audience='STUDENT' and catalog_scope='STUDENT_COMMERCE'", [coverReference || null, input.packageId]);
     await client.query("update package_versions set title=$1,short_description=$2,description=$3,features_json=$4,price_gross_minor=$5,price_minor=$5,currency=$6,purchase_enabled=false,updated_at=now() where id=$7", [fields.title, fields.subtitle, fields.description, JSON.stringify(fields.features), fields.priceMinor, fields.currency, version.id]);
     if (Array.isArray(input.components)) await replaceStructuredComponents(client, version.id, input.components, fields.educationStage);
-    else await replaceComponents(client, version.id, products);
+    else await replaceComponents(client, version.id, products, fields.educationStage);
     const saved = { saved: true, packageVersionId: version.id, draftCreated: editable.draftCreated, previousPackageVersionId: editable.previousVersionId, published: false };
     if (fields.publicWebVisible === true) {
       // Save the draft first, then attempt publication behind a savepoint. A
@@ -359,5 +375,5 @@ export default async function handler(req, res) {
       }
     }
     await client.query("commit"); return json(res, 200, saved);
-  } catch (error) { try { await client.query("rollback"); } catch { /* preserve */ } return json(res, error.status || (error.code === "23505" ? 409 : 400), { error: error.code === "23505" ? "SLUG_ALREADY_EXISTS" : error.code || error.message || "STUDENT_PACKAGE_MUTATION_FAILED" }); } finally { client.release(); await pool.end(); }
+  } catch (error) { try { await client.query("rollback"); } catch { /* preserve */ } const code = error.code === "23505" ? "SLUG_ALREADY_EXISTS" : error.code || error.message || "STUDENT_PACKAGE_MUTATION_FAILED"; return json(res, error.status || (error.code === "23505" ? 409 : 400), { error: code, message: PUBLICATION_CONDITION_TEXT[code] || error.message || "Paket işlemi tamamlanamadı." }); } finally { client.release(); await pool.end(); }
 }

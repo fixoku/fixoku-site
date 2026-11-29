@@ -232,8 +232,15 @@ export async function createTrainerOrder(client, principal, input, { manageTrans
     }
     const order = insertedOrder;
     if (paymentMethod === "PAYTR") {
-      try { await ensurePaytrPaymentAttempt(client, { orderKind: "TRAINER_PACKAGE_ORDER", orderId: order.id, amountMinor: order.total_minor, currency: order.currency, environment: paytrRuntime().liveReady ? "LIVE" : "TEST" }); }
-      catch (cause) { if (cause?.code !== "42P01" || process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production") throw cause; }
+      await client.query("savepoint optional_paytr_attempt");
+      try {
+        await ensurePaytrPaymentAttempt(client, { orderKind: "TRAINER_PACKAGE_ORDER", orderId: order.id, amountMinor: order.total_minor, currency: order.currency, environment: paytrRuntime().liveReady ? "LIVE" : "TEST" });
+        await client.query("release savepoint optional_paytr_attempt");
+      } catch (cause) {
+        await client.query("rollback to savepoint optional_paytr_attempt");
+        await client.query("release savepoint optional_paytr_attempt");
+        if (cause?.code !== "42P01" || process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production") throw cause;
+      }
     }
     for (const item of snapshots) {
       const invoiceDescription = item.offerLine ? `${item.row.invoice_description || item.row.description || item.row.title}

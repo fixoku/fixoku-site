@@ -8,6 +8,7 @@ type Student = {
   studentProfileId: string;
   studentUserId: string;
   hasPhoto?: boolean;
+  updatedAt?: string | null;
   name: string;
   email: string;
   educationStage: string | null;
@@ -867,6 +868,7 @@ function StudentPhotoR411({student}:{
     studentProfileId:string;
     name:string;
     hasPhoto?:boolean;
+    updatedAt?:string|null;
   }
 }) {
   const initials=String(student.name||"")
@@ -886,7 +888,7 @@ function StudentPhotoR411({student}:{
       {initials}
       {student.hasPhoto && (
         <img
-          src={`/api/admin/student-profile-photo?studentProfileId=${encodeURIComponent(student.studentProfileId)}`}
+          src={`/api/admin/student-profile-photo?studentProfileId=${encodeURIComponent(student.studentProfileId)}&v=${encodeURIComponent(student.updatedAt || "1")}`}
           alt={`${student.name} profil fotoğrafı`}
           loading="lazy"
           referrerPolicy="no-referrer"

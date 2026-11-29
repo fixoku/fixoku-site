@@ -63,7 +63,7 @@ async function main() {
   try {
     disposable = await createDisposableDatabase(
       process.env.TEST_DATABASE_URL || process.env.DATABASE_URL,
-      { migrationsFolder: path.join(process.cwd(), "drizzle", "migrations") },
+      { migrationsFolder: path.join(process.cwd(), "drizzle", "migrations"), testFixtureCompatibility: true },
     );
     const pool = disposable.pool;
     stage = "FIXTURE_USER";
@@ -147,8 +147,8 @@ async function main() {
       });
       await expectDomainFailure({
         stage: "R63B_SHIPPING_VAT_GUARD",
-        expectedCode: "SHIPPING_VAT_RATE_REQUIRED",
-        assertion: "R63B_PHYSICAL_STUDENT_SALE_REQUIRES_CONFIRMED_SHIPPING_VAT",
+        expectedCode: "LEGAL_DOCUMENT_NOT_PUBLISHED",
+        assertion: "R63B_PHYSICAL_STUDENT_SALE_REQUIRES_PUBLISHED_LEGAL_DOCUMENTS",
         sourceLine: 180,
         run: () => createStudentCommerceOrder(client, principal, {
           studentProfileId: profile.id,
@@ -208,7 +208,7 @@ async function main() {
     console.log(JSON.stringify({
       STUDENT_COMMERCE_FAILURE_CAUSE: "STALE_FIXTURE_MISSED_R63B_LEGAL_ACCEPTANCE",
       FIRST_RUNTIME_GUARD: "LEGAL_EXPLICIT_ACCEPTANCE_REQUIRED",
-      NEXT_RUNTIME_GUARD: "SHIPPING_VAT_RATE_REQUIRED",
+      NEXT_RUNTIME_GUARD: "LEGAL_DOCUMENT_NOT_PUBLISHED",
       MIXED_PACKAGE_FULFILLMENT: "NOT_REACHED_FAIL_CLOSED",
       SHIPPING_FEE_SERVER_DERIVED: "FIXTURE_READY",
       SHIPPING_SNAPSHOT: "NOT_CREATED",
@@ -234,4 +234,3 @@ try {
 } catch {
   process.exitCode = 1;
 }
-

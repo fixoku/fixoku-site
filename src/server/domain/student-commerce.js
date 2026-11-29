@@ -9,6 +9,7 @@ import { shippingForStudentCartItems } from "./book-shipping.js";
 import { allocatePackageGross } from "./package-price-allocation.js";
 import { queueRolePanelNotifications } from "./panel-notifications.js";
 import { ensurePaytrPaymentAttempt, paytrRuntime } from "../payments/paytr.js";
+import { validateStudentTrainingDefinitions } from "./student-package-entitlements.js";
 
 function error(code, status = 400) { return Object.assign(new Error(code), { code, status }); }
 const parseJson = (value, yedek) => {
@@ -60,8 +61,12 @@ export async function readEligibleStudentCommerceVersion(client, principal, pack
   if (!components.length) throw error("PACKAGE_PRODUCTS_REQUIRED", 409);
   const trainerServiceRequired = rows.some((row) => row.componentType === "TRAINER_SERVICE");
   const trainingDefinitions = parseJson(first.entitlementDefinitionsJson, []);
-  if (trainerServiceRequired && (!Array.isArray(trainingDefinitions) || !trainingDefinitions.some((definition) => ["TRAINER_LED", "HYBRID"].includes(String(definition.deliveryMode || "").toUpperCase())))) {
-    throw error("TRAINER_SERVICE_DELIVERY_NOT_CONFIGURED", 409);
+  if (trainerServiceRequired) {
+    const trainingValidation = await validateStudentTrainingDefinitions(client, packageVersionId, segment.educationStage);
+    if (trainingValidation.problems.length) throw error("TRAINING_PROGRAM_CANONICAL_MAPPING_REQUIRED", 409);
+    if (!Array.isArray(trainingDefinitions) || !trainingDefinitions.some((definition) => ["TRAINER_LED", "HYBRID"].includes(String(definition.deliveryMode || "").toUpperCase()))) throw error("TRAINER_SERVICE_DELIVERY_NOT_CONFIGURED", 409);
+  } else if (Array.isArray(trainingDefinitions) && trainingDefinitions.length) {
+    throw error("TRAINING_PROGRAM_DEFINITION_OBSOLETE", 409);
   }
   const requiresShipping = components.some((item) => item.productType === "PHYSICAL");
   // Shipping is a cart-level charge. Keep item cards free of per-package freight.
@@ -297,8 +302,15 @@ export async function createStudentCommerceOrder(client, principal, input, { man
     await client.query("insert into platform_audit_events(actor_user_id,action,subject_type,subject_id,result,correlation_id,metadata_json) values($1,'student.commerce.legal.accepted','order',$2,'SUCCESS',$3,$4)", [principal.user.id, order.id, crypto.randomUUID(), JSON.stringify(legalEvidence)]);
     const paymentIntent = (await client.query("insert into payment_intents(order_id,status,provider,amount_minor,currency,idempotency_key) values($1,'CREATED',null,$2,$3,$4) returning *", [order.id, order.total_minor, order.currency, `PAYMENT_INTENT:${order.id}`])).rows[0];
     if (paymentMethod === "PAYTR") {
-      try { await ensurePaytrPaymentAttempt(client, { orderKind: "STUDENT_ORDER", orderId: order.id, amountMinor: order.total_minor, currency: order.currency, environment: paytrRuntime().liveReady ? "LIVE" : "TEST" }); }
-      catch (cause) { if (cause?.code !== "42P01" || process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production") throw cause; }
+      await client.query("savepoint optional_paytr_attempt");
+      try {
+        await ensurePaytrPaymentAttempt(client, { orderKind: "STUDENT_ORDER", orderId: order.id, amountMinor: order.total_minor, currency: order.currency, environment: paytrRuntime().liveReady ? "LIVE" : "TEST" });
+        await client.query("release savepoint optional_paytr_attempt");
+      } catch (cause) {
+        await client.query("rollback to savepoint optional_paytr_attempt");
+        await client.query("release savepoint optional_paytr_attempt");
+        if (cause?.code !== "42P01" || process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production") throw cause;
+      }
     }
     if (accountMode) {
       await client.query("delete from student_cart_items where buyer_user_id=$1 and beneficiary_student_profile_id is null and beneficiary_child_profile_id is null", [principal.user.id]);

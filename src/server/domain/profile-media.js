@@ -8,6 +8,14 @@ import { createSignedUploadUrl, createSignedReadUrl, getDigitalStorageConfig, re
 const MIME_EXTENSIONS = Object.freeze({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" });
 const MAX_BYTES = 2 * 1024 * 1024;
 
+function hasImageSignature(buffer, mime) {
+  if (!buffer || !buffer.length) return false;
+  if (mime === "image/jpeg") return buffer.length >= 3 && buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+  if (mime === "image/png") return buffer.length >= 8 && Buffer.from(buffer.subarray(0, 8)).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  if (mime === "image/webp") return buffer.length >= 12 && buffer.toString("ascii", 0, 4) === "RIFF" && buffer.toString("ascii", 8, 12) === "WEBP";
+  return false;
+}
+
 /** Profile media is private by default. A local root is an explicit test/dev adapter. */
 export function getProfileMediaConfig(env = globalThis.process?.env || {}) {
   // FIXOKU_R23_PHOTO_SAVE: guarded, local-only fallback without Vite restart.
@@ -33,7 +41,7 @@ export function parsePhotoDataUrl(value) {
   const match = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/u.exec(String(value || ""));
   if (!match) return null;
   const buffer = globalThis.Buffer.from(match[2], "base64");
-  if (!buffer.length || buffer.length > MAX_BYTES) return null;
+  if (!buffer.length || buffer.length > MAX_BYTES || !hasImageSignature(buffer, match[1])) return null;
   return { mime: match[1], buffer };
 }
 
@@ -90,21 +98,26 @@ export async function readProfilePhoto(config, key) {
     } finally {
       reader.releaseLock();
     }
-    return {buffer:Buffer.concat(chunks),mime};
+    const buffer = Buffer.concat(chunks);
+    if (!hasImageSignature(buffer, mime)) return null;
+    return {buffer,mime};
   }
   if (config.provider !== "LOCAL") return null;
   const target = resolvePrivateStoragePath(config.root, key);
   if (!target) return null;
   try {
     const buffer = await fs.readFile(target);
+    if (buffer.length > MAX_BYTES) return null;
     const extension = path.extname(target).slice(1).toLowerCase();
     const mime = Object.entries(MIME_EXTENSIONS).find(([, ext]) => ext === extension)?.[0] || "application/octet-stream";
+    if (!hasImageSignature(buffer, mime)) return null;
     return { buffer, mime };
   } catch { return null; }
 }
 
 export function createProfilePhotoUrl(config, key) {
   if (!config?.enabled || !["S3", "R2"].includes(config.provider)) return null;
+  if (!/^profiles\/[a-zA-Z0-9_-]+\/[a-f0-9-]+\.(jpg|png|webp)$/u.test(String(key || ""))) return null;
   return createSignedReadUrl(config, key);
 }
 

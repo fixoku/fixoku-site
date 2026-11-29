@@ -1,6 +1,6 @@
 import pg from "../../src/server/db/guarded-pg.js";
 import { resolvePrincipal, requirePermission } from "../../src/server/auth/authorization.js";
-import { getProfileMediaConfig, readProfilePhoto } from "../../src/server/domain/profile-media.js";
+import { createProfilePhotoUrl, getProfileMediaConfig, readProfilePhoto } from "../../src/server/domain/profile-media.js";
 
 function reply(res,status) {
   res.statusCode=status;
@@ -36,9 +36,17 @@ export default async function handler(req,res) {
 
     if(!row?.photo_storage_key) return reply(res,404);
 
-    const media=await readProfilePhoto(
-      getProfileMediaConfig(),row.photo_storage_key
-    );
+    const config = getProfileMediaConfig();
+    if (config.provider === "S3" || config.provider === "R2") {
+      const signed = createProfilePhotoUrl(config, row.photo_storage_key);
+      if (!signed) return reply(res,404);
+      res.statusCode = 302;
+      res.setHeader("Location", signed);
+      res.setHeader("Cache-Control", "private, no-store");
+      res.setHeader("Referrer-Policy", "no-referrer");
+      return res.end();
+    }
+    const media=await readProfilePhoto(config,row.photo_storage_key);
 
     if(!media) return reply(res,404);
 

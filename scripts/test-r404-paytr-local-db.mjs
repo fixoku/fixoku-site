@@ -73,6 +73,11 @@ try {
   process.env.PAYTR_MERCHANT_ID = "r404-local";
   process.env.PAYTR_MERCHANT_KEY = "r404-key";
   process.env.PAYTR_MERCHANT_SALT = "r404-salt";
+  process.env.APP_ORIGIN = "http://127.0.0.1:5581";
+  process.env.BETTER_AUTH_URL = process.env.APP_ORIGIN;
+  process.env.PAYTR_OK_URL = `${process.env.APP_ORIGIN}/api/paytr/return-success`;
+  process.env.PAYTR_FAIL_URL = `${process.env.APP_ORIGIN}/api/paytr/return-failure`;
+  process.env.PAYTR_CALLBACK_URL = `${process.env.APP_ORIGIN}/api/paytr/callback`;
   process.env.FIXOKU_PAYTR_STATUS_MOCK_JSON = JSON.stringify({ status: "success", payment_amount: "1000.00", payment_total: "1350.00", currency: "TRY", test_mode: "1", taksit: "3", odeme_tipi: "KART", transaction_id: "r404-provider-tx" });
   process.env.PAYTR_TOKEN_ENCRYPTION_KEY = Buffer.from("r404-token-encryption-key-32bytes!!").toString("base64");
   process.env.FIXOKU_LOCAL_PAYTR_DEBUG = "1";

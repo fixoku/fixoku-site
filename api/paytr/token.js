@@ -12,10 +12,12 @@ export async function handlePaytrTokenRequest(req, res, { principal: injectedPri
   if (req.method !== "POST") return json(res, 405, { error: "METHOD_NOT_ALLOWED" });
   const isolation = paytrR410PreviewIsolation();
   if (isolation.applicable && !isolation.approved) return json(res,503,{error:"PAYTR_STAGING_ISOLATION_REQUIRED"});
-  if (!paytrTestSettlementAllowed() && !paytrRuntime().liveReady) return json(res,503,{error:"PAYTR_RUNTIME_NOT_APPROVED"});
+  const runtime = paytrRuntime();
+  if (!paytrTestSettlementAllowed() && !runtime.liveReady) return json(res,503,{error:"PAYTR_RUNTIME_NOT_APPROVED"});
   const principal = injectedPrincipal || await resolvePrincipal(headersOf(req)); if (!principal) return json(res, 401, { error: "UNAUTHENTICATED" });
   const denied = requirePermission(principal, "order.create"); if (denied) return json(res, denied.status, denied.body);
-  if (paytrRuntime().status !== "CONFIGURED" || !paytrRuntime().returnUrlsConfigured) return json(res, 503, { error: "PAYTR_CONFIG_REQUIRED", implementationReady: true, runtime: "CONFIG_REQUIRED" });
+  if (runtime.status !== "CONFIGURED" || !runtime.returnUrlsConfigured) return json(res, 503, { error: "PAYTR_CONFIG_REQUIRED", implementationReady: true, runtime: "CONFIG_REQUIRED" });
+  if (!runtime.tokenEncryptionConfigured) return json(res, 503, { error: "PAYTR_TOKEN_ENCRYPTION_REQUIRED", implementationReady: true, runtime: "CONFIG_REQUIRED" });
   let input; try { input = await body(req); } catch { return json(res, 400, { error: "INVALID_JSON" }); }
   if (!UUID_PATTERN.test(String(input.orderId || ""))) return json(res, 400, { error: "INVALID_ORDER_ID" });
   const pool = injectedPool || new pg.Pool({ connectionString: process.env.DATABASE_URL });

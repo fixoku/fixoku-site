@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { requirePackagePermission } from "../auth/authorization.js";
 import { assertComponentPricingIntegrity } from "./package-component-pricing.js";
+import { validateStudentTrainingDefinitions } from "./student-package-entitlements.js";
 
 const PROTECTED_FIELDS = ["title", "description", "price_minor", "currency"];
 
@@ -100,7 +101,8 @@ async function validatePublicationTargets(client, targets, lockedVersions) {
   const components = (await client.query(`
     select pc.package_version_id, pc.id, pc.component_type, pc.is_active, pc.quantity,
       coalesce(pc.physical_product_id, pc.reference_id) as product_id,
-      pp.product_type, pp.is_active as product_is_active
+      pp.product_type, pp.r6_product_type, pp.service_type, pp.service_mode,
+      pp.is_active as product_is_active
     from package_components pc
     left join physical_products pp on pp.id=coalesce(pc.physical_product_id, pc.reference_id)
     where pc.package_version_id=any($1::uuid[]) and pc.is_active=true
@@ -123,8 +125,19 @@ async function validatePublicationTargets(client, targets, lockedVersions) {
     if (!active.some((item) => item.component_type !== "TEXT_ITEM" && item.product_is_active)) errors.push({ slug: target.slug, reason: "PACKAGE_PRODUCTS_REQUIRED" });
     for (const item of active) {
       if (item.component_type === "PHYSICAL_PRODUCT" && item.product_type !== "PHYSICAL") errors.push({ slug: target.slug, reason: "COMPONENT_PRODUCT_TYPE_INVALID" });
+      if (item.r6_product_type === "TRAINING_SERVICE" && item.component_type !== "TRAINER_SERVICE") errors.push({ slug: target.slug, reason: "COMPONENT_PRODUCT_TYPE_INVALID" });
       if (item.component_type !== "TEXT_ITEM" && item.component_type !== "PHYSICAL_PRODUCT" && item.component_type !== "DIGITAL_ACCESS" && item.component_type !== "TRAINER_SERVICE") errors.push({ slug: target.slug, reason: "COMPONENT_TYPE_INVALID" });
     }
+  }
+  const studentTargets = targets.filter((target) => String(target.audience || "").toUpperCase() === "STUDENT" && String(target.catalogScope || target.catalog_scope || "").toUpperCase() === "STUDENT_COMMERCE");
+  for (const target of studentTargets) {
+    const stage = (await client.query("select education_stage from packages where id=$1", [target.package_id])).rows[0]?.education_stage;
+    if (!stage) {
+      errors.push({ slug: target.slug, reason: "TRAINING_PROGRAM_CANONICAL_MAPPING_REQUIRED" });
+      continue;
+    }
+    const trainingValidation = await validateStudentTrainingDefinitions(client, target.version_id, stage);
+    for (const problem of trainingValidation.problems) errors.push({ slug: target.slug, versionId: target.version_id, ...problem });
   }
   if (errors.length) throw publicationError("CORE001_PUBLICATION_VALIDATION_FAILED", 409, { errors });
 }

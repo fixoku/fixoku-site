@@ -13,7 +13,7 @@ loadLocalEnv();
 let disposable;
 try {
   disposable = await createDisposableDatabase(process.env.TEST_DATABASE_URL || process.env.DATABASE_URL, {
-    migrationsFolder: path.join(process.cwd(), "drizzle", "migrations"),
+    migrationsFolder: path.join(process.cwd(), "drizzle", "migrations"), testFixtureCompatibility: true,
   });
   const pool = disposable.pool;
   const pkg = (await pool.query(

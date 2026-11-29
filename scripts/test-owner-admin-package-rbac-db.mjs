@@ -4,7 +4,7 @@ import { createDisposableDatabase } from "./disposable-test-db.mjs";
 import { requirePackagePermission } from "../src/server/auth/authorization.js";
 
 loadLocalEnv();
-const disposable = await createDisposableDatabase(process.env.DATABASE_URL, { migrationsFolder: "drizzle/migrations" });
+const disposable = await createDisposableDatabase(process.env.DATABASE_URL, { migrationsFolder: "drizzle/migrations", testFixtureCompatibility: true });
 try {
   const pool = disposable.pool;
   const ledger = Number((await pool.query("select count(*)::int count from drizzle.__drizzle_migrations")).rows[0].count);

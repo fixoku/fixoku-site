@@ -17,7 +17,9 @@ export default async function handler(request, response) {
       const row = (await db.select().from(trainerProfiles).where(eq(trainerProfiles.userId, principal.user.id)).limit(1))[0];
       const mediaConfig = getProfileMediaConfig();
       if (row?.photoStorageKey && (mediaConfig.provider === "S3" || mediaConfig.provider === "R2")) {
-        response.statusCode = 302; response.setHeader("Location", createProfilePhotoUrl(mediaConfig, row.photoStorageKey)); response.setHeader("Cache-Control", "private, no-store"); response.setHeader("Referrer-Policy", "no-referrer"); response.end(); return;
+        const signedUrl = createProfilePhotoUrl(mediaConfig, row.photoStorageKey);
+        if (!signedUrl) { response.statusCode = 404; response.end(); return; }
+        response.statusCode = 302; response.setHeader("Location", signedUrl); response.setHeader("Cache-Control", "private, no-store"); response.setHeader("Referrer-Policy", "no-referrer"); response.end(); return;
       }
       const photo = await readProfilePhoto(mediaConfig, row?.photoStorageKey);
       if (!photo) { response.statusCode = 404; response.end(); return; }

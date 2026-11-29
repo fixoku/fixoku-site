@@ -119,6 +119,10 @@ const validate = (body) => {
     errors.removePhoto = "Fotoğraf silme değeri geçersiz.";
   }
 
+  if (body.removePhoto === true && typeof body.photoDataUrl === "string" && body.photoDataUrl) {
+    errors.photoDataUrl = "Fotoğraf yükleme ve silme aynı istekte kullanılamaz.";
+  }
+
   return errors;
 };
 
@@ -237,16 +241,15 @@ export default async function handler(request, response) {
       }
 
       const current = existing[0];
+      const mediaConfig = getProfileMediaConfig();
+      let newPhotoStorageKey = null;
       let photoStorageKey = current?.photoStorageKey ?? null;
 
       if (body.photoDataUrl) {
-        photoStorageKey = (
-          await saveProfilePhoto(
-            getProfileMediaConfig(),
-            user.id,
-            body.photoDataUrl,
-          )
+        newPhotoStorageKey = (
+          await saveProfilePhoto(mediaConfig, user.id, body.photoDataUrl)
         ).key;
+        photoStorageKey = newPhotoStorageKey;
       }
 
       if (body.removePhoto) photoStorageKey = null;
@@ -314,6 +317,11 @@ export default async function handler(request, response) {
               .returning()
           )[0];
 
+      if (!saved) {
+        if (newPhotoStorageKey) await removeProfilePhoto(mediaConfig, newPhotoStorageKey);
+        return json(response, 403, { error: "FORBIDDEN" });
+      }
+
       await db
         .update(users)
         .set({
@@ -329,7 +337,7 @@ export default async function handler(request, response) {
 
       if (body.removePhoto && current?.photoStorageKey) {
         await removeProfilePhoto(
-          getProfileMediaConfig(),
+          mediaConfig,
           current.photoStorageKey,
         );
       }

@@ -1,3 +1,4 @@
+/* global process */
 const fail = code =>
   Object.assign(new Error(code),{code,status:409});
 

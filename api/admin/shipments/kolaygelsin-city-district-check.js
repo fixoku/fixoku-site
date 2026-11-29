@@ -77,7 +77,7 @@ export default async function handler(req,res) {
     const adapter=createKolayGelsinAdapter({allowDispatch:false});
     const data=await adapter.getCityDistricts({cityName:'\u0130zmir',districtName:'Konak'});
     return reply(res,200,{provider:'KOLAYGELSIN',operation:'READ_ONLY_CITY_DISTRICT_LOOKUP',query:{city:'\u0130zmir',district:'Konak'},matches:publicMatches(data),rawResponseNotReturned:true,shipmentCreated:false});
-  } catch(error) {
+  } catch {
     return reply(res,503,{error:'KG_CITY_DISTRICT_LOOKUP_UNVERIFIED',operation:'READ_ONLY_CITY_DISTRICT_LOOKUP',shipmentCreated:false});
   }
 }

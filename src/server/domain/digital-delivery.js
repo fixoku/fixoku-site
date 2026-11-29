@@ -77,13 +77,20 @@ function signedQuery(config, storageKey, expiresIn, now, method = "GET") {
 
 /** Public R2/S3-compatible media configuration. Credentials are process-only. */
 export function getPublicMediaConfig(env = process.env) {
-  const provider = String(env.PUBLIC_MEDIA_PROVIDER || "DISABLED").trim().toUpperCase();
+  // R413: server-only credentials; do not use framework public secret names.
+  const keys = ["MEDIA_PROVIDER", "S3_BUCKET", "S3_REGION", "S3_ENDPOINT", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY"];
+  const serverOnly = env.VERCEL_ENV === "production" || env.VERCEL_ENV === "preview" || keys.some(key => Object.prototype.hasOwnProperty.call(env, "FIXOKU_CATALOG_R2_" + key));
+  const values = Object.fromEntries(keys.map(key => [key, env[(serverOnly ? "FIXOKU_CATALOG_R2_" : "PUBLIC_") + key]]));
+  // The shared public catalog bucket is not writable from Preview.
+  if (env.VERCEL_ENV === "preview") return { provider: "DISABLED", enabled: false, reason: "PUBLIC_MEDIA_PREVIEW_DISABLED" };
+  if (serverOnly && (String(values.MEDIA_PROVIDER || "").trim().toUpperCase() !== "R2" || values.S3_BUCKET !== "fixoku-public-media" || !/^https:\/\/[a-f0-9]{32}\.r2\.cloudflarestorage\.com\/?$/iu.test(String(values.S3_ENDPOINT || "")))) return { provider: "DISABLED", enabled: false, reason: "PUBLIC_MEDIA_RUNTIME_NOT_CONFIGURED" };
+  const provider = String(values.MEDIA_PROVIDER || "DISABLED").trim().toUpperCase();
   if (!["S3", "R2"].includes(provider)) return { provider: "DISABLED", enabled: false, reason: "PUBLIC_MEDIA_CONFIG_REQUIRED" };
-  const bucket = String(env.PUBLIC_S3_BUCKET || "").trim();
-  const region = String(env.PUBLIC_S3_REGION || (provider === "R2" ? "auto" : "")).trim();
-  const accessKeyId = String(env.PUBLIC_S3_ACCESS_KEY_ID || "").trim();
-  const secretAccessKey = String(env.PUBLIC_S3_SECRET_ACCESS_KEY || "");
-  const endpoint = parseEndpoint(env.PUBLIC_S3_ENDPOINT, { production: String(env.NODE_ENV || "").toLowerCase() === "production" });
+  const bucket = String(values.S3_BUCKET || "").trim();
+  const region = String(values.S3_REGION || (provider === "R2" ? "auto" : "")).trim();
+  const accessKeyId = String(values.S3_ACCESS_KEY_ID || "").trim();
+  const secretAccessKey = String(values.S3_SECRET_ACCESS_KEY || "");
+  const endpoint = parseEndpoint(values.S3_ENDPOINT, { production: String(env.NODE_ENV || "").toLowerCase() === "production" });
   const publicOrigin = String(env.PUBLIC_MEDIA_ORIGIN || "").trim().replace(/\/+$/u, "");
   if (!bucket || !region || !accessKeyId || !secretAccessKey || !endpoint || !publicOrigin) return { provider, enabled: false, reason: "PUBLIC_MEDIA_RUNTIME_NOT_CONFIGURED" };
   return { provider, enabled: true, endpoint, bucket, region, accessKeyId, secretAccessKey, publicOrigin, signedUrlTtlSeconds: signedUrlTtl(env.PUBLIC_MEDIA_SIGNED_URL_TTL_SECONDS) };

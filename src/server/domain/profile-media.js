@@ -45,6 +45,16 @@ export function parsePhotoDataUrl(value) {
   return { mime: match[1], buffer };
 }
 
+// Return only allowlisted public error codes, never a provider response or URL.
+export function profilePhotoFailure(error) {
+  switch (error?.message) {
+    case "PROFILE_PHOTO_INVALID": return { status: 400, error: "PROFILE_PHOTO_INVALID" };
+    case "PROFILE_MEDIA_NOT_CONFIGURED": return { status: 503, error: "PROFILE_MEDIA_NOT_CONFIGURED" };
+    case "PROFILE_MEDIA_UPLOAD_FAILED": return { status: 503, error: "PROFILE_MEDIA_UPLOAD_FAILED" };
+    default: return null;
+  }
+}
+
 export async function saveProfilePhoto(config, ownerId, dataUrl) {
   if (!config?.enabled || !["LOCAL","S3","R2"].includes(config.provider)) throw new Error("PROFILE_MEDIA_NOT_CONFIGURED");
   const parsed = parsePhotoDataUrl(dataUrl);
@@ -52,13 +62,16 @@ export async function saveProfilePhoto(config, ownerId, dataUrl) {
   const key = `profiles/${String(ownerId).replace(/[^a-zA-Z0-9_-]/gu, "")}/${crypto.randomUUID()}.${MIME_EXTENSIONS[parsed.mime]}`;
   if (["S3","R2"].includes(config.provider)) {
     const uploadUrl = createSignedUploadUrl(config, key, { expiresIn: 300 });
-    const response = await fetch(uploadUrl, {
-      method: "PUT",
-      headers: {"Content-Type": parsed.mime},
-      body: parsed.buffer,
-      redirect: "error",
-      signal: AbortSignal.timeout(20000)
-    });
+    let response;
+    try {
+      response = await fetch(uploadUrl, {
+        method: "PUT",
+        headers: {"Content-Type": parsed.mime},
+        body: parsed.buffer,
+        redirect: "error",
+        signal: AbortSignal.timeout(20000)
+      });
+    } catch { throw new Error("PROFILE_MEDIA_UPLOAD_FAILED"); }
     if (!response.ok) throw new Error("PROFILE_MEDIA_UPLOAD_FAILED");
     return { key, mime: parsed.mime, size: parsed.buffer.length };
   }

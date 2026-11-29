@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {getPublicMediaConfig,getDigitalStorageConfig,createSignedUploadUrl,createSignedReadUrl} from '../src/server/domain/digital-delivery.js';
+const base={MEDIA_PROVIDER:'R2',S3_BUCKET:'fixoku-public-media',S3_REGION:'auto',S3_ENDPOINT:'https://'+'a'.repeat(32)+'.r2.cloudflarestorage.com',S3_ACCESS_KEY_ID:'b'.repeat(32),S3_SECRET_ACCESS_KEY:'c'.repeat(64)};
+const origin={PUBLIC_MEDIA_ORIGIN:'https://media.example.test'};
+const current=Object.fromEntries(Object.entries(base).map(([k,v])=>['FIXOKU_CATALOG_R2_'+k,v]));
+const legacy=Object.fromEntries(Object.entries(base).map(([k,v])=>['PUBLIC_'+k,v]));
+const prod={...origin,...current,NODE_ENV:'production',VERCEL_ENV:'production'};
+const config=getPublicMediaConfig(prod);
+assert.equal(config.enabled,true);assert.equal(config.bucket,'fixoku-public-media');assert.equal(config.publicOrigin,origin.PUBLIC_MEDIA_ORIGIN);
+assert.equal(getPublicMediaConfig({...origin,...legacy,VERCEL_ENV:'production'}).enabled,false);
+assert.equal(getPublicMediaConfig({...prod,VERCEL_ENV:'preview'}).enabled,false);
+assert.equal(getPublicMediaConfig({...origin,...legacy,NODE_ENV:'development'}).enabled,true);
+for(const k of Object.keys(current)){if(k.endsWith('S3_REGION'))continue;const broken={...prod,...legacy};delete broken[k];assert.equal(getPublicMediaConfig(broken).enabled,false,k);}
+assert.equal(getPublicMediaConfig({...prod,FIXOKU_CATALOG_R2_S3_BUCKET:'fixoku-production-private-media'}).enabled,false);
+assert.equal(getPublicMediaConfig({...prod,FIXOKU_CATALOG_R2_S3_ENDPOINT:'https://attacker.example.test'}).enabled,false);
+assert.equal(getPublicMediaConfig({...prod,PUBLIC_MEDIA_ORIGIN:''}).enabled,false);
+const fixed=new Date('2026-11-29T00:00:00Z');
+const key='images/fixoku-katalog/urunler/r413-audit.png';
+const up=new URL(createSignedUploadUrl(config,key,{now:fixed}));
+const read=new URL(createSignedReadUrl(config,key,{now:fixed}));
+assert.equal(up.hostname,'a'.repeat(32)+'.r2.cloudflarestorage.com');assert.equal(up.pathname,'/fixoku-public-media/'+key);
+assert.notEqual(up.searchParams.get('X-Amz-Signature'),read.searchParams.get('X-Amz-Signature'));
+assert.ok(!up.href.includes(base.S3_SECRET_ACCESS_KEY));
+const priv=getDigitalStorageConfig({NODE_ENV:'production',DIGITAL_STORAGE_PROVIDER:'R2',S3_BUCKET:'fixoku-production-private-media',S3_REGION:'auto',S3_ENDPOINT:base.S3_ENDPOINT,S3_ACCESS_KEY_ID:'private-id',S3_SECRET_ACCESS_KEY:'private-secret',...current});
+assert.equal(priv.enabled,true);assert.equal(priv.bucket,'fixoku-production-private-media');assert.equal(priv.accessKeyId,'private-id');
+console.log('R413_CATALOG_CONFIG_SECURITY_REGRESSION=PASS');

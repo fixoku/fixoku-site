@@ -125,13 +125,22 @@ export function StudentProfilePage({
   };
   const canManagePhoto = Boolean(profile.id) && (!guardian || Boolean(targetQuery));
   useEffect(() => setPhotoError(false), [profile.photoUrl, photoDataUrl]);
+  const photoSaveMessage = (code: unknown, status: number) => {
+    if (status === 413) return "Fotoğraf çok büyük. En fazla 2 MB kullanın.";
+    if (code === "PROFILE_PHOTO_INVALID" || code === "PHOTO_INVALID" || code === "PHOTO_REQUIRED") return "Geçerli bir JPG, PNG veya WebP fotoğrafı seçin (en fazla 2 MB).";
+    if (code === "PROFILE_MEDIA_NOT_CONFIGURED") return "Fotoğraf depolama hizmeti şu anda kullanılamıyor. Lütfen destek ekibine bildirin.";
+    if (code === "PROFILE_MEDIA_UPLOAD_FAILED") return "Fotoğraf depolama hizmetine yüklenemedi. Tekrar deneyin.";
+    if (status === 401 || status === 403) return "Fotoğrafı kaydetme yetkiniz doğrulanamadı. Yeniden giriş yapın.";
+    return "Fotoğraf kaydedilemedi. Tekrar deneyin.";
+  };
   const savePhoto = async (remove = false) => {
     if ((!remove && !photoDataUrl) || photoSaving || !canManagePhoto) return;
     setPhotoSaving(true); setPhotoNotice("");
     try {
       const response = await fetch(`/api/student/profile${targetQuery}`, { method: "PATCH", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(remove ? { photoOnly: true, removePhoto: true } : { photoOnly: true, photoDataUrl }) });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok || (remove ? result.photoStorageKey !== null : !result.photoStorageKey)) throw new Error("PHOTO_SAVE_FAILED");
+      if (!response.ok) { setPhotoNotice(photoSaveMessage(result.error, response.status)); return; }
+      if (remove ? result.photoStorageKey !== null : !result.photoStorageKey) throw new Error("PHOTO_SAVE_FAILED");
       setProfile((current) => ({ ...current, photoStorageKey: result.photoStorageKey, photoUrl: result.photoUrl }));
       setPhotoDataUrl(null); setRemovePhoto(false);
       setPhotoNotice(remove ? "Profil fotoğrafı kaldırıldı." : "Profil fotoğrafınız kaydedildi.");
@@ -202,7 +211,10 @@ export function StudentProfilePage({
   const choosePhoto = (file?: File) => {
     if (!file) return;
 
-    if (!/^image\/(?:jpeg|png|webp)$/u.test(file.type) || file.size > 2 * 1024 * 1024) {
+    setPhotoNotice("");
+    if (!/^image\/(?:jpeg|png|webp)$/u.test(file.type) || file.size === 0 || file.size > 2 * 1024 * 1024) {
+      setPhotoDataUrl(null);
+      setRemovePhoto(false);
       setErrors((current) => ({
         ...current,
         photo: "JPG, PNG veya WebP ve en fazla 2 MB kullanın.",
@@ -216,6 +228,7 @@ export function StudentProfilePage({
       setRemovePhoto(false);
       setErrors((current) => ({ ...current, photo: "" }));
     };
+    reader.onerror = () => { setPhotoDataUrl(null); setRemovePhoto(false); setErrors(current => ({ ...current, photo: "Fotoğraf dosyası okunamadı. Yeniden seçin." })); };
     reader.readAsDataURL(file);
   };
 
@@ -300,7 +313,7 @@ export function StudentProfilePage({
       setMessage(
         profileBody.errors
           ? Object.values(profileBody.errors).join(" ")
-          : "Profil kaydedilemedi.",
+          : (photoDataUrl || removePhoto ? photoSaveMessage(profileBody.error, profileResponse.status) : "Profil kaydedilemedi."),
       );
       setState("ready");
       return;

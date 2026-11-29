@@ -705,6 +705,17 @@ export function StudentPackagesPage({
                     "PENDING_PAYMENT" && (
                     <div className="student-package-card__notice">
                       Bu paket için bekleyen siparişiniz bulunuyor.
+                      {item.pendingOrderId && (
+                        <button type="button" className="student-package-card__buy"
+                          style={{marginTop:10,width:"100%"}}
+                          onClick={()=>{
+                            const q=new URLSearchParams({orderId:item.pendingOrderId||""});
+                            if(guardian&&body?.context?.studentProfileId)q.set("studentProfileId",body.context.studentProfileId);
+                            navigate("/panel/ogrenci/checkout?"+q.toString());
+                          }}>
+                          Siparişe devam et
+                        </button>
+                      )}
                     </div>
                   )}
 

@@ -230,6 +230,7 @@ export async function fulfillSuccessfulPayment(pool, { orderId, actorUserId = nu
     }
     if (provider === "PAYTR" && (amountMinor === undefined || currency === undefined)) throw error("PAYMENT_SETTLEMENT_FACTS_REQUIRED", 409);
     if (provider === "PAYTR" && order.payment_method !== "PAYTR") throw error("PAYTR_METHOD_REQUIRED", 409);
+    if (order.status === "CANCELLED") throw error("CANCELLED_ORDER_SETTLEMENT_REVIEW_REQUIRED",409);
     const payloadHash = sha256({ provider, providerEventId, orderId, amountMinor: order.total_minor, currency: order.currency });
     const existingEvent = (await client.query("select * from payment_webhook_events where provider=$1 and provider_event_id=$2 for update", [provider, providerEventId])).rows[0];
     if (existingEvent && existingEvent.payload_hash !== payloadHash) throw error("WEBHOOK_PAYLOAD_CONFLICT", 409);

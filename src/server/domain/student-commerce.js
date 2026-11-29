@@ -6,7 +6,7 @@ import { legalSnapshotRows, readPublishedLegalDocuments, studentLegalAcceptance 
 import { UUID_PATTERN, listBeneficiaries, normalizeCurrency, readEffectiveVatDecision, resolveBeneficiary, sha256 } from "./commerce.js";
 import { validateEducationSegment } from "./student-segment.js";
 import { shippingForStudentCartItems } from "./book-shipping.js";
-import { allocatePackageGross } from "./package-price-allocation.js";
+import { allocatePackageGrossCapped } from "./package-price-allocation.js";
 import { queueRolePanelNotifications } from "./panel-notifications.js";
 import { ensurePaytrPaymentAttempt, paytrRuntime } from "../payments/paytr.js";
 import { validateStudentTrainingDefinitions } from "./student-package-entitlements.js";
@@ -254,7 +254,11 @@ export async function createStudentCommerceOrder(client, principal, input, { man
         const factor = component.pricingSnapshot ? 1 : Number(component.quantity || 1);
         return Number(component.saleGrossMinor ?? component.listGrossMinor ?? 0) * factor;
       });
-      const allocated = allocatePackageGross(saleGrossMinor, weights);
+      const caps = item.components.map(component =>
+        Number(component.listGrossMinor || 0) *
+        (component.pricingSnapshot ? 1 : Number(component.quantity || 1))
+      );
+      const allocated = allocatePackageGrossCapped(saleGrossMinor, weights, caps);
       const lineBreakdown = item.components.map((component, index) => {
         const amountFactor = component.pricingSnapshot ? 1 : Number(component.quantity || 1);
         const gross = allocated[index];

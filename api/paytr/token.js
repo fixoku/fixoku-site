@@ -37,6 +37,10 @@ export async function handlePaytrTokenRequest(req, res, { principal: injectedPri
       await client.query("begin");
       attempt = (await client.query("select * from paytr_payment_attempts where order_kind=$1 and order_id=$2 for update", [orderKind, selected.id])).rows[0];
       if (!attempt) attempt = await ensurePaytrPaymentAttempt(client, { orderKind, orderId: selected.id, amountMinor: selected.total_minor, currency: selected.currency, environment: paytrRuntime().liveReady ? "LIVE" : "TEST" });
+      if(orderKind==="STUDENT_ORDER"){
+        const current=(await client.query("select id,status from orders where id=$1 and buyer_user_id=$2 and payment_method='PAYTR' for update",[selected.id,principal.user.id])).rows[0];
+        if(!current||current.status!=="PENDING_PAYMENT"||attempt.status==="CANCELLED")throw Object.assign(new Error("ORDER_NOT_PAYABLE"),{code:"ORDER_NOT_PAYABLE",status:409});
+      }
       if (Number(attempt.amount_minor) !== Number(selected.total_minor) || String(attempt.currency).toUpperCase() !== String(selected.currency).toUpperCase()) throw Object.assign(new Error("PAYTR_ATTEMPT_ORDER_MISMATCH"), { code: "PAYTR_ATTEMPT_ORDER_MISMATCH", status: 409 });
       if (attempt.environment !== (paytrRuntime().liveReady ? "LIVE" : "TEST")) throw Object.assign(new Error("PAYTR_ATTEMPT_MODE_MISMATCH"), { code: "PAYTR_ATTEMPT_MODE_MISMATCH", status: 409 });
       const reusableToken = decryptPaytrToken(attempt);

@@ -46,6 +46,7 @@ type Cart = {
 };
 
 type SavedOrderSummary = {
+  legalAccepted?: boolean;
   bankReference?: string | null;
   id: string;
   status: string;
@@ -113,6 +114,8 @@ export function StudentCheckoutPage({
   const [orderId, setOrderId] =
     useState(params.get("orderId") || "");
 
+  const [cancelBusy,setCancelBusy]=useState(false);
+  const [cancelMessage,setCancelMessage]=useState("");
   const [savedOrder,setSavedOrder] =
     useState<SavedOrderSummary|null>(null);
 
@@ -341,7 +344,9 @@ export function StudentCheckoutPage({
 
     if (!response.ok) {
       setMessage(
-        body.error === "PAYTR_CUSTOMER_INFO_REQUIRED"
+        body.error === "23514" || body.error === "PACKAGE_PRICE_EXCEEDS_COMPONENT_LIST_TOTAL"
+          ? "Paket fiyat bilgileri doğrulanamadı. Sipariş oluşturulmadı; ödeme yapmayın."
+          : body.error === "PAYTR_CUSTOMER_INFO_REQUIRED"
           ? "Kartla ödeme için ad, soyad, telefon ve fatura/iletişim adresini kontrol edin."
           : body.error === "SHIPPING_VAT_RATE_REQUIRED"
           ? "Sipariş oluşturulamadı: Kargo KDV oranı Owner tarafından henüz onaylanmamış. Lütfen destekle iletişime geçin; ödeme yapmayın."
@@ -373,6 +378,9 @@ export function StudentCheckoutPage({
 
     setSavedOrder(summary);
     setOrderId(nextOrderId);
+    const orderParams=new URLSearchParams(params);
+    orderParams.set("orderId",nextOrderId);
+    setParams(orderParams,{replace:true});
 
     window.dispatchEvent(
       new CustomEvent(
@@ -410,6 +418,21 @@ export function StudentCheckoutPage({
     setOrderId(summary.id);
     const nextParams=new URLSearchParams(params);nextParams.set("orderId",summary.id);setParams(nextParams,{replace:true});
     setMessage(body.message || "Havale/EFT bildiriminiz alındı.");
+  };
+
+  const cancelUnstartedOrder=async()=>{
+    if(cancelBusy||!savedOrder||savedOrder.status!=="PENDING_PAYMENT"||savedOrder.paymentMethod!=="PAYTR")return;
+    if(!window.confirm("Ödeme başlatılmamışsa sipariş iptal edilecektir. Devam edilsin mi?"))return;
+    setCancelBusy(true);setCancelMessage("");
+    try{
+      const response=await fetch("/api/student/orders",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({action:"CANCEL_UNSTARTED_PAYTR",orderId:savedOrder.id})});
+      const body=await response.json();
+      if(!response.ok||body.order?.id!==savedOrder.id||body.order?.status!=="CANCELLED"){
+        setCancelMessage("Sipariş güvenli biçimde iptal edilemedi. Ödeme durumunu kontrol edin; yeniden ödeme yapmayın.");return;
+      }
+      window.location.assign(studentProfileId?"/panel/ogrenci/paketler?studentProfileId="+encodeURIComponent(studentProfileId):"/panel/ogrenci/paketler");
+    }catch{setCancelMessage("İptal sonucu doğrulanamadı. Sipariş durumunu yeniden kontrol edin.");}
+    finally{setCancelBusy(false);}
   };
 
   if (state === "loading") {
@@ -519,6 +542,11 @@ export function StudentCheckoutPage({
                   Güvenli Kart Ödemesi
                 </h3>
 
+                {savedOrder.status==="PENDING_PAYMENT" && <div style={{marginBottom:12}}>
+                  <button type="button" disabled={cancelBusy} onClick={()=>void cancelUnstartedOrder()}>{cancelBusy?"Kontrol ediliyor…":"Siparişi iptal et"}</button>
+                  <p>Yalnızca kart ödemesi henüz başlatılmadıysa iptal edilebilir.</p>
+                  {cancelMessage && <p role="alert">{cancelMessage}</p>}
+                </div>}
                 <PaytrCheckout
                   orderId={orderId}
                   initialStatus={savedOrder.status}
@@ -542,16 +570,15 @@ export function StudentCheckoutPage({
                         ? "Kargo"
                         : "Dijital / hizmet",
                   }}
-                  legalReady={
-                    legalReady
-                  }
+                  legalReady={savedOrder.legalAccepted === true}
                 />
               </section>
             )}
 
 
 
-          {orderId && savedOrder && (savedOrder.paymentMethod !== "PAYTR" || savedOrder.status === "PAID") && (
+          {orderId && savedOrder?.status==="CANCELLED" && <p role="status">Sipariş iptal edildi. <Link to={studentProfileId?"/panel/ogrenci/paketler?studentProfileId="+encodeURIComponent(studentProfileId):"/panel/ogrenci/paketler"}>Paketlere dön</Link></p>}
+          {orderId && savedOrder && savedOrder.status!=="CANCELLED" && (savedOrder.paymentMethod !== "PAYTR" || savedOrder.status === "PAID") && (
   <PaymentResultR408
     status={savedOrder.status}
     paymentMethod={savedOrder.paymentMethod}

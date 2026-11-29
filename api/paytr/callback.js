@@ -60,7 +60,9 @@ export default async function handler(req, res) {
       try { providerStatus = await requestPaytrPaymentStatus(payload.merchant_oid); }
       catch (error) {
         const client = await pool.connect();
-        try { await client.query("begin"); const attempt = (await client.query("select * from paytr_payment_attempts where merchant_oid=$1 for update", [payload.merchant_oid])).rows[0]; if (!attempt) throw Object.assign(new Error("PAYTR_ATTEMPT_NOT_FOUND"), { code: "PAYTR_ATTEMPT_NOT_FOUND", status: 503 }); await recordPaytrAttemptCallback(client, { merchantOid: payload.merchant_oid, callbackStatus: "success", callbackHash: payload.hash, errorCode: error.code || "PAYTR_SETTLEMENT_NOT_CONFIRMED", reviewRequired: true, reviewReason: "Provider settlement could not be independently confirmed." }); await client.query("commit"); }
+        try { await client.query("begin"); const attempt = (await client.query("select * from paytr_payment_attempts where merchant_oid=$1 for update", [payload.merchant_oid])).rows[0]; if (!attempt) throw Object.assign(new Error("PAYTR_ATTEMPT_NOT_FOUND"), { code: "PAYTR_ATTEMPT_NOT_FOUND", status: 503 }); if(attempt.status==="CANCELLED"){
+          await client.query("update paytr_payment_attempts set last_callback_status='success',last_callback_hash=$1,last_error_code=$2,review_required=true,review_reason='Unconfirmed callback for cancelled order',updated_at=now() where id=$3",[payload.hash,error.code||"PAYTR_SETTLEMENT_NOT_CONFIRMED",attempt.id]);
+        }else await recordPaytrAttemptCallback(client, { merchantOid: payload.merchant_oid, callbackStatus: "success", callbackHash: payload.hash, errorCode: error.code || "PAYTR_SETTLEMENT_NOT_CONFIRMED", reviewRequired: true, reviewReason: "Provider settlement could not be independently confirmed." }); await client.query("commit"); }
         catch (recordError) { await client.query("rollback").catch(() => {}); throw recordError; }
         finally { client.release(); }
         await reportMismatch(pool, fallbackOrderId, error.code || "PAYTR_SETTLEMENT_NOT_CONFIRMED");
@@ -81,6 +83,18 @@ export default async function handler(req, res) {
       if (!order) throw Object.assign(new Error("ORDER_NOT_FOUND"), { code: "ORDER_NOT_FOUND", status: 404 });
       const expectedKind = studentOrder ? "STUDENT_ORDER" : "TRAINER_PACKAGE_ORDER";
       if (attempt) { if (attempt.order_kind !== expectedKind || String(attempt.order_id) !== String(order.id)) throw Object.assign(new Error("PAYTR_ORDER_REFERENCE_CONFLICT"), { code: "PAYTR_ORDER_REFERENCE_CONFLICT", status: 409 }); assertPaytrCallbackOrderFacts({ attempt, order, payload }); }
+      if(studentOrder?.status==="CANCELLED"){
+        if(payload.status==="failed"){await client.query("commit");return text(res,200,"OK");}
+        const late=validatePaytrSettlement({payload,providerStatus,expectedAmountMinor:order.total_minor,expectedCurrency:order.currency,expectedTestMode});
+        if(!attempt)throw Object.assign(new Error("PAYTR_ATTEMPT_NOT_FOUND"),{code:"PAYTR_ATTEMPT_NOT_FOUND",status:503});
+        if(attempt.status==="SUCCEEDED"){
+          await client.query("update paytr_payment_attempts set review_required=true,last_error_code='PAYTR_CANCELLED_ORDER_SETTLEMENT',updated_at=now() where id=$1",[attempt.id]);
+          await client.query("commit");return text(res,409,"PAYTR_CANCELLED_ORDER_REVIEW");
+        }
+        await recordPaytrAttemptCallback(client,{merchantOid:payload.merchant_oid,callbackStatus:"success",callbackHash:payload.hash,settlement:late,providerTransactionId:late.providerTransactionId||null,errorCode:"PAYTR_CANCELLED_ORDER_SETTLEMENT",reviewRequired:true,reviewReason:"Verified settlement arrived for cancelled order; refund review required."});
+        await client.query("commit");await reportMismatch(pool,order.id,"PAYTR_CANCELLED_ORDER_SETTLEMENT");
+        return text(res,409,"PAYTR_CANCELLED_ORDER_REVIEW");
+      }
       if (payload.status === "failed") {
         if (payload.test_mode != null && String(payload.test_mode) !== expectedTestMode) throw Object.assign(new Error("PAYTR_MODE_MISMATCH"), { code: "PAYTR_MODE_MISMATCH", status: 409 });
         if (order.status === "PAID" || attempt?.status === "SUCCEEDED") { if (attempt) await recordPaytrAttemptCallback(client, { merchantOid: payload.merchant_oid, callbackStatus: "failed", callbackHash: payload.hash, errorCode: "PAYTR_LATE_FAILED_CALLBACK", reviewRequired: true, reviewReason: "A failed callback arrived after successful fulfilment." }); await client.query("commit"); return text(res, 200, "OK"); }

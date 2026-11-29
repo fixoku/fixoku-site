@@ -18,6 +18,8 @@ const port = 5580 + Math.floor(Math.random() * 60);
 const origin = `http://127.0.0.1:${port}`;
 const results = { PRODUCTION_WRITE: "NONE", DEPLOY: "NO", PAYTR_NETWORK: "NOT_USED" };
 let fixture; let server; let trainerDocumentHashes = {};
+let phase="FIXTURE_INIT";
+const mark=v=>{phase=v;console.log("R412_PHASE="+v);};
 
 async function req(cookie, route, options = {}) {
   const headers = new Headers(options.headers || {}); headers.set("origin", origin); if (cookie) headers.set("cookie", cookie);
@@ -81,7 +83,7 @@ async function studentPackage(pool, slug, title, price, componentRows) {
   const v = (await pool.query("insert into package_versions(package_id,version_number,title,description,short_description,features_json,vat_rate_bps,price_net_minor,price_gross_minor,price_minor,currency,purchase_enabled,status,published_at) values($1,1,$2,'R87 fixture','R87','[]',2000,$3,$3,$3,'TRY',true,'PUBLISHED',now()) returning id", [p, title, price])).rows[0].id;
   for (const [index, row] of componentRows.entries()) {
     const c = (await pool.query("insert into package_components(package_version_id,component_type,reference_id,physical_product_id,title_snapshot,quantity,display_order,metadata_json) values($1,$2,$3,$4,$5,1,$6,'{}') returning id", [v, row.type === "PHYSICAL" ? "PHYSICAL_PRODUCT" : row.type === "SOFTWARE" ? "DIGITAL_ACCESS" : "TRAINER_SERVICE", row.productId, row.type === "PHYSICAL" ? row.productId : null, row.title, index])).rows[0].id;
-    await pool.query("insert into r6_package_component_pricing(package_component_id,list_gross_minor,effective_sale_gross_minor,discount_minor,discount_percent_bps,vat_rate_bps,net_minor,vat_minor,currency) values($1,$2,$2,0,0,$3,$4,$5,'TRY')", [c, row.gross, row.vat, row.gross - row.vatMinor, row.vatMinor]);
+    await pool.query("insert into r6_package_component_pricing(package_component_id,list_gross_minor,effective_sale_gross_minor,discount_minor,discount_percent_bps,vat_rate_bps,net_minor,vat_minor,currency) values($1,$2,$6,$7,$8,$3,$4,$5,'TRY')", [c,row.gross,row.vat,(row.saleGross??row.gross)-row.vatMinor,row.vatMinor,row.saleGross??row.gross,row.gross-(row.saleGross??row.gross),row.gross?Math.round((row.gross-(row.saleGross??row.gross))*10000/row.gross):0]);
   }
   return v;
 }
@@ -98,7 +100,39 @@ async function trainerPackage(pool, slug, title, productId, qualificationId) {
 
 try {
   fixture = await createDisposableDatabase(process.env.DATABASE_URL, { migrationsFolder: path.join(process.cwd(), "drizzle", "migrations"), testFixtureCompatibility: true });
+
   const pool = fixture.pool;
+  mark("R404_SCHEMA_PREFLIGHT");
+
+  const target = new URL(fixture.databaseUrl.toString());
+  const dbName = decodeURIComponent(target.pathname.slice(1));
+
+  const ident = (await pool.query("select current_database() as db, to_regclass('public.shipment_dispatches') is not null as dispatch, to_regclass('public.paytr_payment_attempts') is not null as attempts")).rows[0];
+
+  assert.equal(target.hostname,"127.0.0.1");
+  assert.equal(target.port,"51880");
+  assert.match(dbName,/^fixoku_test_commerce_[a-z0-9_]+$/);
+  assert.equal(ident.db,dbName);
+
+  mark(ident.dispatch ? "R404_DISPATCH_ALREADY_PRESENT" : "R404_DISPATCH_MISSING_CONFIRMED");
+  mark(ident.attempts ? "R404_ATTEMPTS_ALREADY_PRESENT" : "R404_ATTEMPTS_MISSING_CONFIRMED");
+
+  for(const file of [
+    "R404_01_PAYTR_PAYMENT_ATTEMPTS.sql",
+    "R404_02_PAYTR_TOKEN_LEASES_AND_INTEGRITY.sql",
+    "R404_03_SHIPMENT_DISPATCH_IDEMPOTENCY.sql"
+  ]){
+    await pool.query(await fs.readFile(
+      path.join(process.cwd(),"drizzle","controlled-migrations","r404",file),
+      "utf8"
+    ));
+  }
+
+  const verified=(await pool.query("select to_regclass('public.shipment_dispatches') is not null as dispatch, to_regclass('public.paytr_payment_attempts') is not null as attempts")).rows[0];
+
+  assert.equal(verified.dispatch,true);
+  assert.equal(verified.attempts,true);
+  mark("R404_DISPOSABLE_SCHEMA_READY");
   for (const migration of ["R405_01_BANK_TRANSFER_NOTIFICATIONS.sql", "R405_02_BANK_TRANSFER_DRAFTS.sql"]) {
     await pool.query(await fs.readFile(path.join(process.cwd(), "drizzle", "controlled-migrations", "r405", migration), "utf8"));
   }
@@ -117,6 +151,17 @@ try {
   const blockedPhysicalVersion = await studentPackage(pool, `r87-student-blocked-book-${uuid()}`, "R87 Blocked Book", 60000, [{ type: "PHYSICAL", productId: book, title: "Blocked Book", gross: 60000, vat: 0, vatMinor: 0 }]);
   const physicalVersion = await studentPackage(pool, `r87-student-book-${uuid()}`, "R87 Book", 60000, [{ type: "PHYSICAL", productId: book, title: "Book", gross: 60000, vat: 0, vatMinor: 0 }]);
   const mixedVersion = await studentPackage(pool, `r87-student-mixed-${uuid()}`, "R87 Mixed", 100000, [{ type: "PHYSICAL", productId: book, title: "Book", gross: 60000, vat: 0, vatMinor: 0 }, { type: "SOFTWARE", productId: digital, title: "Digital", gross: 40000, vat: 2000, vatMinor: 6667 }]);
+
+  mark("EXACT_PACKAGE_FIXTURE");
+  const bookA=await product(pool,"R412-A-"+uuid(),"PHYSICAL","BOOK",55000,0,100);
+  const bookB=await product(pool,"R412-B-"+uuid(),"PHYSICAL","BOOK",55000,0,100);
+  const software=await product(pool,"R412-S-"+uuid(),"DIGITAL","SOFTWARE",350000,2000);
+  const r412Version=await studentPackage(pool,"r412-price-"+uuid(),"R412 Exact Price",460000,[
+    {type:"PHYSICAL",productId:bookA,title:"Book A",gross:55000,saleGross:55000,vat:0,vatMinor:0},
+    {type:"PHYSICAL",productId:bookB,title:"Book B",gross:55000,saleGross:50000,vat:0,vatMinor:0},
+    {type:"SOFTWARE",productId:software,title:"Software",gross:450000,saleGross:345000,vat:2000,vatMinor:57500}
+  ]);
+  mark("REMAINING_FIXTURE");
   const qualification = (await pool.query("insert into r6_qualification_definitions(code,title,service_type,education_stage) values('PRIMARY_FAST','R87 Expertise','TRAINER_LED','PRIMARY') on conflict(code) do update set title=excluded.title returning id")).rows[0].id;
   const bankQualification = (await pool.query("insert into r6_qualification_definitions(code,title,service_type,education_stage) values('MIDDLE_FAST','R87 Bank Expertise','TRAINER_LED','MIDDLE') on conflict(code) do update set title=excluded.title returning id")).rows[0].id;
   const trainerDigital = await trainerPackage(pool, "ilkokul-akici-hizli-okuma-egitimi", "R87 Trainer Expertise", service, qualification);
@@ -125,8 +170,21 @@ try {
   results.FIXTURE = { digitalVersion, bankStudentVersion, ownerFreeStudentVersion, physicalVersion, mixedVersion, blockedPhysicalVersion, trainerVersion: trainerDigital.versionId, trainerBankVersion: trainerBank.versionId, trainerFreeVersion: trainerFree.versionId };
 
   process.env.DATABASE_URL = fixture.databaseUrl.toString(); process.env.TEST_DATABASE_URL = fixture.databaseUrl.toString(); process.env.APP_ORIGIN = origin; process.env.BETTER_AUTH_URL = origin; process.env.NODE_ENV = "test"; process.env.LOCAL_REVIEW_MODE = "0";
+  const originalFetch=globalThis.fetch;
+  globalThis.fetch=(input,options)=>{
+    const url=new URL(typeof input==="string"?input:input instanceof URL?input.href:input.url);
+    if(url.origin!==origin)throw Object.assign(new Error("EXTERNAL_TEST_NETWORK_BLOCKED"),{code:"EXTERNAL_TEST_NETWORK_BLOCKED"});
+    return originalFetch(input,options);
+  };
   const authHandler = (await import("../api/auth/[...all].js")).default;
+  let tokenCalls=0;
+  let tokenEntered=()=>{};
+  let tokenRelease=Promise.resolve();
+  const {handlePaytrTokenRequest}=await import("../api/paytr/token.js");
+  const {default:paytrCallback}=await import("../api/paytr/callback.js");
   const routes = new Map([
+    ["/api/paytr/token",(request,response)=>handlePaytrTokenRequest(request,response,{tokenRequester:async()=>{tokenCalls++;tokenEntered();await tokenRelease;return "r412-synthetic-token";}})],
+    ["/api/paytr/callback",paytrCallback],
     ["/api/student/cart", (await import("../api/student/cart.js")).default], ["/api/student/orders", (await import("../api/student/orders.js")).default],
     ["/api/student/bank-transfer", (await import("../api/student/bank-transfer.js")).default],
     ["/api/trainer/cart", (await import("../api/trainer/cart.js")).default], ["/api/trainer/orders", (await import("../api/trainer/orders.js")).default],
@@ -140,6 +198,92 @@ try {
   const ownerCookie = await login(owner.email); const studentCookie = await login(student.email); const trainerCookie = await login(trainer.email);
   const shipping = { firstName: "R87", lastName: "Student", phone: "5555555555", title: "R87", city: "Istanbul", district: "Kadikoy", addressLine: "R87 delivery" };
 
+
+  mark("EXACT_PACKAGE_CART");
+  await addCart(studentCookie,r412Version);
+  mark("EXACT_PACKAGE_ORDER_POST");
+  const r412Order=await makeStudentOrder(studentCookie,"PAYTR","r412-exact-"+uuid(),shipping);
+  assert.equal(r412Order.status,201,JSON.stringify(r412Order.body));
+  const oid=r412Order.body.order.id;
+  assert.equal(r412Order.body.orderSummary.legalAccepted,true);
+
+  const attempt=(await pool.query(
+    "select status,environment,token_status from paytr_payment_attempts where order_id=$1 and order_kind='STUDENT_ORDER'",
+    [oid]
+  )).rows;
+
+  assert.equal(attempt.length,1);
+  assert.equal(attempt[0].status,"CREATED");
+  assert.equal(attempt[0].environment,"TEST");
+  assert.equal(attempt[0].token_status,"NOT_REQUESTED");
+
+  mark("R404_REAL_ATTEMPT_READBACK_PASS");
+  mark("EXACT_PACKAGE_ORDER_GET");
+  const resumed=await req(studentCookie,"/api/student/orders?orderId="+oid);
+  assert.equal(resumed.status,200,JSON.stringify(resumed.body));
+  assert.equal(resumed.body.order.id,oid);
+  assert.equal(resumed.body.order.status,"PENDING_PAYMENT");
+  assert.equal(resumed.body.order.legalAccepted,true);
+  assert.equal(resumed.body.order.subtotalMinor,460000);
+  mark("EXACT_PACKAGE_SNAPSHOTS");
+  const snapshots=(await pool.query("select s.list_gross_minor,s.sale_gross_minor,s.net_minor,s.vat_minor from r6_order_component_snapshots s join order_items oi on oi.id=s.order_item_id where oi.order_id=$1 order by s.line_order",[oid])).rows;
+  assert.deepEqual(snapshots.map(x=>Number(x.sale_gross_minor)),[55000,51266,353734]);
+  assert.equal(snapshots.reduce((sum,x)=>sum+Number(x.net_minor)+Number(x.vat_minor),0),460000);
+  assert.ok(snapshots.every(x=>Number(x.sale_gross_minor)<=Number(x.list_gross_minor)));
+  mark("CROSS_ACCOUNT_AND_ACCESS");
+  const other=await user(pool,"STUDENT",uuid());
+  const otherCookie=await login(other.email);
+  const forbidden=await req(otherCookie,"/api/student/orders?orderId="+oid);
+  assert.equal(forbidden.status,404,JSON.stringify(forbidden.body));
+  assert.equal(Number((await pool.query("select count(*)::int as count from package_entitlements where source_order_id=$1",[oid])).rows[0].count),0);
+  results.R412_EXACT_PRICE_HTTP="PASS";
+  results.R412_LEGAL_RESTORE="PASS";
+  results.R412_CROSS_ACCOUNT_BLOCKED="PASS";
+  results.R412_UNPAID_ACCESS_BLOCKED="PASS";
+
+  mark("CANCEL_SECURITY");
+  const cancel=(cookie,id)=>post(cookie,"/api/student/orders",{action:"CANCEL_UNSTARTED_PAYTR",orderId:id});
+  const foreign=await cancel(otherCookie,oid);assert.equal(foreign.status,404,JSON.stringify(foreign.body));
+  const anonymous=await cancel("",oid);assert.equal(anonymous.status,401);
+  const csrf=await fetch(origin+"/api/student/orders",{method:"POST",headers:{cookie:studentCookie,origin:"https://invalid.example.test","content-type":"application/json"},body:JSON.stringify({action:"CANCEL_UNSTARTED_PAYTR",orderId:oid})});
+  assert.ok([401,403].includes(csrf.status));
+  const cancelled=await cancel(studentCookie,oid);assert.equal(cancelled.status,200,JSON.stringify(cancelled.body));assert.equal(cancelled.body.order.status,"CANCELLED");
+  assert.equal((await cancel(studentCookie,oid)).body.order.replay,true);
+  const cancelFacts=(await pool.query("select o.status as os,p.status as ps,a.status as ats,a.token_status,a.merchant_oid,o.total_minor from orders o join payment_intents p on p.order_id=o.id join paytr_payment_attempts a on a.order_id=o.id where o.id=$1",[oid])).rows[0];
+  assert.equal(cancelFacts.os,"CANCELLED");assert.equal(cancelFacts.ps,"CANCELLED");assert.equal(cancelFacts.ats,"CANCELLED");assert.equal(cancelFacts.token_status,"NOT_REQUESTED");
+  assert.equal((await post(studentCookie,"/api/paytr/token",{orderId:oid})).status,404);assert.equal(tokenCalls,0);
+  await addCart(studentCookie,r412Version);
+  await pool.query("delete from student_cart_items where buyer_user_id=$1 and package_version_id=$2",[student.platformId,r412Version]);
+  await assert.rejects(()=>fulfillSuccessfulPayment(pool,{orderId:oid,provider:"PAYTR",providerEventId:"r412-cancel-guard",amountMinor:Number(cancelFacts.total_minor),currency:"TRY"}),{code:"CANCELLED_ORDER_SETTLEMENT_REVIEW_REQUIRED"});
+  mark("CANCEL_LATE_CALLBACK");
+  const amount=Number(cancelFacts.total_minor);
+  const decimal=(amount/100).toFixed(2);
+  process.env.FIXOKU_PAYTR_STATUS_MOCK_JSON=JSON.stringify({status:"success",payment_amount:decimal,payment_total:decimal,currency:"TRY",test_mode:"1",taksit:"1",odeme_tipi:"KART",transaction_id:"r412-late-synthetic"});
+  const lateHash=crypto.createHmac("sha256",process.env.PAYTR_MERCHANT_KEY).update(cancelFacts.merchant_oid+process.env.PAYTR_MERCHANT_SALT+"success"+String(amount)).digest("base64");
+  const payload=new URLSearchParams({merchant_oid:cancelFacts.merchant_oid,status:"success",total_amount:String(amount),hash:lateHash,test_mode:"1"});
+  const late=await fetch(origin+"/api/paytr/callback",{method:"POST",body:payload});
+  assert.equal(late.status,409,JSON.stringify({error:await late.text()}));
+  const lateFacts=(await pool.query("select o.status,a.review_required,a.collected_amount_minor from orders o join paytr_payment_attempts a on a.order_id=o.id where o.id=$1",[oid])).rows[0];
+  assert.equal(lateFacts.status,"CANCELLED");assert.equal(lateFacts.review_required,true);assert.equal(Number(lateFacts.collected_amount_minor),amount);
+  assert.equal(Number((await pool.query("select count(*)::int as count from package_entitlements where source_order_id=$1",[oid])).rows[0].count),0);
+  delete process.env.FIXOKU_PAYTR_STATUS_MOCK_JSON;
+  mark("CANCEL_TOKEN_RACE");
+  await addCart(otherCookie,r412Version);
+  const second=await makeStudentOrder(otherCookie,"PAYTR","r412-race-"+uuid(),shipping);assert.equal(second.status,201,JSON.stringify(second.body));
+  const sid=second.body.order.id;
+  let releaseToken;tokenRelease=new Promise(resolve=>{releaseToken=resolve});
+  let waitTimer;
+  const entered=new Promise((resolve,reject)=>{tokenEntered=resolve;waitTimer=setTimeout(()=>reject(new Error("TOKEN_TEST_ENTRY_TIMEOUT")),15000)});
+  const pendingToken=post(otherCookie,"/api/paytr/token",{orderId:sid});
+  try{
+    await entered;clearTimeout(waitTimer);
+    const deniedCancel=await cancel(otherCookie,sid);assert.equal(deniedCancel.status,409,JSON.stringify(deniedCancel.body));assert.equal(deniedCancel.body.error,"ORDER_CANCEL_REVIEW_REQUIRED");
+  }finally{clearTimeout(waitTimer);releaseToken();await pendingToken.catch(()=>{});}
+  assert.equal((await pendingToken).status,200);assert.equal(tokenCalls,1);
+  assert.equal((await cancel(otherCookie,sid)).status,409);
+  assert.equal((await pool.query("select status from orders where id=$1",[sid])).rows[0].status,"PENDING_PAYMENT");
+  results.R412_CANCEL_PRISTINE="PASS";results.R412_CANCEL_CROSS_ACCOUNT_CSRF="PASS";results.R412_CANCEL_LATE_SETTLEMENT_REVIEW="PASS";results.R412_CANCEL_TOKEN_RACE="PASS";
+  mark("EXISTING_HTTP_REGRESSION");
   const digitalKey = `r87-digital-${uuid()}`; await addCart(studentCookie, digitalVersion); const digitalOrder = await makeStudentOrder(studentCookie, "PAYTR", digitalKey); assert.equal(digitalOrder.status, 201, JSON.stringify(digitalOrder.body));
   const digitalPaid = await fulfillSuccessfulPayment(pool, { orderId: digitalOrder.body.order.id, actorUserId: owner.platformId, provider: "PAYTR_TEST", providerEventId: `r87-digital-${uuid()}`, amountMinor: digitalOrder.body.order.total_minor, currency: "TRY" }); assert.equal(digitalPaid.orderStatus, "PAID"); results.STUDENT_DIGITAL_CHECKOUT = "PASS";
   const digitalReplay = await makeStudentOrder(studentCookie, "PAYTR", digitalKey); assert.equal(digitalReplay.status, 200); results.IDEMPOTENCY_REPLAY = "PASS";
@@ -163,6 +307,12 @@ try {
 
   const studentPackagesAsTrainer = await req(trainerCookie, "/api/student/packages"); const trainerPackagesAsStudent = await req(studentCookie, "/api/trainer/packages"); assert.equal(studentPackagesAsTrainer.status, 403); assert.equal(trainerPackagesAsStudent.status, 403); results.CATALOG_ISOLATION = "PASS";
   results.AUTHENTICATED_HTTP_QA = "PASS"; results.ISOLATED_DATABASE_QA = "PASS";
-} catch (error) { results.ERROR = error?.message || String(error); results.AUTHENTICATED_HTTP_QA = results.AUTHENTICATED_HTTP_QA || "FAIL"; results.ISOLATED_DATABASE_QA = results.ISOLATED_DATABASE_QA || "FAIL"; process.exitCode = 1; }
+} catch (error) {
+  const message=String(error?.message||"");
+  if(/^[A-Z][A-Z0-9_]{5,100}$/.test(message)) console.log("R412_PHASE=TEST_ERROR_"+message);
+  const apiCode=message.match(/"error"\s*:\s*"([A-Z0-9_]+)"/);
+  const relation=message.match(/relation "([A-Za-z0-9_.]+)" does not exist/);
+  console.log("R412_DIAG="+JSON.stringify({phase,name:error?.name,code:error?.code,constraint:error?.constraint,table:error?.table,column:error?.column,routine:error?.routine,apiCode:apiCode?.[1],relation:relation?.[1],actual:error?.actual,expected:error?.expected,frames:String(error?.stack||"").match(/test-r87-commerce-isolated\.mjs:\d+:\d+/g)||[]}));
+  results.ERROR = error?.message || String(error); results.AUTHENTICATED_HTTP_QA = results.AUTHENTICATED_HTTP_QA || "FAIL"; results.ISOLATED_DATABASE_QA = results.ISOLATED_DATABASE_QA || "FAIL"; process.exitCode = 1; }
 finally { if (server) await new Promise((resolve) => server.close(resolve)); await fixture?.dispose?.(); }
 console.log(JSON.stringify(results, null, 2));

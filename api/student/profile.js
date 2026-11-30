@@ -33,8 +33,8 @@ function normalizeDateOfBirth(value){
 }
 async function body(req) { if (req.body && typeof req.body === "object") return req.body; let raw = ""; for await (const chunk of req) raw += chunk; return raw ? JSON.parse(raw) : {}; }
 
-export default async function handler(req, res) {
-  const isPhoto = new URL(req.url || "", "http://local").pathname.endsWith("/photo");
+export default async function handler(req, res, forcePhoto = false) {
+  const isPhoto = forcePhoto === true || new URL(req.url || "", "http://local").pathname.endsWith("/photo");
   if (isPhoto && req.method !== "GET") return json(res, 405, { error: "METHOD_NOT_ALLOWED" });
   if (!isPhoto && !["GET", "PATCH"].includes(req.method)) return json(res, 405, { error: "METHOD_NOT_ALLOWED" });
   const principal = await resolvePrincipal(headers(req));
@@ -235,7 +235,7 @@ export default async function handler(req, res) {
       }
       if (b.removePhoto && profile.photo_storage_key) await removeProfilePhoto(mediaConfig, profile.photo_storage_key);
       await c.query("update platform_users set display_name=$1,updated_at=now() where id=$2", [`${values.first_name} ${values.last_name}`.trim(), profile.user_id]);
-      return json(res, 200, { profile: { ...values, id: saved.id, userId: profile.user_id, email: profile.email, photoStorageKey: saved.photo_storage_key || null, photoUrl: saved.photo_storage_key ? "/api/student/profile/photo" : null, guardianName: saved.guardian_name, guardianRelation: saved.guardian_relation, guardianPhone: saved.guardian_phone, guardianEmail: saved.guardian_email, addressLine: saved.address_line, postalCode: saved.postal_code, marketingConsent: Boolean(saved.marketing_consent) } });
+      return json(res, 200, { profile: { ...values, id: saved.id, userId: profile.user_id, email: profile.email, photoStorageKey: saved.photo_storage_key || null, photoUrl: saved.photo_storage_key ? photoPath(saved.id, false) : null, guardianName: saved.guardian_name, guardianRelation: saved.guardian_relation, guardianPhone: saved.guardian_phone, guardianEmail: saved.guardian_email, addressLine: saved.address_line, postalCode: saved.postal_code, marketingConsent: Boolean(saved.marketing_consent) } });
     } finally { c.release(); }
   } catch (error) {
     const failure = req.method === "PATCH" && (photoOnly || b?.photoDataUrl) ? profilePhotoFailure(error) : null;

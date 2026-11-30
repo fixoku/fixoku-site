@@ -4,14 +4,15 @@ import { PanelIcon } from "../panel/components/PanelIcon";
 import "./admin-panel.css";
 import { TrainerQualificationBadgeR5 } from "../../shared/FixokuTrainerBadgeR5"; // FIXOKU_BADGES_R7
 
-type Trainer={id:string;displayName:string;email:string;qualificationId:string|null;programTitle:string|null;qualificationStatus:string|null;source:string|null;reason:string|null};
+type Trainer={id:string;displayName:string;email:string;hasPhoto?:boolean;qualificationId:string|null;programTitle:string|null;qualificationStatus:string|null;source:string|null;reason:string|null};
 
-const adminTrainerPhotoV11=(name:string)=>{
-  const key=name.trim().toLocaleLowerCase("tr-TR");
-  if(key==="elif usta") return "/images/profiles/elif.jpg";
-  if(key==="özlem kaplan") return "/images/profiles/ozlem.jpg";
-  return "";
-};type Program={id:string;title:string;slug:string};
+function TrainerDirectoryAvatar({id,displayName,hasPhoto}:{id:string;displayName:string;hasPhoto?:boolean}) {
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>setFailed(false),[id,hasPhoto]);
+  const initials=displayName.trim().split(/\s+/u).slice(0,2).map(part=>part.charAt(0)).join("").toLocaleUpperCase("tr-TR");
+  return <span className="trainer-exact-avatar-v24">{hasPhoto===true && !failed ? <img src={`/api/admin/trainer-profile-photo?trainerUserId=${encodeURIComponent(id)}`} alt={displayName+" profil fotoğrafı"} onError={()=>setFailed(true)} /> : initials}</span>;
+}
+type Program={id:string;title:string;slug:string};
 const statusLabel:Record<string,string>={ACTIVE:"Yetkili",SUSPENDED:"Askıya alındı",REVOKED:"İptal edildi"};
 const sourceLabel:Record<string,string>={ADMIN_GRANT:"Yönetici tarafından verildi",PACKAGE_COMPLETION:"Paket/eğitim tamamlama",LEGACY_IMPORT:"Eski sistem aktarımı"};
 const searchText = (value: string) => value.toLocaleLowerCase("tr-TR");
@@ -237,9 +238,9 @@ export function AdminTrainersPage(){
 
   const operationalRows=rows.filter((r)=>!r.email.toLocaleLowerCase("tr-TR").endsWith("@example.test"));
   const trainerGroups=useMemo(()=> {
-    const map=new Map<string,{id:string;displayName:string;email:string;qualifications:Trainer[]}>();
+    const map=new Map<string,{id:string;displayName:string;email:string;hasPhoto?:boolean;qualifications:Trainer[]}>();
     operationalRows.forEach(row=>{
-      const current=map.get(row.id)||{id:row.id,displayName:row.displayName,email:row.email,qualifications:[]};
+      const current=map.get(row.id)||{id:row.id,displayName:row.displayName,email:row.email,hasPhoto:row.hasPhoto===true,qualifications:[]};
       if(row.qualificationId)current.qualifications.push(row);
       map.set(row.id,current);
     });
@@ -325,9 +326,7 @@ export function AdminTrainersPage(){
       const active=routeTrainerV29.qualifications.filter(q=>q.qualificationStatus==="ACTIVE");
       return <section className="trainer-detail-v29">
         <div className="trainer-detail-person-v29">
-          <span className="trainer-exact-avatar-v24">
-            {adminTrainerPhotoV11(routeTrainerV29.displayName)?<img src={adminTrainerPhotoV11(routeTrainerV29.displayName)} alt={routeTrainerV29.displayName+" profil fotoğrafı"}/>:routeTrainerV29.displayName.split(/\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase()}
-          </span>
+          <TrainerDirectoryAvatar key={routeTrainerV29.id} {...routeTrainerV29} />
           <div><span className="trainer-exact-eyebrow-v24">EĞİTMEN DETAYI</span><h2>{routeTrainerV29.displayName}</h2><p>{routeTrainerV29.email}</p></div>
         </div>
         <div className="trainer-detail-qualifications-v29">
@@ -387,11 +386,7 @@ export function AdminTrainersPage(){
             const active=trainer.qualifications.filter(q=>q.qualificationStatus==="ACTIVE");
             return <div className="trainer-exact-table-row-v24" role="row" key={trainer.id}>
               <div className="trainer-exact-person-v24">
-                <span className="trainer-exact-avatar-v24">
-                  {adminTrainerPhotoV11(trainer.displayName)
-                    ? <img src={adminTrainerPhotoV11(trainer.displayName)} alt={trainer.displayName+" profil fotoğrafı"}/>
-                    : trainer.displayName.split(/\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase()}
-                </span>
+                <TrainerDirectoryAvatar key={trainer.id} {...trainer} />
                 <div><strong>{trainer.displayName}<i>✓</i></strong><small>✉ {trainer.email}</small></div>
               </div>
               <div className="trainer-exact-programs-v24 trainer-qualification-logos-v29">

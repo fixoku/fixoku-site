@@ -144,3 +144,12 @@
     position:static;
   }
 }
+/* R417: visibly separate destructive action; no change to PayTR iframe. */
+.r417-cancel-panel{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin:0 0 20px;padding:12px 14px;background:#fff8f4;border:1px solid #f4d6c7;border-radius:12px;}
+.r417-cancel-panel small{color:#62534c;font-size:13px;line-height:1.5;}
+.r417-cancel-panel .r417-cancel-button{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid #b42318;border-radius:9px;background:#fff;color:#9e2118;font-size:14px;font-weight:700;cursor:pointer;}
+.r417-cancel-panel .r417-cancel-button:hover:not(:disabled){background:#fef0ed;}
+.r417-cancel-panel .r417-cancel-button:focus-visible{outline:3px solid #e7a89c;outline-offset:3px;}
+.r417-cancel-panel .r417-cancel-button:disabled{opacity:.55;cursor:not-allowed;}
+.r417-cancel-notice{color:#9e2118;line-height:1.6;}
+@media(max-width:600px){.r417-cancel-panel{align-items:stretch;flex-direction:column;}.r417-cancel-panel .r417-cancel-button{width:100%;}}

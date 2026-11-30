@@ -133,6 +133,17 @@ export function StudentProfilePage({
     if (status === 401 || status === 403) return "Fotoğrafı kaydetme yetkiniz doğrulanamadı. Yeniden giriş yapın.";
     return "Fotoğraf kaydedilemedi. Tekrar deneyin.";
   };
+  // A successful metadata write is not proof the browser can display the stored image.
+  const verifyStoredPhoto = (url: string | null | undefined, key: string | null | undefined): Promise<boolean> => new Promise(resolve => {
+    if (!url || !key || !url.startsWith("/api/student/profile/photo")) { resolve(false); return; }
+    const image = new Image();
+    let finished = false;
+    const finish = (ok: boolean) => { if (finished) return; finished = true; window.clearTimeout(timer); image.onload = null; image.onerror = null; resolve(ok); };
+    const timer = window.setTimeout(() => finish(false), 12000);
+    image.onload = () => finish(image.naturalWidth > 0 && image.naturalHeight > 0);
+    image.onerror = () => finish(false);
+    image.src = `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(key)}`;
+  });
   const savePhoto = async (remove = false) => {
     if ((!remove && !photoDataUrl) || photoSaving || !canManagePhoto) return;
     setPhotoSaving(true); setPhotoNotice("");
@@ -143,7 +154,8 @@ export function StudentProfilePage({
       if (remove ? result.photoStorageKey !== null : !result.photoStorageKey) throw new Error("PHOTO_SAVE_FAILED");
       setProfile((current) => ({ ...current, photoStorageKey: result.photoStorageKey, photoUrl: result.photoUrl }));
       setPhotoDataUrl(null); setRemovePhoto(false);
-      setPhotoNotice(remove ? "Profil fotoğrafı kaldırıldı." : "Profil fotoğrafınız kaydedildi.");
+      const displayed = remove || await verifyStoredPhoto(result.photoUrl, result.photoStorageKey);
+      setPhotoNotice(remove ? "Profil fotoğrafı kaldırıldı." : displayed ? "Profil fotoğrafınız kaydedildi ve görüntülendi." : "Fotoğraf kaydı yapıldı ancak görüntülenemedi. Sayfayı yenileyerek kontrol edin.");
       window.dispatchEvent(new Event("fixoku:profile-photo-updated"));
     } catch { setPhotoNotice("Fotoğraf kaydedilemedi. Tekrar deneyin."); }
     finally { setPhotoSaving(false); }
@@ -319,6 +331,11 @@ export function StudentProfilePage({
       return;
     }
 
+    if (photoDataUrl || removePhoto) {
+      const displayed = removePhoto || await verifyStoredPhoto(profileBody.profile?.photoUrl, profileBody.profile?.photoStorageKey);
+      setPhotoNotice(removePhoto ? "Profil fotoğrafı kaldırıldı." : displayed ? "Profil fotoğrafınız kaydedildi ve görüntülendi." : "Fotoğraf kaydı yapıldı ancak görüntülenemedi. Sayfayı yenileyerek kontrol edin.");
+      window.dispatchEvent(new Event("fixoku:profile-photo-updated"));
+    }
     const requestedEmail = profile.email.trim().toLowerCase();
     const currentEmail = originalEmail.trim().toLowerCase();
 
@@ -827,6 +844,7 @@ export function StudentProfilePage({
                     </button>
                   )}
                   {photoNotice && <small role="status" aria-live="polite" className="fixoku-r23-photo-notice">{photoNotice}</small>}
+                  {photoError && profile.photoStorageKey && !photoDataUrl && <p className="trainer-photo-error" role="alert">Fotoğraf kaydı var ancak görüntülenemiyor. Yeniden yükleyebilir veya kaydı kaldırabilirsiniz.</p>}
                   {canManagePhoto &&
                     Boolean(profile.photoStorageKey) && !photoDataUrl && (
                       <button

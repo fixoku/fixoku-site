@@ -46,6 +46,7 @@ type Cart = {
 };
 
 type SavedOrderSummary = {
+  canCancelUnstartedPaytr?: boolean;
   legalAccepted?: boolean;
   bankReference?: string | null;
   id: string;
@@ -115,6 +116,8 @@ export function StudentCheckoutPage({
     useState(params.get("orderId") || "");
 
   const [cancelBusy,setCancelBusy]=useState(false);
+  const [paymentUiState,setPaymentUiState]=useState("idle");
+  useEffect(()=>{setPaymentUiState("idle");setCancelMessage("");},[orderId]);
   const [cancelMessage,setCancelMessage]=useState("");
   const [savedOrder,setSavedOrder] =
     useState<SavedOrderSummary|null>(null);
@@ -421,17 +424,17 @@ export function StudentCheckoutPage({
   };
 
   const cancelUnstartedOrder=async()=>{
-    if(cancelBusy||!savedOrder||savedOrder.status!=="PENDING_PAYMENT"||savedOrder.paymentMethod!=="PAYTR")return;
+    if(cancelBusy||paymentUiState!=="idle"||!savedOrder||savedOrder.canCancelUnstartedPaytr!==true||savedOrder.status!=="PENDING_PAYMENT"||savedOrder.paymentMethod!=="PAYTR")return;
     if(!window.confirm("Ödeme başlatılmamışsa sipariş iptal edilecektir. Devam edilsin mi?"))return;
     setCancelBusy(true);setCancelMessage("");
     try{
       const response=await fetch("/api/student/orders",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify({action:"CANCEL_UNSTARTED_PAYTR",orderId:savedOrder.id})});
       const body=await response.json();
       if(!response.ok||body.order?.id!==savedOrder.id||body.order?.status!=="CANCELLED"){
-        setCancelMessage("Sipariş güvenli biçimde iptal edilemedi. Ödeme durumunu kontrol edin; yeniden ödeme yapmayın.");return;
+        setSavedOrder(current=>current?{...current,canCancelUnstartedPaytr:false}:current);setPaymentUiState("review");setCancelMessage("Sipariş güvenli biçimde iptal edilemedi. Ödeme durumunu kontrol edin; yeniden ödeme yapmayın.");return;
       }
       window.location.assign(studentProfileId?"/panel/ogrenci/paketler?studentProfileId="+encodeURIComponent(studentProfileId):"/panel/ogrenci/paketler");
-    }catch{setCancelMessage("İptal sonucu doğrulanamadı. Sipariş durumunu yeniden kontrol edin.");}
+    }catch{setSavedOrder(current=>current?{...current,canCancelUnstartedPaytr:false}:current);setPaymentUiState("review");setCancelMessage("İptal sonucu doğrulanamadı. Sipariş durumunu yeniden kontrol edin.");}
     finally{setCancelBusy(false);}
   };
 
@@ -538,20 +541,18 @@ export function StudentCheckoutPage({
             savedOrder.paymentMethod ===
               "PAYTR" && ["PENDING_PAYMENT","PAYMENT_REVIEW"].includes(savedOrder.status) && (
               <section className="trainer-checkout-step">
-                <h3>
-                  Güvenli Kart Ödemesi
-                </h3>
-
-                {savedOrder.status==="PENDING_PAYMENT" && <div style={{marginBottom:12}}>
-                  <button type="button" disabled={cancelBusy} onClick={()=>void cancelUnstartedOrder()}>{cancelBusy?"Kontrol ediliyor…":"Siparişi iptal et"}</button>
-                  <p>Yalnızca kart ödemesi henüz başlatılmadıysa iptal edilebilir.</p>
-                  {cancelMessage && <p role="alert">{cancelMessage}</p>}
+                {savedOrder.status==="PENDING_PAYMENT" && savedOrder.canCancelUnstartedPaytr===true && paymentUiState==="idle" && <div className="r417-cancel-panel">
+                  <button type="button" className="r417-cancel-button" disabled={cancelBusy} onClick={()=>void cancelUnstartedOrder()}>{cancelBusy?"Kontrol ediliyor…":"Siparişi iptal et"}</button>
+                  <small>Yalnızca kart ödemesi henüz başlatılmadıysa iptal edilebilir.</small>
                 </div>}
+                {cancelMessage && <div className="r417-cancel-panel"><p role="alert" className="r417-cancel-notice">{cancelMessage}</p><button type="button" className="r417-cancel-button" onClick={()=>window.location.reload()}>Sipariş durumunu yeniden kontrol et</button></div>}
                 <PaytrCheckout
+                  key={orderId}
                   orderId={orderId}
+                  interactionBlocked={cancelBusy || Boolean(cancelMessage)}
                   initialStatus={savedOrder.status}
                   statusUrl={`/api/student/orders?orderId=${encodeURIComponent(orderId)}`}
-                  onPaymentState={(next: string) => setSavedOrder((current) => current ? ({ ...current, status: next === "succeeded" ? "PAID" : next === "review" ? "PAYMENT_REVIEW" : current.status }) : current)}
+                  onPaymentState={(next: string) => { setPaymentUiState(next); setSavedOrder((current) => current ? ({ ...current, canCancelUnstartedPaytr: next === "idle" && current.canCancelUnstartedPaytr === true, status: next === "succeeded" ? "PAID" : next === "review" ? "PAYMENT_REVIEW" : current.status }) : current); }}
                   amountMinor={savedOrder.totalMinor}
                   summary={{
                     title:

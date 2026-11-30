@@ -16,6 +16,7 @@ export default async function handler(req, res) {
         u.id,
         u.display_name as "displayName",
         u.email,
+        exists(select 1 from trainer_profiles tp where tp.user_id=u.id and nullif(tp.photo_storage_key,'') is not null) as "hasPhoto",
         m.status as "membershipStatus",
         g.id as "qualificationId",
         qd.id as "trainingProgramId",

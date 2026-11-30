@@ -5,7 +5,7 @@ import InstallmentCampaignBanner from "../../shared/InstallmentCampaignBanner";
 
 const stateText = { idle: "Kartla güvenli ödeme başlatılmadı.", loading: "Ödeme hazırlanıyor…", ready: "Güvenli PayTR ödeme ekranı hazır.", verifying: "Ödeme doğrulanıyor…", succeeded: "Ödeme başarıyla doğrulandı.", failed: "Ödeme tamamlanmadı. Yeni bir tahsilat başlatmadan önce sipariş durumunu kontrol edin.", review: "Ödeme sonucu inceleniyor. Önceki işlem doğrulanmadan tekrar tahsilat başlatılamaz." };
 
-export default function PaytrCheckout({ orderId, summary = null, legalReady = true, configured = true, amountMinor = null, statusUrl = `/api/student/orders?orderId=${encodeURIComponent(orderId || "")}`, initialStatus = "PENDING_PAYMENT", onPaymentState = () => {} }) {
+export default function PaytrCheckout({ orderId, summary = null, legalReady = true, configured = true, amountMinor = null, statusUrl = `/api/student/orders?orderId=${encodeURIComponent(orderId || "")}`, initialStatus = "PENDING_PAYMENT", interactionBlocked = false, onPaymentState = () => {} }) {
   const [state, setState] = useState(() => initialStatus === "PAYMENT_REVIEW" ? "review" : "idle");
   const [error, setError] = useState("");
   const [iframeUrl, setIframeUrl] = useState("");
@@ -57,7 +57,7 @@ export default function PaytrCheckout({ orderId, summary = null, legalReady = tr
   }, [pollingActive, statusUrl, orderId, setPaymentState]);
 
   const start = async () => {
-    if (!legalReady || !paymentConfigured || !orderId || requestLock.current || state !== "idle") return;
+    if (interactionBlocked || !legalReady || !paymentConfigured || !orderId || requestLock.current || state !== "idle") return;
     requestLock.current = true; setIframeUrl(""); setPaymentState("loading"); setError("");
     let reviewError = false;
     try {
@@ -97,7 +97,7 @@ export default function PaytrCheckout({ orderId, summary = null, legalReady = tr
     {summary && <div className="r408-paytr-summary" style={{ background: "#f7fafc", border: "1px solid #e2e8f0", borderRadius: 12, padding: 16, marginBottom: 16 }}><strong>{summary.title}</strong><div style={{ display: "flex", justifyContent: "space-between", gap: 12, marginTop: 10, flexWrap: "wrap" }}><span>{summary.delivery}</span><strong className="r408-paytr-total">{summary.price}</strong></div></div>}
     <p role={state === "failed" || state === "review" ? "alert" : "status"} style={{ color: state === "review" ? "#92400e" : "#475569", lineHeight: 1.6 }}>{error || stateText[state]}</p>
     {!paymentConfigured && providerConfigured !== null && <p role="status">Kart ödeme sistemi şu anda yapılandırılmadı. Aktif tahsilat başlatılamaz.</p>}
-    {paymentConfigured && state === "idle" && <button type="button" className="r408-paytr-primary" onClick={start} disabled={!legalReady} style={{ width: "100%", padding: "14px 20px", fontWeight: 700, borderRadius: 10 }}>Güvenli ödemeye geç</button>}
+    {paymentConfigured && state === "idle" && <button type="button" className="r408-paytr-primary" onClick={start} disabled={!legalReady || interactionBlocked} style={{ width: "100%", padding: "14px 20px", fontWeight: 700, borderRadius: 10 }}>Güvenli ödemeye geç</button>}
     {["failed", "review"].includes(state) && <button type="button" onClick={checkStatus} style={{ width: "100%", padding: "14px 20px", fontWeight: 700, borderRadius: 10 }}>Sipariş durumunu kontrol et</button>}
     {!legalReady && <p>Zorunlu yasal onayları tamamlayın.</p>}
     {iframeUrl && <div id="paytr_iframe" style={{ marginTop: 12, overflow: "hidden", borderRadius: 12 }}><iframe id="paytriframe" title="PayTR güvenli ödeme formu" src={iframeUrl} loading="eager" referrerPolicy="strict-origin-when-cross-origin" style={{ width: "100%", minHeight: 460, height: "min(720px, calc(100vh - 220px))", border: 0, display: "block" }} /></div>}

@@ -109,10 +109,6 @@
                   {
                       "path":  "/api/internal/production-tracking-cron-r408",
                       "schedule":  "*/5 * * * *"
-                  },
-                  {
-                      "path":  "/api/internal/owner-email-template-test-r422",
-                      "schedule":  "*/5 * * * *"
                   }
               ]
 }

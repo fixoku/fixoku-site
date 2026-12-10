@@ -150,7 +150,9 @@ export function installCanonicalTracking(target = globalThis) {
     else if (/^mailto:/i.test(href)) name = "email_click";
     else if (anchor.dataset.analyticsEvent) name = anchor.dataset.analyticsEvent;
     if (!name) return;
-    pushEvent(name, { placement, cta_id: anchor.dataset.ctaId || anchor.id || undefined }, { target });
+    const digits = name === "phone_click" ? href.replace(/\D/g, "").replace(/^90/, "").replace(/^0/, "") : "";
+    const phoneType = digits ? (digits.startsWith("5") ? "mobile" : "landline") : undefined;
+    pushEvent(name, { placement, cta_id: anchor.dataset.ctaId || anchor.id || undefined, phone_type: phoneType }, { target });
   };
   const onSubmit = (event) => {
     const form = event.target;

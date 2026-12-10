@@ -9,7 +9,7 @@ export const CANONICAL_EVENTS = [
   "institution_application_submit", "student_package_interest", "start_test", "complete_test",
   "attention_test_start", "attention_test_complete", "attention_test_result_view",
   "reading_test_start", "reading_test_complete", "reading_test_result_view",
-  "digital_content_interest",
+  "digital_content_interest", "account_verified",
 ];
 
 const EVENT_ALIASES = Object.freeze({
@@ -29,7 +29,7 @@ const EVENT_CATEGORY = {
   institution_application_submit: "analytics", student_package_interest: "analytics", start_test: "analytics", complete_test: "analytics",
   attention_test_start: "analytics", attention_test_complete: "analytics", attention_test_result_view: "analytics",
   reading_test_start: "analytics", reading_test_complete: "analytics", reading_test_result_view: "analytics",
-  digital_content_interest: "analytics",
+  digital_content_interest: "analytics", account_verified: "analytics",
 };
 
 const ATTRIBUTION_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid", "fbclid", "ttclid"];

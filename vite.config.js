@@ -252,6 +252,10 @@ function betterAuthApi() {
           import('./api/public/installment-campaign.js').then(({ default: handler }) => handler(request, response)).catch(next)
           return
         }
+        if (request.url?.split('?', 1)[0] === '/api/owner/engagement-stats') {
+          import('./api/owner/engagement-stats.js').then(({ default: handler }) => handler(request, response)).catch(next)
+          return
+        }
         if (request.url?.split('?', 1)[0] === '/api/owner/installment-campaign') {
           import('./api/owner/installment-campaign.js').then(({ default: handler }) => handler(request, response)).catch(next)
           return

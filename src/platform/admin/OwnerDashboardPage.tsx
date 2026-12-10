@@ -1,4 +1,5 @@
 import { DashboardPaytrFinanceR410 } from "./PaytrFinanceSummaryR410";
+import { OwnerEngagementStatsR422 } from "./OwnerEngagementStatsR422";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { PanelIcon } from "../panel/components/PanelIcon";
@@ -426,6 +427,7 @@ export function OwnerDashboardPage() {
       </article>
     </section>
 
+    <OwnerEngagementStatsR422 from={activeRange.from} to={activeRange.to}/>
     <DashboardPaytrFinanceR410 from={activeRange.from} to={activeRange.to}/><section className="owner-v5-main-grid">
       <article className="owner-v5-card owner-v5-chart-card">
         <div className="owner-v5-section-head">

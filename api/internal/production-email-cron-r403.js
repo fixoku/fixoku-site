@@ -8,7 +8,12 @@ import {
   runOwnerEmailWorker
 } from "../../src/server/domain/owner-email-worker-r394.js";
 
+// Only fixed status words and booleans are logged here, never values or secrets,
+// so Vercel runtime logs show why a run stopped.
 function reply(res, status, body) {
+  if (status !== 200 || body?.status !== "COMPLETED" || Number(body?.ownerProcessed || 0) + Number(body?.generalProcessed || 0) > 0) {
+    console.info("FIXOKU_EMAIL_CRON", JSON.stringify({ httpStatus: status, ...body }));
+  }
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
@@ -81,7 +86,15 @@ export function createProductionEmailCron({
       smtp.transport?.secure !== true
     ) {
       return reply(res, 503, {
-        status:"SMTP_BLOCKED"
+        status:"SMTP_BLOCKED",
+        checks: {
+          provider: smtp?.provider || "NONE",
+          fromOk: smtp?.from === "bildirim@fixoku.com",
+          userOk: smtp?.transport?.auth?.user === "bildirim@fixoku.com",
+          hostOk: smtp?.transport?.host === "mail.fixoku.com",
+          portOk: smtp?.transport?.port === 465,
+          secureOk: smtp?.transport?.secure === true
+        }
       });
     }
 
@@ -141,7 +154,10 @@ export function createProductionEmailCron({
         Number(owner.reviewRequired || 0) > 0
       ) {
         return reply(res, 503, {
-          status:"REVIEW_REQUIRED"
+          status:"REVIEW_REQUIRED",
+          ownerStatus: owner.status,
+          dailySummary: owner.dailySummary || "DISABLED",
+          reviewRequired: Number(owner.reviewRequired || 0)
         });
       }
 
@@ -154,9 +170,10 @@ export function createProductionEmailCron({
         dailySummary:owner.dailySummary || "DISABLED"
       });
 
-    } catch {
+    } catch (error) {
       return reply(res, 503, {
-        status:"EMAIL_JOB_FAILED"
+        status:"EMAIL_JOB_FAILED",
+        code: String(error?.code || "").slice(0, 40) || "UNKNOWN"
       });
 
     } finally {

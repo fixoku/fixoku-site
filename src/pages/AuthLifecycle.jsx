@@ -97,6 +97,7 @@ export function RoleLoginPage({ role = "STUDENT" }) {
       if (!context.roles?.some((item) => expected.includes(item))) { setError("Bu hesap seçtiğiniz giriş alanına ait değil. Yetkili panele yönlendiriliyorsunuz."); setTimeout(() => navigate(fallbackDestination, { replace: true }), 900); return; }
       const purchaseIntent = role === "STUDENT" ? consumeStudentPurchaseIntent() : null;
       const destination = purchaseIntent ? `/panel/ogrenci/paketler?packageVersionId=${encodeURIComponent(purchaseIntent.packageVersionId)}` : (returnTo || fallbackDestination);
+      pushEvent("login", { method: "email", user_type: role === "ADMIN" ? "admin" : role.toLowerCase(), form_id: "login" });
       navigate(destination, { replace: true });
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Giriş tamamlanamadı."); } finally { setBusy(false); }
   }
@@ -193,6 +194,8 @@ export function StudentRegistrationPage() {
       if (!response.ok) {
         throw new Error(body.message || (response.status === 422 ? "Bu e-posta ile zaten bir hesap olabilir." : "Kayıt tamamlanamadı."));
       }
+      pushEvent("sign_up", { method: "email", user_type: "student", form_id: "student_registration" });
+      pushEvent("form_submit_success", { form_id: "student_registration" });
       navigate("/e-posta-dogrula?alan=ogrenci", { replace: true });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Kayıt tamamlanamadı.");
@@ -286,6 +289,7 @@ export function EmailVerificationPage() {
         if (!active) return;
         if (response.ok) {
           setVerificationState("success");
+          pushEvent("account_verified", { user_type: loginPath.includes("ogretmen") ? "trainer" : "student" }, { onceKey: "account_verified" });
           setMessage("E-posta adresiniz doğrulandı. Artık hesabınıza giriş yapabilirsiniz.");
           window.setTimeout(() => { if (active) window.location.assign(loginPath); }, 3000);
         } else {
@@ -393,6 +397,7 @@ export function TrainerApplicationPage() {
       setForm((current) => ({ ...current, password: "", passwordConfirm: "" }));
       if (result.emailVerification) navigate("/e-posta-dogrula?alan=egitmen", { replace: true });
       pushEvent("trainer_application_submit", { form_id: "trainer_application" });
+      pushEvent("sign_up", { method: "email", user_type: "trainer", form_id: "trainer_application" });
       pushEvent("form_submit_success", { form_id: "trainer_application" });
       pushEvent("generate_lead", { form_id: "trainer_application" });
     } catch {

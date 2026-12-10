@@ -2,6 +2,7 @@ import "./fixoku-paytr-r408.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import PaytrInstallmentTable from "./PaytrInstallmentTable.jsx";
 import InstallmentCampaignBanner from "../../shared/InstallmentCampaignBanner";
+import { reportPurchaseOnce } from "../../martech/purchase.js";
 
 const stateText = { idle: "Kartla güvenli ödeme başlatılmadı.", loading: "Ödeme hazırlanıyor…", ready: "Güvenli PayTR ödeme ekranı hazır.", verifying: "Ödeme doğrulanıyor…", succeeded: "Ödeme başarıyla doğrulandı.", failed: "Ödeme tamamlanmadı. Yeni bir tahsilat başlatmadan önce sipariş durumunu kontrol edin.", review: "Ödeme sonucu inceleniyor. Önceki işlem doğrulanmadan tekrar tahsilat başlatılamaz." };
 
@@ -13,7 +14,7 @@ export default function PaytrCheckout({ orderId, summary = null, legalReady = tr
   const requestLock = useRef(false);
   const paymentStateCallback = useRef(onPaymentState);
   useEffect(() => { paymentStateCallback.current = onPaymentState; }, [onPaymentState]);
-  const setPaymentState = useCallback((next) => { setState(next); paymentStateCallback.current(next); }, []);
+  const setPaymentState = useCallback((next) => { setState(next); if (next === "succeeded") reportPurchaseOnce({ orderId, amountMinor, buyer: statusUrl.includes("/api/trainer/") ? "trainer" : "student" }); paymentStateCallback.current(next); }, [orderId, amountMinor, statusUrl]);
   const pollingActive = state === "ready" || state === "verifying";
   useEffect(() => { let active = true; fetch("/api/paytr/runtime", { credentials: "same-origin", cache: "no-store" }).then(async response => response.ok ? response.json() : null).then(body => { if (active) setProviderConfigured(body?.configured === true); }).catch(() => { if (active) setProviderConfigured(false); }); return () => { active = false; }; }, []);
   const paymentConfigured = configured && providerConfigured === true;

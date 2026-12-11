@@ -49,7 +49,17 @@ function OwnerShell({ user, children }: { user: PanelContext["user"]; children: 
 // views can mount during navigation; deduping the request avoids repeatedly
 // showing the full-screen auth state for the same session.
 const panelContextCache = new Map<string, { context?: PanelContext; promise?: Promise<PanelContext> }>();
-export function clearPanelContextCache() { panelContextCache.clear(); }
+// R423: the last verified context of this tab. When moving between panel
+// pages it lets the next page render at once while the server re-checks
+// access for the new path in the background (every data API still enforces
+// permissions on its own). Logout reloads the page, which clears it.
+let lastVerifiedContext: PanelContext | null = null;
+export function clearPanelContextCache() { panelContextCache.clear(); lastVerifiedContext = null; }
+function optimisticContext(requiredRole?: string | readonly string[]) {
+  if (!lastVerifiedContext || !requiredRole) return null;
+  const allowed = Array.isArray(requiredRole) ? requiredRole : [requiredRole];
+  return allowed.some((role) => lastVerifiedContext!.roles.includes(role)) ? lastVerifiedContext : null;
+}
 async function readPanelContext(panelPath: string, required: boolean) {
   const key = `${required ? "protected" : "generic"}:${panelPath}`;
   const cached = panelContextCache.get(key);
@@ -63,6 +73,7 @@ async function readPanelContext(panelPath: string, required: boolean) {
       }
       const context = await response.json() as PanelContext;
       panelContextCache.set(key, { context });
+      lastVerifiedContext = context;
       return context;
     })
     .catch((error) => {
@@ -111,7 +122,10 @@ function VerifiedCandidateLockedPage() {
 export function ProtectedPanelEntry({ requiredRole, children }: { requiredRole?: string | readonly string[]; children?: (context: PanelContext) => ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const [state, setState] = useState<{ status: "loading" } | { status: "ready"; context: PanelContext } | { status: "denied"; code: number | null }>({ status: "loading" });
+  const [state, setState] = useState<{ status: "loading" } | { status: "ready"; context: PanelContext } | { status: "denied"; code: number | null }>(() => {
+    const context = optimisticContext(requiredRole);
+    return context ? { status: "ready", context } : { status: "loading" };
+  });
   useEffect(() => {
     let active = true;
     // New view aliases reuse the existing trainer permission checks and data APIs.

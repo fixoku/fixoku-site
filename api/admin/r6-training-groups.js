@@ -336,6 +336,7 @@ export default async function handler(req, res) {
           and g.status in ('DRAFT','ASSIGNED') and (g.scheduled_start_at is null or g.scheduled_start_at>clock_timestamp())
           and ($3::uuid is null or g.id=$3) and g.trainer_user_id is not distinct from $4::uuid
           and (select count(*) from r6_training_group_participants p where p.training_group_id=g.id and p.status='ACTIVE')<g.max_students
+          and ($3::uuid is not null or exists(select 1 from r6_training_group_participants p where p.training_group_id=g.id and p.status='ACTIVE'))
           order by g.created_at,g.id for update of g`,[input.educationStage,input.trainingType,requestedClass,input.trainerUserId||null])).rows;
         if (requestedClass && !open.length) throw Object.assign(new Error("R399_CLASS_NOT_OPEN"),{status:409});
         if (open.length) {

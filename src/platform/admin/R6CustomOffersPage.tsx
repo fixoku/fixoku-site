@@ -23,6 +23,7 @@ type Offer = {
   discountMinor: number;
   discountPercentBps: number;
   expiresAt?: string | null;
+  validityHours?: number | null;
   createdAt?: string | null;
   lines: Array<{ titleSnapshot: string; quantity: number; listGrossMinor: number; specialGrossMinor: number; vatMinor: number; grossMinor: number }>;
 };
@@ -140,6 +141,8 @@ export function R6CustomOffersPage() {
   const [kindFilter, setKindFilter] = useState<KindFilter>("ALL");
   const [lines, setLines] = useState<DraftLine[]>([]);
   const [expiresAt, setExpiresAt] = useState("");
+  const [validityHours, setValidityHours] = useState("24");
+  const [reactivateHours, setReactivateHours] = useState<Record<string, string>>({});
   const [discountPercent, setDiscountPercent] = useState(0);
   const [specialTotalText, setSpecialTotalText] = useState("");
   const [confirmHighDiscount, setConfirmHighDiscount] = useState(false);
@@ -159,7 +162,8 @@ export function R6CustomOffersPage() {
     const [offerResponse, familyResponse, packageResponse, productResponse, userResponse, trainerUserResponse, trainerPackageResponse] = await Promise.all([
       fetch("/api/admin/r6-custom-offers", { credentials: "same-origin", cache: "no-store" }),
       fetch("/api/admin/family-offers", { credentials: "same-origin", cache: "no-store" }),
-      fetch("/api/admin/packages", { credentials: "same-origin", cache: "no-store" }),
+      // R424: offers are built from the student shop catalog that the cart sells.
+      fetch("/api/admin/student-commerce-packages", { credentials: "same-origin", cache: "no-store" }),
       fetch("/api/admin/products", { credentials: "same-origin", cache: "no-store" }),
       fetch("/api/admin/users?role=STUDENT&pageSize=100", { credentials: "same-origin", cache: "no-store" }),
       fetch("/api/admin/users?role=TRAINER&pageSize=100", { credentials: "same-origin", cache: "no-store" }),
@@ -178,13 +182,14 @@ export function R6CustomOffersPage() {
     setFamilyOffers(familyBody.offers || []);
     setUsers([...new Map([...(studentUserBody.users || []), ...(trainerUserBody.users || [])].map((user) => [user.userId, user])).values()]);
 
-    const packageRows: CatalogItem[] = (packageBody.packages || []).flatMap((item: any) =>
+    const stageName: Record<string, string> = { PRIMARY: "İlkokul", MIDDLE: "Ortaokul", HIGH: "Lise", ADULT: "Yetişkin" };
+    const packageRows: CatalogItem[] = (packageBody.packages || []).filter((item: any) => item.status === "PUBLISHED" && item.panelVisible !== false).flatMap((item: any) =>
       (item.versions || [])
-        .filter((version: any) => version.status === "PUBLISHED")
+        .filter((version: any) => version.status === "PUBLISHED" && version.purchaseEnabled !== false)
         .map((version: any) => ({
           id: version.id,
           kind: "PACKAGE" as const,
-          title: version.title,
+          title: stageName[item.educationStage] ? `${version.title} · ${stageName[item.educationStage]}` : version.title,
           priceMinor: Number(version.priceMinor) || 0,
           currency: version.currency || "TRY",
           subtype: "PACKAGE",
@@ -248,9 +253,11 @@ export function R6CustomOffersPage() {
       title: offer.title,
       customer: offer.customerEmail,
       amountMinor: offer.specialGrossMinor,
-      status: offer.status,
+      // A SENT offer past its window shows as expired before the scheduler marks it.
+      status: offer.status === "SENT" && offer.expiresAt && new Date(offer.expiresAt).getTime() <= Date.now() ? "EXPIRED" : offer.status,
       createdAt: offer.createdAt || null,
       expiresAt: offer.expiresAt || null,
+      validityHours: offer.validityHours ?? null,
     }));
 
     const familyRows = familyOffers.map((offer: any) => {
@@ -267,6 +274,7 @@ export function R6CustomOffersPage() {
         status: String(offer.status || "DRAFT"),
         createdAt: offer.createdAt || offer.created_at || null,
         expiresAt: null,
+        validityHours: null,
       };
     });
 
@@ -330,6 +338,7 @@ export function R6CustomOffersPage() {
     setKindFilter("ALL");
     setLines([]);
     setExpiresAt("");
+    setValidityHours("24");
     setDiscountPercent(0);
     setSpecialTotalText("");
     setConfirmHighDiscount(false);
@@ -385,7 +394,8 @@ export function R6CustomOffersPage() {
       customerUserId: customerUserId || null,
       customerEmail: customerEmail.trim(),
       // datetime-local has no zone: convert in the browser so Istanbul time is kept.
-      expiresAt: expiresAt ? new Date(expiresAt).toISOString() : null,
+      expiresAt: validityHours ? null : expiresAt ? new Date(expiresAt).toISOString() : null,
+      validityHours: validityHours ? Number(validityHours) : null,
       confirmHighDiscount,
       lines: lines.map((line, index) => ({
         lineKind: line.kind,
@@ -421,12 +431,12 @@ export function R6CustomOffersPage() {
     await load();
   };
 
-  const action = async (id: string, actionName: string) => {
+  const action = async (id: string, actionName: string, extra: Record<string, unknown> = {}) => {
     const response = await fetch(`/api/admin/r6-custom-offers/${id}`, {
       method: "POST",
       credentials: "same-origin",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ action: actionName }),
+      body: JSON.stringify({ action: actionName, ...extra }),
     });
     const result = await response.json().catch(() => ({}));
     setMessage(response.ok ? `${statusLabel[result.offer?.status || actionName] || actionName} işlemi tamamlandı.` : result.error || "İşlem başarısız.");
@@ -513,9 +523,9 @@ export function R6CustomOffersPage() {
                 <td>{row.customer}</td>
                 <td><span className={`offer-v3-type ${row.type === "FAMILY" ? "is-family" : ""}`}>{row.type === "FAMILY" ? "Aile teklifi" : "Standart teklif"}</span></td>
                 <td><strong>{row.amountMinor == null ? "—" : money(row.amountMinor)}</strong></td>
-                <td>{row.expiresAt ? new Intl.DateTimeFormat("tr-TR", { dateStyle: "medium" }).format(new Date(row.expiresAt)) : "—"}</td>
+                <td>{row.expiresAt ? new Intl.DateTimeFormat("tr-TR", { dateStyle: "medium", timeStyle: "short" }).format(new Date(row.expiresAt)) : row.validityHours ? `${row.validityHours} saat (gönderimde başlar)` : "—"}{row.expiresAt && row.validityHours ? <small>{row.validityHours} saatlik teklif</small> : null}</td>
                 <td><span className={`offer-v3-status ${statusClass(row.status)}`}>{statusLabel[row.status] || row.status}</span></td>
-                <td>{row.type === "CUSTOM" ? <div className="offer-v3-row-actions">{row.status === "DRAFT" && <button type="button" onClick={() => void action(row.id, "send")}>Gönder</button>}{row.status === "SENT" && <button type="button" onClick={() => void action(row.id, "cancel")}>İptal</button>}{!["DRAFT", "SENT"].includes(row.status) && <span>—</span>}</div> : <button type="button" className="offer-v3-open-family" onClick={() => { chooseQuoteType("FAMILY"); setView("CREATE"); }}>Aç</button>}</td>
+                <td>{row.type === "CUSTOM" ? <div className="offer-v3-row-actions">{row.status === "DRAFT" && <button type="button" onClick={() => void action(row.id, "send")}>Gönder</button>}{row.status === "SENT" && <button type="button" onClick={() => void action(row.id, "cancel")}>İptal</button>}{row.status === "EXPIRED" && <><select aria-label="Yeni teklif süresi" value={reactivateHours[row.id] || "24"} onChange={(event) => setReactivateHours({ ...reactivateHours, [row.id]: event.target.value })}>{["12", "24", "36", "72"].map((hours) => <option key={hours} value={hours}>{hours} saat</option>)}</select><button type="button" onClick={() => void action(row.id, "reactivate", { validityHours: Number(reactivateHours[row.id] || "24") })}>Yeniden aktif et</button></>}{!["DRAFT", "SENT", "EXPIRED"].includes(row.status) && <span>—</span>}</div> : <button type="button" className="offer-v3-open-family" onClick={() => { chooseQuoteType("FAMILY"); setView("CREATE"); }}>Aç</button>}</td>
               </tr>)}
             </tbody>
           </table>
@@ -620,8 +630,9 @@ export function R6CustomOffersPage() {
                   </div>
                   <div className="offer-v3-price-card">
                     <h3>Geçerlilik</h3>
-                    <label className="offer-v3-single-field">Son geçerlilik tarihi<input type="datetime-local" value={expiresAt} onChange={(event) => setExpiresAt(event.target.value)} /></label>
-                    <div className="offer-v3-info"><OfferIcon name="clock" /><span>Geçerlilik tarihi zorunlu değildir. Boş bırakırsanız teklif mevcut sunucu kurallarıyla oluşturulur.</span></div>
+                    <label className="offer-v3-single-field">Teklif süresi<select value={validityHours} onChange={(event) => setValidityHours(event.target.value)}>{["12", "24", "36", "72"].map((hours) => <option key={hours} value={hours}>{hours} saat</option>)}<option value="">Süre sınırı yok (tarih seç)</option></select></label>
+                    {!validityHours && <label className="offer-v3-single-field">Son geçerlilik tarihi<input type="datetime-local" value={expiresAt} onChange={(event) => setExpiresAt(event.target.value)} /></label>}
+                    <div className="offer-v3-info"><OfferIcon name="clock" /><span>Süre, teklif öğrenciye gönderildiği anda başlar ve e-postada belirtilir. Satın alınmazsa süre bitmeden hatırlatma e-postaları otomatik gider; süre dolunca teklif “Süresi doldu” olarak işaretlenir.</span></div>
                   </div>
                 </div>
               </section>}
@@ -632,7 +643,7 @@ export function R6CustomOffersPage() {
                   <div><span>MÜŞTERİ</span><strong>{selectedCustomer?.displayName || "Kayıtlı müşteri seçilmedi"}</strong><small>{customerEmail || "E-posta bekleniyor"}</small></div>
                   <div><span>TEKLİF</span><strong>{title || "Başlık girilmedi"}</strong><small>{lines.length} kalem · {money(specialTotal)}</small></div>
                   <div><span>FİYAT</span><strong>{money(normalTotal)} → {money(specialTotal)}</strong><small>{money(discountMinor)} indirim · %{derivedDiscountPercent}</small></div>
-                  <div><span>GEÇERLİLİK</span><strong>{expiresAt ? new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeStyle: "short" }).format(new Date(expiresAt)) : "Süre sınırı seçilmedi"}</strong><small>Teklif oluşturulduktan sonra gönderilebilir.</small></div>
+                  <div><span>GEÇERLİLİK</span><strong>{validityHours ? `${validityHours} saat` : expiresAt ? new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeStyle: "short" }).format(new Date(expiresAt)) : "Süre sınırı seçilmedi"}</strong><small>Teklif oluşturulduktan sonra gönderilebilir.</small></div>
                 </div>
               </section>}
             </div>

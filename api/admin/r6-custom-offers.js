@@ -15,6 +15,7 @@ import {
 } from "../../src/server/domain/r6-offers.js";
 import { normalizeCurrency } from "../../src/server/domain/commerce.js";
 import { requireApplicationOrigin } from "../../src/server/auth/origin.js";
+import { normalizeOfferValidityHours, queueOfferMail, r424OfferSchemaReady, readOfferMailRow } from "../../src/server/domain/r424-custom-offer-cart.js";
 
 const json = (res, status, body) => {
   res.statusCode = status;
@@ -35,6 +36,13 @@ function offerLink(token) {
 
 async function queueOfferEmail(client, offer, token) {
   if (!offer.customer_user_id) return { status: "PENDING_ACCOUNT" };
+  // R424: the "Size özel paket teklifiniz hazır" template names the package, price and validity.
+  const mailRow = await readOfferMailRow(client, offer.id);
+  if (mailRow) {
+    const stamp = offer.expires_at ? new Date(offer.expires_at).getTime() : offer.token_hash;
+    const queued = await queueOfferMail(client, mailRow, { kind: "ready", dedupeKey: `r424-offer-ready:${offer.id}:${stamp}` });
+    return { status: queued ? "QUEUED" : "TEMPLATE_UNAVAILABLE" };
+  }
   const link = offerLink(token);
   const subject = "Size özel Fixoku teklifiniz hazır";
   const body = `Merhaba,\n\n${offer.title}\n\nSize özel teklifinizi güvenli Fixoku panelinden inceleyebilirsiniz:\n${link}\n\nBu bağlantı yalnızca teklifin müşteri hesabı ve e-posta eşleşmesiyle açılır.`;
@@ -74,6 +82,7 @@ function safeOffer(row, lines = []) {
     discountMinor: Number(row.discount_minor || 0),
     discountPercentBps: Number(row.discount_percent_bps || 0),
     expiresAt: row.expires_at,
+    validityHours: row.validity_hours == null ? null : Number(row.validity_hours),
     sentAt: row.sent_at,
     acceptedAt: row.accepted_at,
     acceptedOrderId: row.accepted_order_id,
@@ -126,9 +135,11 @@ async function resolveCanonicalLine(client, input, index) {
   if (kind === "PACKAGE") {
     const packageVersionId = String(input.packageVersionId || "");
     if (!isR6OfferUuid(packageVersionId)) throw Object.assign(new Error(`OFFER_LINE_${index}_PACKAGE_INVALID`), { status: 400 });
-    const row = (await client.query(`select pv.id as "packageVersionId",pv.title,pv.sku,pv.price_gross_minor as "priceGrossMinor",pv.price_minor as "priceMinor",pv.vat_rate_bps as "vatRateBps",p.education_stage as "educationStage",p.status as "packageStatus",pv.status as "versionStatus" from package_versions pv join packages p on p.id=pv.package_id where pv.id=$1 and ((p.audience='STUDENT' and p.catalog_scope='STUDENT_COMMERCE') or (p.audience='TRAINER' and p.catalog_scope in ('TRAINER_COMMERCE','LEGACY_EDUCATION'))) and p.panel_visible=true`, [packageVersionId])).rows[0];
+    const row = (await client.query(`select pv.id as "packageVersionId",pv.title,pv.sku,pv.price_gross_minor as "priceGrossMinor",pv.price_minor as "priceMinor",pv.vat_rate_bps as "vatRateBps",p.education_stage as "educationStage",p.status as "packageStatus",pv.status as "versionStatus",p.catalog_scope as "catalogScope" from package_versions pv join packages p on p.id=pv.package_id where pv.id=$1 and ((p.audience='STUDENT' and p.catalog_scope='STUDENT_COMMERCE') or (p.audience='TRAINER' and p.catalog_scope in ('TRAINER_COMMERCE','LEGACY_EDUCATION'))) and p.panel_visible=true`, [packageVersionId])).rows[0];
     if (!row || row.packageStatus === "RETIRED" || row.versionStatus === "RETIRED") throw Object.assign(new Error("OFFER_PACKAGE_UNAVAILABLE"), { status: 409 });
-    return { ...row, listGrossMinor: row.priceGrossMinor ?? row.priceMinor, productTypeSnapshot: "PACKAGE", packageVersionId, physicalProductId: null };
+    // R424: student packages are sold at price_minor; offers discount from that same price.
+    const listGrossMinor = row.catalogScope === "STUDENT_COMMERCE" ? row.priceMinor : row.priceGrossMinor ?? row.priceMinor;
+    return { ...row, listGrossMinor, productTypeSnapshot: "PACKAGE", packageVersionId, physicalProductId: null };
   }
   if (kind === "PRODUCT") {
     const physicalProductId = String(input.physicalProductId || "");
@@ -195,8 +206,12 @@ async function insertOffer(client, principal, body) {
   const customer = await validateCustomer(client, principal, body);
   const normalized = await normalizeLines(client, body.lines);
   assertR6HighDiscountConfirmed(normalized.summary, body.confirmHighDiscount === true);
-  const expiresAt = body.expiresAt ? assertR6OfferExpiry(body.expiresAt) : null;
   const requestedStatus = normalizeOfferStatus(body.status || "DRAFT");
+  const offerSchema = await r424OfferSchemaReady(client);
+  const validityHours = body.validityHours == null || body.validityHours === "" ? null : normalizeOfferValidityHours(body.validityHours);
+  if (validityHours && !offerSchema) throw Object.assign(new Error("OFFER_VALIDITY_SCHEMA_NOT_READY"), { status: 409 });
+  // A timed offer starts counting when it is sent.
+  const expiresAt = validityHours ? (requestedStatus === "SENT" ? new Date(Date.now() + validityHours * 3_600_000) : null) : body.expiresAt ? assertR6OfferExpiry(body.expiresAt) : null;
   if (requestedStatus === "ACCEPTED" || requestedStatus === "EXPIRED") throw Object.assign(new Error("OFFER_STATUS_INVALID"), { status: 400 });
   // Beneficiaries may be assigned after an email-only offer is claimed.  The
   // student acceptance path is the final server-side gate for every package,
@@ -207,6 +222,7 @@ async function insertOffer(client, principal, body) {
   const currency = normalizeCurrency(body.currency || "TRY");
   if (!currency) throw Object.assign(new Error("OFFER_CURRENCY_INVALID"), { status: 400 });
   const row = (await client.query(`insert into r6_custom_offers(owner_user_id,customer_user_id,customer_email,title,status,token_hash,currency,list_gross_minor,special_gross_minor,discount_minor,discount_percent_bps,expires_at,sent_at) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) returning *`, [principal.user.id, customer.customerUserId, customer.customerEmail, title, requestedStatus, tokenHash, currency, normalized.summary.listGrossMinor, normalized.summary.specialGrossMinor, normalized.summary.discountMinor, normalized.summary.discountPercentBps, expiresAt, requestedStatus === "SENT" ? new Date() : null])).rows[0];
+  if (validityHours) { row.validity_hours = validityHours; await client.query("update r6_custom_offers set validity_hours=$1 where id=$2", [validityHours, row.id]); }
   for (const line of normalized.lines) {
     const inserted = (await client.query(`insert into r6_custom_offer_lines(offer_id,line_kind,package_version_id,physical_product_id,title_snapshot,sku_snapshot,product_type_snapshot,education_stage,quantity,list_gross_minor,special_gross_minor,discount_minor,discount_percent_bps,vat_rate_bps,net_minor,vat_minor,gross_minor,line_order) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18) returning id`, [row.id, line.lineKind, line.packageVersionId, line.physicalProductId, line.titleSnapshot, line.skuSnapshot, line.productTypeSnapshot, line.educationStage, line.quantity, line.listGrossMinor, line.specialGrossMinor, line.discountMinor, line.discountPercentBps, line.vatRateBps, line.netMinor, line.vatMinor, line.grossMinor, line.lineOrder])).rows[0];
     for (const target of line.beneficiaries) await client.query("insert into r6_custom_offer_line_beneficiaries(offer_line_id,child_profile_id,student_profile_id,quantity) values($1,$2,$3,$4)", [inserted.id, target.childProfileId, target.studentProfileId, target.quantity]);
@@ -261,7 +277,22 @@ export default async function handler(req, res) {
     const current = (await client.query("select * from r6_custom_offers where id=$1 and owner_user_id=$2 for update", [id, principal.user.id])).rows[0];
     if (!current) throw Object.assign(new Error("OFFER_NOT_FOUND"), { status: 404 });
     const action = String(body.action || "").trim().toLowerCase();
-    if (req.method === "POST" && !["send", "cancel", "expire"].includes(action)) throw Object.assign(new Error("OFFER_ACTION_INVALID"), { status: 400 });
+    if (req.method === "POST" && !["send", "cancel", "expire", "reactivate"].includes(action)) throw Object.assign(new Error("OFFER_ACTION_INVALID"), { status: 400 });
+    if (req.method === "POST" && action === "reactivate") {
+      // R424: an expired offer is sent again with a new validity window and a new link.
+      const lapsed = current.status === "EXPIRED" || (current.status === "SENT" && current.expires_at && new Date(current.expires_at).getTime() <= Date.now());
+      if (!lapsed) throw Object.assign(new Error("OFFER_NOT_EXPIRED"), { status: 409 });
+      if (!(await r424OfferSchemaReady(client))) throw Object.assign(new Error("OFFER_VALIDITY_SCHEMA_NOT_READY"), { status: 409 });
+      const hours = normalizeOfferValidityHours(body.validityHours);
+      const token = createR6OfferToken();
+      const tokenHash = crypto.createHash("sha256").update(token, "utf8").digest("hex");
+      const updated = (await client.query("update r6_custom_offers set status='SENT',token_hash=$1,validity_hours=$2,expires_at=now()+make_interval(hours=>$2),sent_at=now(),updated_at=now() where id=$3 returning *", [tokenHash, hours, id])).rows[0];
+      const email = await queueOfferEmail(client, updated, token);
+      if (email.status !== "QUEUED") throw Object.assign(new Error("OFFER_EMAIL_NOT_READY"), { status: 503 });
+      await client.query("insert into platform_audit_events(actor_user_id,action,subject_type,subject_id,result,correlation_id,metadata_json) values($1,'r6.custom_offer.reactivate','r6_custom_offer',$2,'SUCCESS',$3,$4)", [principal.user.id, id, crypto.randomUUID(), JSON.stringify({ from: current.status, to: "SENT", validityHours: hours, expiresAt: updated.expires_at, emailStatus: email.status })]);
+      await client.query("commit");
+      return json(res, 200, { offer: safeOffer(updated), token, offerUrl: offerLink(token), emailStatus: email.status });
+    }
     if (req.method === "PATCH" && current.status !== "DRAFT") throw Object.assign(new Error("OFFER_IMMUTABLE_AFTER_SEND"), { status: 409 });
     if (req.method === "POST") {
       const next = action === "send" ? "SENT" : action === "cancel" ? "CANCELLED" : "EXPIRED";
@@ -271,7 +302,10 @@ export default async function handler(req, res) {
       if (next === "SENT") {
         token = createR6OfferToken();
         const tokenHash = crypto.createHash("sha256").update(token, "utf8").digest("hex");
-        updated = (await client.query("update r6_custom_offers set status='SENT',token_hash=$1,sent_at=coalesce(sent_at,now()),updated_at=now() where id=$2 returning *", [tokenHash, id])).rows[0];
+        const sendHours = body.validityHours == null || body.validityHours === "" ? (current.validity_hours == null ? null : Number(current.validity_hours)) : normalizeOfferValidityHours(body.validityHours);
+        updated = sendHours
+          ? (await client.query("update r6_custom_offers set status='SENT',token_hash=$1,validity_hours=$3,expires_at=now()+make_interval(hours=>$3),sent_at=coalesce(sent_at,now()),updated_at=now() where id=$2 returning *", [tokenHash, id, sendHours])).rows[0]
+          : (await client.query("update r6_custom_offers set status='SENT',token_hash=$1,sent_at=coalesce(sent_at,now()),updated_at=now() where id=$2 returning *", [tokenHash, id])).rows[0];
       } else {
         updated = (await client.query("update r6_custom_offers set status=$1,updated_at=now() where id=$2 returning *", [next, id])).rows[0];
       }

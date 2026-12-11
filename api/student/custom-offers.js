@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { listStudentOffers } from "../../src/server/domain/r424-custom-offer-cart.js";
 import pg from "../../src/server/db/guarded-pg.js";
 import { resolvePrincipal, requirePermission } from "../../src/server/auth/authorization.js";
 import {
@@ -276,6 +277,7 @@ export default async function handler(req, res) {
   try {
     const url = new URL(req.url || "/", "http://local");
     const token = url.searchParams.get("token") || url.searchParams.get("offerToken");
+    if (req.method === "GET" && url.searchParams.get("view") === "r424") return json(res, 200, { offers: await listStudentOffers(client, principal) });
     if (req.method === "GET" && !token) return json(res, 200, { offers: await readMatchingOffers(client, principal) });
     if (!token && req.method === "POST") return json(res, 400, { error: "OFFER_TOKEN_REQUIRED" });
     if (req.method === "GET") {

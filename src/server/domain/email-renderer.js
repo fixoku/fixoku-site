@@ -17,6 +17,8 @@ export const EMAIL_TEMPLATE_CATALOG = [
   ["password-reset", "ACCOUNT", "Şifrenizi yenileyin", "Şifre yenileme bağlantınız hazır", "Hesabınıza güvenli şekilde erişmek için yeni bir şifre belirleyin."],
   ["profile-completion", "ACCOUNT", "Profilinizi tamamlayın", "Profilinizde birkaç adım kaldı", "Size daha iyi bir Fixoku deneyimi sunabilmemiz için profilinizi tamamlayın."],
   ["order-received", "COMMERCE", "Siparişiniz alındı", "Siparişinizi aldık", "Sipariş bilgileriniz kaydedildi. Güncel durumu panelinizden takip edebilirsiniz."],
+  ["custom-offer-ready", "COMMERCE", "Size özel paket teklifiniz hazır", "Size özel paket teklifiniz hazır", "Size özel fiyatlı paket teklifiniz öğrenci panelinizde hazır."],
+  ["custom-offer-reminder", "COMMERCE", "Size özel teklifinizin süresi doluyor", "Özel teklifinizin süresi doluyor", "Size özel paket teklifinizin süresi yakında doluyor."],
   ["payment-successful", "COMMERCE", "Ödemeniz başarıyla alındı", "Ödemeniz onaylandı", "Ödemeniz güvenli şekilde işlendi. Siparişiniz hazırlanmaya başlayacak."],
   ["bank-transfer-rejected", "COMMERCE", "FIXOKU | Havale/EFT ödemeniz onaylanmadı", "Ödemeniz onaylanmadı", "Havale/EFT ödemeniz onaylanmadı."],
   ["payment-failed", "COMMERCE", "Ödeme tamamlanamadı", "Ödeme işlemi tamamlanamadı", "Ödeme sağlayıcısı işlemi tamamlayamadı. Siparişinizi panelden yeniden deneyebilirsiniz."],

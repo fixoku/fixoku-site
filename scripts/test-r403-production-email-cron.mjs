@@ -121,6 +121,7 @@ console.log("CRON_FAIL_CLOSED=7_OF_7_PASS");
 
 for(const lockAvailable of [false,true]){
   let ownerCalls=0;
+  let offerCalls=0;
   let generalCalls=0;
   let released=0;
   let ended=0;
@@ -147,6 +148,10 @@ for(const lockAvailable of [false,true]){
         ended++;
       }
     });},
+    offerWorker:async()=>{
+      offerCalls++;
+      return {expired:0,reminders:0};
+    },
     ownerWorker:async()=>{
       ownerCalls++;
       return {
@@ -179,11 +184,13 @@ for(const lockAvailable of [false,true]){
 
   assert.equal(ownerCalls,lockAvailable?1:0);
   assert.equal(generalCalls,lockAvailable?1:0);
+  assert.equal(offerCalls,lockAvailable?1:0);
   assert.equal(released,1);
   assert.equal(ended,1);
   assert.equal(
     sqlCalls.length,
-    lockAvailable?2:1
+    // lock, offer-step begin/commit, unlock
+    lockAvailable?4:1
   );
 
   assert(

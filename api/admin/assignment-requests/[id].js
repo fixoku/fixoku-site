@@ -201,7 +201,10 @@ export default async function handler(req,res){
     const assignment=(await c.query("insert into trainer_assignments(trainer_user_id,enrollment_id,status) values($1,$2,'ACTIVE') returning id",[input.trainerId,locked.enrollment_id])).rows[0];
     const versions=(await c.query(`select distinct coalesce(oi.package_version_id,pe.package_version_id) as id from package_entitlement_enrollments pee join package_entitlements pe on pe.id=pee.package_entitlement_id left join orders o on o.id=pe.source_order_id left join order_items oi on oi.id=pee.source_order_item_id where pee.enrollment_id=$1 and pe.status='ACTIVE' and pe.revoked_at is null and pe.effective_at<=now() and (pe.expires_at is null or pe.expires_at>now()) and (pe.source_type='OWNER_MANUAL' or o.status in ('PAID','PARTIALLY_REFUNDED'))`,[locked.enrollment_id])).rows;
     if(versions.length!==1 || !versions[0].id) throw Object.assign(new Error('COMPENSATION_PACKAGE_AMBIGUOUS'),{status:409});
-    const tariffApproval = freeAssignment ? null : await assertR410PayoutApproval(c,{
+    // R424: on a trainer change the Owner sets the new trainer's payout directly.
+    const ownerSetPayout = isReassignment && !freeAssignment && input.payoutApproval?.approved===true && input.payoutApproval?.custom===true && input.payoutApproval?.amountMinor===input.compensationMinor;
+    if (ownerSetPayout) await c.query("insert into platform_audit_events(actor_user_id,action,subject_type,subject_id,result,correlation_id,metadata_json) values($1,'r424.reassignment_payout.owner_set','trainer_assignment',$2,'SUCCESS',gen_random_uuid(),$3)",[principal.user.id,assignment.id,JSON.stringify({amountMinor:input.compensationMinor,previousTrainerUserId:previous?.trainer_user_id||null,approvedBy:principal.user.id})]);
+    const tariffApproval = freeAssignment || ownerSetPayout ? null : await assertR410PayoutApproval(c,{
       supplied:input.payoutApproval,mode:"INDIVIDUAL",activeStudentCount:0,
       compensationMinor:input.compensationMinor
     });

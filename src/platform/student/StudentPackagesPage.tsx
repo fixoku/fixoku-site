@@ -10,6 +10,7 @@ import {
 } from "../../data/fixokuPackageCardContent";
 import "./student-portal.css";
 import { StudentR6CommercePanel } from "./StudentR6CommercePanel";
+import { StudentCustomOffersR424 } from "./StudentCustomOffersR424";
 import { pushEvent } from "../../martech/events.js";
 import InstallmentCampaignBanner from "../../shared/InstallmentCampaignBanner";
 
@@ -733,6 +734,8 @@ export function StudentPackagesPage({
           );
         })}
       </section>
+
+      <StudentCustomOffersR424 />
     </>,
   );
 }

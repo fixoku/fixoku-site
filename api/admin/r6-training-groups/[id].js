@@ -53,7 +53,7 @@ export default async function handler(req, res) {
       await assertTrainerEligible(client,trainerId,group.required_qualification_id);
       const count = (await client.query("select count(*)::int as n from r6_training_group_participants where training_group_id=$1 and status='ACTIVE'",[id])).rows[0].n;
       if (count<1 || count>group.max_students) throw Object.assign(new Error("R399_CLASS_CAPACITY"),{status:409});
-      const open = (await client.query(`select g.id from r6_training_groups g where g.trainer_user_id=$1 and g.education_stage=$2 and g.training_type=$3 and g.mode='GROUP' and g.status in ('DRAFT','ASSIGNED') and (g.scheduled_start_at is null or g.scheduled_start_at>clock_timestamp()) and (select count(*) from r6_training_group_participants p where p.training_group_id=g.id and p.status='ACTIVE')<g.max_students limit 1 for update of g`,[trainerId,group.education_stage,group.training_type])).rows[0];
+      const open = (await client.query(`select g.id from r6_training_groups g where g.trainer_user_id=$1 and g.education_stage=$2 and g.training_type=$3 and g.mode='GROUP' and g.status in ('DRAFT','ASSIGNED') and (g.scheduled_start_at is null or g.scheduled_start_at>clock_timestamp()) and (select count(*) from r6_training_group_participants p where p.training_group_id=g.id and p.status='ACTIVE') between 1 and g.max_students-1 limit 1 for update of g`,[trainerId,group.education_stage,group.training_type])).rows[0];
       if (open) throw Object.assign(new Error("R399_EXISTING_OPEN_CLASS_REQUIRED"),{status:409});
       const number = (await client.query("select coalesce(max(class_number),0)+1 as n from r6_training_groups where trainer_user_id=$1",[trainerId])).rows[0].n;
       const updated = (await client.query("update r6_training_groups set trainer_user_id=$1,class_number=$2,status='ASSIGNED',updated_at=now() where id=$3 returning *",[trainerId,number,id])).rows[0];
@@ -131,6 +131,9 @@ export default async function handler(req, res) {
       const totals=(await client.query("select count(*)::int as active,coalesce(sum(compensation_minor) filter(where billable),0)::bigint as amount from r6_training_group_participants where training_group_id=$1 and status='ACTIVE'",[id])).rows[0];
       if(Number(totals.amount)>2147483647) fail("COMPENSATION_TOTAL_INVALID");
       await client.query("update r6_training_groups set projected_payout_minor=$2,updated_at=now() where id=$1",[id,Number(totals.amount)]);
+      // R424: a class whose last student was removed is closed, so it no longer
+      // counts as an open class and never blocks the trainer's next class.
+      if(Number(totals.active)===0) await client.query("update r6_training_groups set status='CANCELLED',updated_at=now() where id=$1 and status in ('DRAFT','ASSIGNED')",[id]);
       await audit("r399.class.participant_removed",{participantId,enrollmentId:participant.enrollment_id,reason,previousStatus:participant.status,compensationMinor:participant.compensation_minor});
       await queueR399ClassTrainerNotice(client,group,"R399_CLASS_STUDENT_REMOVED",participantId);
       if (participant.enrollment_id && process.env.FIXOKU_OWNER_NOTIFICATIONS_ENABLED === "1") {

@@ -10,6 +10,7 @@ import { allocatePackageGrossCapped } from "./package-price-allocation.js";
 import { queueRolePanelNotifications } from "./panel-notifications.js";
 import { ensurePaytrPaymentAttempt, paytrRuntime } from "../payments/paytr.js";
 import { validateStudentTrainingDefinitions } from "./student-package-entitlements.js";
+import { applyOfferToCartItem, linkOfferOrder, r424OfferSchemaReady } from "./r424-custom-offer-cart.js";
 
 function error(code, status = 400) { return Object.assign(new Error(code), { code, status }); }
 const parseJson = (value, yedek) => {
@@ -87,7 +88,8 @@ export async function readStudentCart(client, principal, requestedProfileId = nu
     beneficiary = await resolveBeneficiary(client, principal, requestedProfileId);
     rows = (await client.query("select package_version_id as \"packageVersionId\", null::education_stage as \"catalogEducationStage\", null::text as \"catalogGrade\" from student_cart_items where buyer_user_id=$1 and beneficiary_student_profile_id=$2 and (($3::uuid is null and beneficiary_child_profile_id is null) or beneficiary_child_profile_id=$3) order by created_at", [principal.user.id, beneficiary.studentProfileId, beneficiary.childProfileId || null])).rows;
   } else {
-    const accountRows = (await client.query("select package_version_id as \"packageVersionId\", catalog_education_stage as \"catalogEducationStage\", catalog_grade as \"catalogGrade\" from student_cart_items where buyer_user_id=$1 and beneficiary_student_profile_id is null and package_version_id is not null order by created_at", [principal.user.id])).rows;
+    const offerColumn = (await r424OfferSchemaReady(client)) ? "custom_offer_id" : "null::uuid";
+    const accountRows = (await client.query("select package_version_id as \"packageVersionId\", catalog_education_stage as \"catalogEducationStage\", catalog_grade as \"catalogGrade\", " + offerColumn + " as \"customOfferId\" from student_cart_items where buyer_user_id=$1 and beneficiary_student_profile_id is null and package_version_id is not null order by created_at", [principal.user.id])).rows;
     if (await studentCartSupportsFamilyOffers(client)) {
       familyRows = (await client.query("select family_offer_id as \"familyOfferId\", family_offer_revision_number as \"familyOfferRevisionNumber\" from student_cart_items where buyer_user_id=$1 and beneficiary_student_profile_id is null and family_offer_id is not null order by created_at", [principal.user.id])).rows;
     }
@@ -103,7 +105,13 @@ export async function readStudentCart(client, principal, requestedProfileId = nu
     rows = accountRows;
   }
   const items = [];
-  for (const row of rows) items.push(await readEligibleStudentCommerceVersion(client, principal, row.packageVersionId, beneficiary.accountLevel ? null : (beneficiary.childProfileId || beneficiary.studentProfileId), beneficiary.accountLevel ? { catalogEducationStage: row.catalogEducationStage || beneficiary.educationStage, catalogGrade: row.catalogGrade ?? beneficiary.grade } : null));
+  for (const row of rows) {
+    const item = await readEligibleStudentCommerceVersion(client, principal, row.packageVersionId, beneficiary.accountLevel ? null : (beneficiary.childProfileId || beneficiary.studentProfileId), beneficiary.accountLevel ? { catalogEducationStage: row.catalogEducationStage || beneficiary.educationStage, catalogGrade: row.catalogGrade ?? beneficiary.grade } : null);
+    if (!row.customOfferId) { items.push(item); continue; }
+    // R424: an offer row is only sold at the offer price; a lapsed offer leaves the cart.
+    const offered = await applyOfferToCartItem(client, principal, item, row.customOfferId);
+    if (offered) items.push(offered);
+  }
   for (const row of familyRows) {
     const family = await readFamilyOfferCartItem(client, principal.user.id, row.familyOfferId, row.familyOfferRevisionNumber);
     items.push(family);
@@ -289,6 +297,7 @@ export async function createStudentCommerceOrder(client, principal, input, { man
     }
     const orderVatRateBps = itemVatRates.size === 1 ? [...itemVatRates][0] : null;
     await client.query("update orders set list_gross_minor=$1,sale_gross_minor=$2,discount_minor=$3,discount_percent_bps=$4,vat_net_minor=$5,vat_minor=$6,vat_rate_bps=$7,updated_at=now() where id=$8", [listGrossTotal, saleGrossTotal, discountTotal, listGrossTotal ? Math.round(discountTotal * 10000 / listGrossTotal) : 0, vatNetTotal, vatTotal, orderVatRateBps, order.id]);
+    await linkOfferOrder(client, order.id, cart.items);
     Object.assign(order, { list_gross_minor: listGrossTotal, sale_gross_minor: saleGrossTotal, discount_minor: discountTotal, discount_percent_bps: listGrossTotal ? Math.round(discountTotal * 10000 / listGrossTotal) : 0, vat_net_minor: vatNetTotal, vat_minor: vatTotal, vat_rate_bps: orderVatRateBps });
     const legalEvidence = studentLegalAcceptance(input.legalAcceptance, {
       order,

@@ -2642,3 +2642,25 @@ li.is-done strong{
     width:100%;
   }
 }
+
+/* R424: timed custom offers under the student packages. */
+.student-custom-offers-r424{margin:28px 0 8px;padding:22px;border:1px solid #e9d8f4;border-radius:16px;background:linear-gradient(180deg,#fbf7fe,#fff)}
+.student-custom-offers-r424 h2{margin:0 0 4px;color:#311348;font-size:22px}
+.student-custom-offers-r424__lead{margin:0 0 16px;color:#5b6270}
+.student-custom-offers-r424__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.student-custom-offer-r424{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid #e5e8eb;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(49,19,72,.06)}
+.student-custom-offer-r424.is-expired{opacity:.6}
+.student-custom-offer-r424 h3{margin:0;color:#311348;font-size:18px}
+.student-custom-offer-r424__badge{align-self:flex-start;padding:4px 10px;border-radius:999px;background:#6b21a8;color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em}
+.student-custom-offer-r424__subtitle{margin:0;color:#5b6270;font-size:14px}
+.student-custom-offer-r424__price{display:flex;align-items:baseline;gap:10px;margin:4px 0 0}
+.student-custom-offer-r424__price s{color:#8a909b}
+.student-custom-offer-r424__price strong{color:#168548;font-size:24px}
+.student-custom-offer-r424__timer{margin:0;padding:8px 10px;border-radius:9px;background:#fff3dc;color:#8a5314;font-size:14px}
+.student-custom-offer-r424__timer b{font-variant-numeric:tabular-nums}
+.student-custom-offer-r424__timer.is-urgent{background:#fde8e8;color:#a61b1b;font-weight:700}
+.student-custom-offer-r424__timer.is-expired{background:#eef0f3;color:#5b6270}
+.student-custom-offer-r424__done{margin:0;color:#168548;font-weight:700}
+.student-custom-offer-r424__cta{margin-top:auto;min-height:44px;padding:10px 16px;border:0;border-radius:10px;background:#6b21a8;color:#fff;font-weight:800;cursor:pointer}
+.student-custom-offer-r424__cta:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:700px){.student-custom-offers-r424{padding:16px}}

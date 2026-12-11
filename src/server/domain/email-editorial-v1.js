@@ -813,6 +813,62 @@ export const EMAIL_EDITORIAL_V1 = Object.freeze({
       "campaignTitle"
     ],
     "status": "review"
+  },
+  "custom-offer-ready": {
+    "subject": "Fixoku | Size özel paket teklifiniz hazır",
+    "title": "Size özel paket teklifiniz hazır",
+    "paragraphs": [
+      "Sizin için özel fiyatlı bir paket teklifi hazırladık. Teklifinizi öğrenci panelinizdeki Paketler sayfasında, Size özel teklifler başlığı altında bulabilirsiniz.",
+      "Teklif yalnızca aşağıda belirtilen süre boyunca geçerlidir. Süre dolmadan paketi sepetinize ekleyip satın alma adımlarını tamamlayabilirsiniz."
+    ],
+    "fields": [
+      { "label": "Paket", "key": "packageName" },
+      { "label": "Liste fiyatı", "key": "discount" },
+      { "label": "Size özel fiyat", "key": "amount" },
+      { "label": "Teklif süresi", "key": "dueDate" }
+    ],
+    "cta": "Teklifimi görüntüle",
+    "path": "/panel/ogrenci/paketler#ozel-teklifler",
+    "fixture": {
+      "recipientName": "Deniz Yılmaz",
+      "packageName": "Hızlı Okuma Başlangıç Paketi",
+      "discount": "3.000 ₺",
+      "amount": "2.400 ₺",
+      "dueDate": "24 saat · 12.12.2026 15:30'a kadar"
+    },
+    "required": [
+      "packageName",
+      "amount",
+      "dueDate"
+    ],
+    "status": "review"
+  },
+  "custom-offer-reminder": {
+    "subject": "Fixoku | Size özel teklifinizin süresi doluyor",
+    "title": "Özel teklifinizin süresi doluyor",
+    "paragraphs": [
+      "Size özel hazırladığımız paket teklifinin süresi yakında doluyor. Süre bittiğinde özel fiyat kullanılamaz hâle gelir.",
+      "Teklifinizi öğrenci panelinizdeki Paketler sayfasında, Size özel teklifler başlığı altında inceleyip sepetinize ekleyebilirsiniz."
+    ],
+    "fields": [
+      { "label": "Paket", "key": "packageName" },
+      { "label": "Size özel fiyat", "key": "amount" },
+      { "label": "Kalan süre", "key": "dueDate" }
+    ],
+    "cta": "Teklifimi görüntüle",
+    "path": "/panel/ogrenci/paketler#ozel-teklifler",
+    "fixture": {
+      "recipientName": "Deniz Yılmaz",
+      "packageName": "Hızlı Okuma Başlangıç Paketi",
+      "amount": "2.400 ₺",
+      "dueDate": "Yaklaşık 6 saat · 12.12.2026 15:30'a kadar"
+    },
+    "required": [
+      "packageName",
+      "amount",
+      "dueDate"
+    ],
+    "status": "review"
   }
 });
 

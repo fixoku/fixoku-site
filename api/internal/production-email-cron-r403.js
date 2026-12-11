@@ -7,6 +7,21 @@ import {
 import {
   runOwnerEmailWorker
 } from "../../src/server/domain/owner-email-worker-r394.js";
+import { runCustomOfferScheduler } from "../../src/server/domain/r424-custom-offer-cart.js";
+
+// R424: one transaction per run, so a reminder mark and its email are kept together.
+async function runOfferStep(client, offerWorker) {
+  try {
+    await client.query("begin");
+    const result = await offerWorker(client, { now: new Date() });
+    await client.query("commit");
+    return result;
+  } catch (error) {
+    await client.query("rollback").catch(() => {});
+    console.info("FIXOKU_OFFER_CRON", JSON.stringify({ status: "FAILED", code: String(error?.code || "").slice(0, 40) || "UNKNOWN" }));
+    return { status: "FAILED" };
+  }
+}
 
 // Only fixed status words and booleans are logged here, never values or secrets,
 // so Vercel runtime logs show why a run stopped.
@@ -43,7 +58,8 @@ export function createProductionEmailCron({
     connectionTimeoutMillis: 5000
   }),
   generalWorker = processOutboxBatch,
-  ownerWorker = runOwnerEmailWorker
+  ownerWorker = runOwnerEmailWorker,
+  offerWorker = runCustomOfferScheduler
 } = {}) {
   return async function handler(req, res) {
     if (req.method !== "GET") {
@@ -141,6 +157,8 @@ export function createProductionEmailCron({
         env
       });
 
+      const offers = await runOfferStep(client, offerWorker);
+
       const general = await generalWorker({
         client,
         env,
@@ -167,7 +185,9 @@ export function createProductionEmailCron({
         generalStatus:general.status,
         ownerProcessed:Number(owner.processed || 0),
         generalProcessed:Number(general.processed || 0),
-        dailySummary:owner.dailySummary || "DISABLED"
+        dailySummary:owner.dailySummary || "DISABLED",
+        offerReminders:Number(offers?.reminders || 0),
+        offersExpired:Number(offers?.expired || 0)
       });
 
     } catch (error) {

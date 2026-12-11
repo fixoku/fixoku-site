@@ -89,7 +89,8 @@ export const EMAIL_EVENT_TEMPLATE_MAP = Object.freeze({
   ADMIN_INVITATION: "welcome",
   TRAINING_REVIEW_SUBMITTED: "support-request-received",
   R6_TRAINING_COMPLETED: "education-completed",
-  R6_CUSTOM_OFFER_SENT: "order-received",
+  R6_CUSTOM_OFFER_SENT: "custom-offer-ready",
+  R6_CUSTOM_OFFER_REMINDER: "custom-offer-reminder",
 });
 
 const catalogById = new Map(EMAIL_TEMPLATE_CATALOG.map((template) => [template.id, template]));
@@ -266,6 +267,7 @@ export function buildEmailSnapshot({ eventType, record, metadata = {}, body = ""
     ctaPath: String(metadata.path || "/giris"),
     reference: String(metadata.reference || eventType || "FIXOKU_EVENT"),
     amount: String(metadata.amount || "—"),
+    discount: String(metadata.discount || "—"),
     packageName: String(metadata.packageName || metadata.programName || "Fixoku eğitim paketi"),
     programName: String(metadata.programName || metadata.packageName || "Fixoku eğitimi"),
     completionDate: String(metadata.completionDate || metadata.date || "—"),

@@ -67,7 +67,10 @@ function ownsOffer(row, principal) {
   return Boolean(email) && String(row.customer_email || "").trim().toLowerCase() === email;
 }
 
-const orderOpen = (row) => Boolean(row.accepted_order_id) && row.order_status && row.order_status !== "CANCELLED";
+// Orders that still hold (or used) the offer; failed or cancelled ones free it again.
+export const R424_OFFER_HOLDING_ORDER_STATUSES = Object.freeze(["PENDING_PAYMENT", "PAYMENT_REVIEW", "PAID", "PARTIALLY_REFUNDED", "REFUNDED"]);
+const HOLDING_SQL = "('PENDING_PAYMENT','PAYMENT_REVIEW','PAID','PARTIALLY_REFUNDED','REFUNDED')";
+const orderOpen = (row) => Boolean(row.accepted_order_id) && R424_OFFER_HOLDING_ORDER_STATUSES.includes(String(row.order_status || ""));
 
 function cartIssue(row, now = new Date()) {
   if (row.status !== "SENT") return row.status === "ACCEPTED" ? "OFFER_ALREADY_ACCEPTED" : "OFFER_NOT_ACTIVE";
@@ -113,7 +116,7 @@ export async function listStudentOffers(client, principal) {
   const email = String(principal.user?.email || "").trim().toLowerCase();
   const rows = (await client.query(`${OFFER_SQL}
     where (o.customer_user_id=$1 or (o.customer_user_id is null and lower(o.customer_email)=$2))
-      and (o.status='ACCEPTED' or (o.status='SENT' and (o.expires_at is null or o.expires_at>now()) ) or (o.status='SENT' and ord.status is not null and ord.status<>'CANCELLED'))
+      and (o.status='ACCEPTED' or (o.status='SENT' and (o.expires_at is null or o.expires_at>now()) ) or (o.status='SENT' and ord.status::text in ${HOLDING_SQL}))
     order by o.sent_at desc nulls last,o.created_at desc limit 50`, [principal.user.id, email])).rows;
   const schemaReady = await r424OfferSchemaReady(client);
   const inCart = schemaReady ? new Set((await client.query("select custom_offer_id from student_cart_items where buyer_user_id=$1 and custom_offer_id is not null", [principal.user.id])).rows.map((r) => String(r.custom_offer_id))) : new Set();
@@ -180,12 +183,12 @@ export async function runCustomOfferScheduler(client, { now = new Date(), limit 
     from orders ord where ord.id=o.accepted_order_id and o.status='SENT' and ord.status in ('PAID','PARTIALLY_REFUNDED') returning o.id`)).rowCount;
   const expiredRows = (await client.query(`update r6_custom_offers o set status='EXPIRED',updated_at=now()
     where o.status='SENT' and o.expires_at is not null and o.expires_at<=$1
-      and not exists(select 1 from orders ord where ord.id=o.accepted_order_id and ord.status<>'CANCELLED')
+      and not exists(select 1 from orders ord where ord.id=o.accepted_order_id and ord.status::text in ${HOLDING_SQL})
     returning o.id`, [now])).rows;
   if (expiredRows.length) await client.query("delete from student_cart_items where custom_offer_id=any($1::uuid[])", [expiredRows.map((r) => r.id)]);
   const candidates = (await client.query(`${OFFER_SQL}
     where o.status='SENT' and o.validity_hours is not null and o.expires_at>$1 and o.customer_user_id is not null
-      and (ord.status is null or ord.status='CANCELLED')
+      and (ord.status is null or ord.status::text not in ${HOLDING_SQL})
     order by o.expires_at limit $2`, [now, limit])).rows;
   let reminders = 0;
   for (const row of candidates) {
@@ -212,6 +215,6 @@ export async function linkOfferOrder(client, orderId, items) {
     if (!item.customOfferId) continue;
     await client.query(`update r6_custom_offers o set accepted_order_id=$1,updated_at=now()
       where o.id=$2 and o.status='SENT'
-        and (o.accepted_order_id is null or exists(select 1 from orders x where x.id=o.accepted_order_id and x.status='CANCELLED'))`, [orderId, item.customOfferId]);
+        and (o.accepted_order_id is null or not exists(select 1 from orders x where x.id=o.accepted_order_id and x.status::text in ${HOLDING_SQL}))`, [orderId, item.customOfferId]);
   }
 }

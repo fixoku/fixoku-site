@@ -20,7 +20,7 @@ import {
   formatSocialProofCount,
   TRAINED_STUDENT_COUNT,
 } from "../src/data/socialProof.js";
-import { buildContentSchemas } from "../src/utils/seoSchemas.js";
+import { buildContentSchemas, getRouteFaqs, SEO_OG_IMAGE_PATH } from "../src/utils/seoSchemas.js";
 import { startRenderedServer } from "./rendered-server.mjs";
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -178,10 +178,19 @@ for (const route of publicRouteRegistry) {
     `${route.path}: Open Graph alanları doğru.`,
   );
   check(
-    getMeta(html, "name", "twitter:card") === "summary" &&
+    getMeta(html, "name", "twitter:card") === "summary_large_image" &&
+      getMeta(html, "name", "twitter:image") === buildSiteUrl(SEO_OG_IMAGE_PATH) &&
+      getMeta(html, "property", "og:image") === buildSiteUrl(SEO_OG_IMAGE_PATH) &&
       getMeta(html, "name", "twitter:title") === route.title &&
       getMeta(html, "name", "twitter:description") === route.description,
     `${route.path}: Twitter metadata doğru.`,
+  );
+  const routeFaqs = getRouteFaqs(route);
+  const visibleText = getVisibleText(html).replace(/\s+/g, " ");
+  check(
+    routeFaqs.every((item) => visibleText.includes(item.q) && visibleText.includes(item.a)) &&
+      schemaTypes.includes("FAQPage") === routeFaqs.length > 0,
+    `${route.path}: FAQPage yalnızca sayfada görünen soru-cevaplarla yayınlanıyor.`,
   );
   check(
     expectedSchemaTypes.length > 0 &&
@@ -242,7 +251,9 @@ const studentLandingRendered = renderedByPath.get(studentReadingLandingRoute.pat
 const institutionLandingRendered = renderedByPath.get(institutionReadingLandingRoute.path);
 const homeCanonical = buildSiteUrl("/");
 const homeSchemaRoot = homeRendered?.schemas?.[0];
-const homeSchemaNodes = getSchemaNodes(homeRendered?.schemas ?? []);
+// R424: the homepage FAQ is a separate FAQPage script after the main graph.
+const homeGraphSchemas = (homeRendered?.schemas ?? []).filter((schema) => schema?.["@type"] !== "FAQPage");
+const homeSchemaNodes = getSchemaNodes(homeGraphSchemas);
 const homeOrganization = homeSchemaNodes.find((schema) => schema?.["@type"] === "Organization");
 const homeWebsite = homeSchemaNodes.find((schema) => schema?.["@type"] === "WebSite");
 const homeWebpage = homeSchemaNodes.find((schema) => schema?.["@type"] === "WebPage");
@@ -257,11 +268,11 @@ const contactMainText = getVisibleText(contactMainHtml);
 const contactMainHrefs = getHrefValues(contactMainHtml);
 check(
   JSON.stringify(homeRendered?.schemaTypes) ===
-    JSON.stringify(["Organization", "WebSite", "WebPage"]),
+    JSON.stringify(["Organization", "WebSite", "WebPage", "FAQPage"]),
   "Ana sayfa ilk HTML Organization, WebSite ve WebPage şemalarını içeriyor.",
 );
 check(
-  homeRendered?.schemas?.length === 1 &&
+  homeGraphSchemas.length === 1 &&
     homeSchemaRoot?.["@context"] === "https://schema.org" &&
     homeSchemaRoot?.["@graph"]?.length === 3 &&
     homeSchemaNodes.every((schema) => !schema?.["@context"]),
@@ -296,7 +307,6 @@ check(
 check(
   !homeRendered?.html.includes("localhost") &&
     ![
-      "FAQPage",
       "LocalBusiness",
       "Product",
       "Course",
@@ -352,7 +362,7 @@ check(
 );
 check(
   JSON.stringify(contactRendered?.schemaTypes) ===
-    JSON.stringify(["ContactPage", "BreadcrumbList"]) &&
+    JSON.stringify(["ContactPage", "BreadcrumbList", "FAQPage"]) &&
     contactRendered?.html.includes('aria-label="İçerik yolu"') &&
     contactRendered?.html.includes('aria-current="page">İletişim'),
   "İletişim ilk HTML ContactPage, BreadcrumbList ve görünür breadcrumb içeriyor.",
@@ -415,7 +425,7 @@ const forbiddenStudentLandingPhrases = [
 check(
   studentLandingRendered &&
     JSON.stringify(studentLandingRendered.schemaTypes) ===
-      JSON.stringify(["WebPage", "BreadcrumbList"]) &&
+      JSON.stringify(["WebPage", "BreadcrumbList", "FAQPage"]) &&
     getH1Count(studentLandingHtml) === 1 &&
     studentLandingHtml.includes(studentReadingLandingRoute.heading) &&
     forbiddenStudentLandingPhrases.every((phrase) => !studentLandingHtml.includes(phrase)),
@@ -470,10 +480,10 @@ const institutionFormHtml = institutionLandingHtml.match(
 check(
   institutionLandingRendered &&
     JSON.stringify(institutionLandingRendered.schemaTypes) ===
-      JSON.stringify(["WebPage", "BreadcrumbList"]) &&
+      JSON.stringify(["WebPage", "BreadcrumbList", "FAQPage"]) &&
     getH1Count(institutionLandingHtml) === 1 &&
     institutionLandingHtml.includes(institutionReadingLandingRoute.heading) &&
-    !["FAQPage", "Review", "AggregateRating", "Offer"].some((type) =>
+    !["Review", "AggregateRating", "Offer"].some((type) =>
       institutionLandingHtml.includes(`\"@type\":\"${type}\"`),
     ),
   "Kurum landing ilk HTML'i WebPage + BreadcrumbList, tek H1 ve güvenli schema sözleşmesini karşılıyor.",

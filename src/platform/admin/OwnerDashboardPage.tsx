@@ -427,7 +427,6 @@ export function OwnerDashboardPage() {
       </article>
     </section>
 
-    <OwnerEngagementStatsR422 from={activeRange.from} to={activeRange.to}/>
     <DashboardPaytrFinanceR410 from={activeRange.from} to={activeRange.to}/><section className="owner-v5-main-grid">
       <article className="owner-v5-card owner-v5-chart-card">
         <div className="owner-v5-section-head">
@@ -542,5 +541,6 @@ export function OwnerDashboardPage() {
     </section>
 
 
+    <OwnerEngagementStatsR422 from={activeRange.from} to={activeRange.to}/>
   </main>;
 }

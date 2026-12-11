@@ -12,6 +12,7 @@ import {
   AssessmentTestExperience,
 } from "./components/assessment/AssessmentTests.jsx";
 import { INSTITUTION_READING_LANDING_PATH } from "./data/institutionReadingLanding.js";
+import { getPageFaqs } from "./data/seoFaqs.js";
 
 const subscribeToViewport = (callback) => {
   if (typeof window === "undefined") return () => {};
@@ -1237,48 +1238,18 @@ function App() {
       <h2 className="faq-title">Fixoku Hakkında Sık Sorulan Sorular</h2>
 
       <div className="faq-list">
-        <details className="faq-item">
-          <summary>
-            <span className="faq-left">
-              <span className="faq-arrow">➜</span>
-              <span>Fixoku eğitimi kaç gün sürer?</span>
-            </span>
-            <span className="faq-toggle" />
-          </summary>
-          <div className="faq-answer">
-            Eğitim programı öğrencinin seviyesine göre planlanır. Genel olarak
-            21 günlük temel sistem uygulanır.
-          </div>
-        </details>
-
-        <details className="faq-item">
-          <summary>
-            <span className="faq-left">
-              <span className="faq-arrow">➜</span>
-              <span>Fixoku hangi yaş grupları için uygundur?</span>
-            </span>
-            <span className="faq-toggle" />
-          </summary>
-          <div className="faq-answer">
-            Fixoku; ilkokul, ortaokul ve lise düzeyindeki öğrencilerin yanı sıra
-            üniversite öğrencileri, lisansüstü öğrencileri, mezunlar, çalışanlar ve okuma, anlama,
-            dikkat ve odaklanma becerilerini geliştirmek isteyen yetişkinler için
-            de uygun program yapıları sunar.
-          </div>
-        </details>
-
-        <details className="faq-item">
-          <summary>
-            <span className="faq-left">
-              <span className="faq-arrow">➜</span>
-              <span>Eğitim nasıl yapılmaktadır?</span>
-            </span>
-            <span className="faq-toggle" />
-          </summary>
-          <div className="faq-answer">
-            Eğitim online ya da yüz yüze olarak yapılabilir.
-          </div>
-        </details>
+        {getPageFaqs("/").map((item) => (
+          <details className="faq-item" key={item.q}>
+            <summary>
+              <span className="faq-left">
+                <span className="faq-arrow">➜</span>
+                <span className="faq-question">{item.q}</span>
+              </span>
+              <span className="faq-toggle" />
+            </summary>
+            <div className="faq-answer">{item.a}</div>
+          </details>
+        ))}
       </div>
     </div>
 

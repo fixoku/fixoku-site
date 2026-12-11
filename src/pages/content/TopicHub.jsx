@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ContentCta from "../../components/content/ContentCta.jsx";
 import ContentPageLayout from "../../components/content/ContentPageLayout.jsx";
+import PageFaq from "../../components/seo/PageFaq.jsx";
 
 function TopicCard({ card }) {
   const content = (
@@ -129,6 +130,7 @@ export default function TopicHub({ articles = [], hub }) {
         </section>
       )}
 
+      <PageFaq path={hub.path} />
       {hub.showCta !== false && <ContentCta cta={hub.cta} />}
     </ContentPageLayout>
   );

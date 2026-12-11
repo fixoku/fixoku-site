@@ -278,7 +278,18 @@ export default async function handler(req, res) {
       }
       const requestedTrainer = parsed.searchParams.get("trainerUserId") || null;
       if (manageDenied && requestedTrainer && String(requestedTrainer) !== String(principal.user.id)) return json(res, 403, { error: "R6_GROUP_SCOPE_DENIED" });
-      return json(res, 200, { groups: await readGroups(client, { trainerUserId: manageDenied ? principal.user.id : requestedTrainer }), candidates: manageDenied ? [] : await readGroupAssignmentCandidatesV22(client) });
+      const groups = await readGroups(client, { trainerUserId: manageDenied ? principal.user.id : requestedTrainer });
+      // R424: a trainer sees only current class members, without contact e-mails;
+      // contact details reach trainers through the follow-up endpoint.
+      const visibleGroups = manageDenied
+        ? groups.map((group) => ({
+            ...group,
+            participants: (group.participants || [])
+              .filter((participant) => ["ACTIVE", "COMPLETED"].includes(participant?.status))
+              .map((participant) => { const copy = { ...participant }; delete copy.studentEmail; delete copy.guardianEmail; delete copy.guardianName; return copy; }),
+          }))
+        : groups;
+      return json(res, 200, { groups: visibleGroups, candidates: manageDenied ? [] : await readGroupAssignmentCandidatesV22(client) });
     }
     if (manageDenied) return json(res, manageDenied.status, manageDenied.body);
     let body;

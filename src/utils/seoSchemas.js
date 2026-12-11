@@ -1,5 +1,37 @@
 import { buildSiteUrl } from "../config/site.js";
 import { contactPhones } from "../data/legalContent.js";
+import { faqsFromSections, getPageFaqs } from "../data/seoFaqs.js";
+
+export const SEO_OG_IMAGE_PATH = "/brand/fixoku-og-1200x630.jpg";
+export const SEO_OG_IMAGE_ALT = "Fixoku hızlı okuma, anlama, dikkat ve odaklanma eğitimi";
+const CONTENT_DATE_PUBLISHED = "2026-07-19";
+const CONTENT_DATE_MODIFIED = "2026-12-11";
+
+const organizationRef = () => ({ "@id": `${buildSiteUrl("/")}#organization` });
+
+export function getRouteFaqs(route) {
+  if (!route) return [];
+  const own = getPageFaqs(route.path);
+  if (own.length) return own;
+  return route.faqSections ? faqsFromSections(route.faqSections) : [];
+}
+
+function buildFaqSchema(route) {
+  const faqs = getRouteFaqs(route);
+  if (!faqs.length) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${buildSiteUrl(route.path)}#faq`,
+    inLanguage: "tr-TR",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
 
 const homeOrganizationDescription =
   "Fixoku; yapay zekâ destekli yazılımı, akıcı okuma, hızlı okuma, okuduğunu anlama, paragraf teknikleri, dikkat ve odaklanma programlarıyla öğrencilerin ve yetişkinlerin öğrenme becerilerini bütüncül bir eğitim modeli içinde geliştiren yeni nesil akademik gelişim sistemidir.";
@@ -74,7 +106,17 @@ function buildHomeSchemas(route) {
             "@type": "Country",
             name: "Türkiye",
           },
-          knowsAbout: ["Online eğitim", "Yüz yüze eğitim"],
+          image: buildSiteUrl(SEO_OG_IMAGE_PATH),
+          knowsAbout: [
+            "Hızlı okuma",
+            "Akıcı okuma",
+            "Okuduğunu anlama",
+            "Paragraf teknikleri",
+            "Dikkat ve odaklanma",
+            "LGS ve YKS paragraf hazırlığı",
+            "Online eğitim",
+            "Yüz yüze eğitim",
+          ],
           sameAs: [
             "https://www.instagram.com/fixokuakademi",
             "https://www.youtube.com/@fixoku",
@@ -123,8 +165,10 @@ export function buildContentSchemas(route) {
     return [];
   }
 
+  const faqSchema = buildFaqSchema(route);
+
   if (route.path === "/") {
-    return buildHomeSchemas(route);
+    return [...buildHomeSchemas(route), ...(faqSchema ? [faqSchema] : [])];
   }
 
   if (!route.breadcrumbs?.length) return [];
@@ -141,6 +185,15 @@ export function buildContentSchemas(route) {
           "@id": pageUrl,
         },
         url: pageUrl,
+        image: buildSiteUrl(SEO_OG_IMAGE_PATH),
+        datePublished: CONTENT_DATE_PUBLISHED,
+        dateModified: CONTENT_DATE_MODIFIED,
+        author: { "@type": "Organization", name: "Fixoku Akademi", url: buildSiteUrl("/hakkimizda") },
+        publisher: {
+          "@type": "Organization",
+          name: "Fixoku",
+          logo: { "@type": "ImageObject", url: buildSiteUrl("/brand/fixoku-logo-schema-512.png") },
+        },
         inLanguage: "tr-TR",
       }
     : {
@@ -150,6 +203,8 @@ export function buildContentSchemas(route) {
         description: route.description,
         url: pageUrl,
         inLanguage: "tr-TR",
+        isPartOf: { "@id": `${buildSiteUrl("/")}#website` },
+        publisher: organizationRef(),
         ...(route.schemaType === "AboutPage"
           ? {
               isPartOf: { "@id": `${buildSiteUrl("/")}#website` },
@@ -170,5 +225,5 @@ export function buildContentSchemas(route) {
     })),
   };
 
-  return [pageSchema, breadcrumbSchema];
+  return [pageSchema, breadcrumbSchema, faqSchema].filter(Boolean);
 }

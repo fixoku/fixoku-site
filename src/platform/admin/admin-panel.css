@@ -10494,7 +10494,7 @@ body {
 .assignment-operation-tabs,
 .assignment-center .admin-segmented-tabs{
   display:grid;
-  grid-template-columns:180px 180px;
+  grid-template-columns:repeat(3,180px);
   align-items:center;
   min-height:56px;
   padding:8px;
@@ -10957,7 +10957,7 @@ body {
 @media(max-width:760px){
   .assignment-operation-tabs,
   .assignment-center .admin-segmented-tabs{
-    grid-template-columns:1fr 1fr;
+    grid-template-columns:repeat(3,minmax(0,1fr));
   }
 
   .assignment-operation-tabs > a,

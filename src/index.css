@@ -14019,8 +14019,9 @@ iframe {
     color: #ffb36c;
   }
 
-  .live-education-engine--desktop .lee-main-top h3 {
+  .live-education-engine--desktop .lee-main-top .lee-module-title {
     margin: 0;
+    font-weight: 800;
     font-size: 19px;
     line-height: 1.12;
     color: white;
@@ -14677,8 +14678,9 @@ iframe {
     letter-spacing: 0.5px;
   }
 
-  .live-education-engine--mobile .lee-main-top h3 {
+  .live-education-engine--mobile .lee-main-top .lee-module-title {
     margin: 0;
+    font-weight: 800;
     color: #ffffff;
     font-size: 13px;
     line-height: 1.08;
@@ -14970,7 +14972,7 @@ iframe {
     font-size: 8.5px !important;
   }
 
-  .live-education-engine--mobile .lee-main-top h3 {
+  .live-education-engine--mobile .lee-main-top .lee-module-title {
     font-size: 13.5px !important;
   }
 
@@ -15187,7 +15189,7 @@ iframe {
     margin-bottom: 3px !important;
   }
 
-  .hero-slide-engine-mobile .live-education-engine--mobile .lee-main-top h3 {
+  .hero-slide-engine-mobile .live-education-engine--mobile .lee-main-top .lee-module-title {
     font-size: 12px !important;
   }
 

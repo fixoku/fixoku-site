@@ -5,6 +5,7 @@ import Breadcrumbs from "../components/content/Breadcrumbs.jsx";
 import { buildSiteUrl } from "../config/site.js";
 import { contactPhones } from "../data/legalContent.js";
 import { pushEvent } from "../martech/events.js";
+import PageFaq from "../components/seo/PageFaq.jsx";
 
 const CONTACT_SOURCE_URL = buildSiteUrl("/iletisim");
 const INITIAL_FORM_DATA = {
@@ -489,6 +490,7 @@ function Iletisim() {
             </div>
           </div>
         </section>
+        <div className="page-faq-wrap"><PageFaq path="/iletisim" /></div>
       </main>
 
       <Footer />

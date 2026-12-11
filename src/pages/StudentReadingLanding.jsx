@@ -12,6 +12,7 @@ import {
   TRAINED_STUDENT_COUNT,
 } from "../data/socialProof.js";
 import "./student-reading-landing.css";
+import PageFaq from "../components/seo/PageFaq.jsx";
 
 const STANDING_CHILD_IMAGE = {
   src: "/images/landing/ogrenciler-icin-hizli-okuma-egitimi/ayakta-cocuk.webp",
@@ -391,6 +392,7 @@ export default function StudentReadingLanding() {
                 </div>
               </div>
             </section>
+            <div className="page-faq-wrap"><PageFaq path="/ogrenciler-icin-hizli-okuma-egitimi" /></div>
           </main>
           <Footer showCta={false} />
         </div>

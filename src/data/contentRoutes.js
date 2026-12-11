@@ -80,6 +80,8 @@ function createContentRoutes(pages, { collectionLabel, collectionPath }) {
     heading: page.heading,
     distinguishingText: page.heading,
     contentKind: page.kind,
+    summary: page.summary,
+    faqSections: page.path === "/sss" ? page.sections : undefined,
     schemaType: page.schemaType ?? (page.kind === "hub" ? "CollectionPage" : "WebPage"),
     breadcrumbs:
       page.kind === "hub"

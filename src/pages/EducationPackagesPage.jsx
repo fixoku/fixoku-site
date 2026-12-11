@@ -7,6 +7,7 @@ import { rememberStudentPurchaseIntent } from "../utils/purchaseIntent.js";
 import { pushEvent } from "../martech/events.js";
 import InstallmentCampaignBanner from "../shared/InstallmentCampaignBanner";
 import "./education-packages-owner-v1.css";
+import PageFaq from "../components/seo/PageFaq.jsx";
 
 const CATEGORIES = [
   { id: "ALL", label: "Tüm Eğitim Paketlerimiz", subtitle: "İlkokul, ortaokul, lise, yetişkin ve paragraf eğitim paketlerini inceleyin.", theme: "orange" },
@@ -159,6 +160,7 @@ export default function EducationPackagesPage() {
         {state === "loading" && <div role="status" className="fx-ep-message">Eğitim paketleri yükleniyor…</div>}
         {state === "error" && <div role="alert" className="fx-ep-message">{previewMode ? "Owner paket önizlemesi yüklenemedi. Yönetici oturumunuzu ve katalog API bağlantısını kontrol edin." : "Paketler şu an görüntülenemiyor. Veritabanı veya katalog bağlantısı kontrol edilmeli."}{catalogError && <small>{catalogError}</small>}</div>}
         {state === "ready" && (visible.length ? <section className="fx-ep-grid" aria-label={`${meta.label} paketleri`}>{visible.map((item) => <PublicPackageCard key={item.id} item={item} previewMode={previewMode} />)}</section> : <div className="fx-ep-message">{previewMode ? "Owner önizlemesinde görüntülenecek paket bulunamadı. Öğrenci paketleri kataloğunu kontrol edin." : category === "ALL" ? "Yayımlanan eğitim paketlerimiz çok yakında burada yer alacak." : "Bu kategoride şu anda yayımlanmış paket bulunmuyor. Diğer eğitim seçeneklerimizi inceleyebilirsiniz."}</div>)}
+        {!previewMode && <div className="page-faq-wrap"><PageFaq path="/egitim-paketleri" /></div>}
       </main>
       <Footer />
     </div>

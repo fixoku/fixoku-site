@@ -13,6 +13,7 @@ import {
 } from "../data/instructorReadingLanding.js";
 import { institutionTypeOptions } from "../data/institutionReadingLanding.js";
 import "./instructor-reading-landing.css";
+import PageFaq from "../components/seo/PageFaq.jsx";
 
 
 const initialInstructorFormValues = {
@@ -786,6 +787,7 @@ export default function InstructorReadingLanding() {
             </form>
           </div>
         </section>
+        <div className="page-faq-wrap"><PageFaq path="/hizli-okuma-egitmeni-ol" /></div>
       </main>
 
       <Footer showCta={false} />

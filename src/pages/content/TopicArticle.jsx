@@ -3,6 +3,7 @@ import ContentCta from "../../components/content/ContentCta.jsx";
 import ContentPageLayout from "../../components/content/ContentPageLayout.jsx";
 import RelatedContent from "../../components/content/RelatedContent.jsx";
 import SoftwareInterestForm from "../../components/content/SoftwareInterestForm.jsx";
+import PageFaq from "../../components/seo/PageFaq.jsx";
 
 export default function TopicArticle({ article, contentByPath }) {
   return (
@@ -23,6 +24,7 @@ export default function TopicArticle({ article, contentByPath }) {
         </section>
       ))}
 
+      <PageFaq path={article.path} />
       <TrainingArticlePackages />
       <RelatedContent contentByPath={contentByPath} paths={article.related} />
       <ContentCta cta={article.cta} />

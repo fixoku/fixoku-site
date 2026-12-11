@@ -386,7 +386,7 @@ export default function LiveEducationEngine({ variant = "desktop" }) {
         <div className="lee-main-top">
           <div>
             <span className="lee-module-label">{activeModule.label}</span>
-            <h3>{activeModule.title}</h3>
+            <p className="lee-module-title">{activeModule.title}</p>
           </div>
           <span className="lee-status">Anlık Görünüm</span>
         </div>

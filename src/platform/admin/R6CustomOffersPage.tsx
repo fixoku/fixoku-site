@@ -146,6 +146,16 @@ export function R6CustomOffersPage() {
 
   const load = async () => {
     setLoading(true);
+    try {
+      await loadData();
+    } catch {
+      setMessage("Teklif verileri yüklenemedi. Bağlantınızı kontrol edip sayfayı yenileyin.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loadData = async () => {
     const [offerResponse, familyResponse, packageResponse, productResponse, userResponse, trainerUserResponse, trainerPackageResponse] = await Promise.all([
       fetch("/api/admin/r6-custom-offers", { credentials: "same-origin", cache: "no-store" }),
       fetch("/api/admin/family-offers", { credentials: "same-origin", cache: "no-store" }),
@@ -196,7 +206,6 @@ export function R6CustomOffersPage() {
 
     const trainerPackageRows: CatalogItem[] = (trainerPackageBody.packages || []).filter((item: any) => item.versionStatus === "PUBLISHED" || item.status === "PUBLISHED").map((item: any) => ({ id: item.packageVersionId, kind: "PACKAGE" as const, title: item.title, priceMinor: Number(item.priceGrossMinor || item.priceMinor) || 0, currency: item.currency || "TRY", subtype: "TRAINER_PACKAGE", imageReference: item.iconReference || null }));
     setCatalog([...packageRows, ...trainerPackageRows, ...productRows]);
-    setLoading(false);
   };
 
   useEffect(() => { void load(); }, []);
@@ -375,7 +384,8 @@ export function R6CustomOffersPage() {
       title: title.trim(),
       customerUserId: customerUserId || null,
       customerEmail: customerEmail.trim(),
-      expiresAt: expiresAt || null,
+      // datetime-local has no zone: convert in the browser so Istanbul time is kept.
+      expiresAt: expiresAt ? new Date(expiresAt).toISOString() : null,
       confirmHighDiscount,
       lines: lines.map((line, index) => ({
         lineKind: line.kind,
@@ -405,7 +415,7 @@ export function R6CustomOffersPage() {
       return;
     }
 
-    setMessage(`Teklif oluşturuldu${result.offerUrl ? ` · ${result.offerUrl}` : ""}`);
+    setMessage("Teklif taslak olarak oluşturuldu. Müşteriye iletmek için listeden “Gönder”i kullanın.");
     resetStandardDraft();
     setView("MANAGE");
     await load();

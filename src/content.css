@@ -1040,3 +1040,16 @@
     }
   }
 }
+
+/* FIXOKU R424: page question-and-answer block (src/components/seo/PageFaq.jsx) */
+.page-faq-wrap{max-width:1120px;margin:48px auto 56px;padding:0 20px;box-sizing:border-box}
+.page-faq{margin-top:32px}
+.page-faq h2{margin:0 0 16px}
+.page-faq-list{display:grid;gap:10px}
+.page-faq-item{border:1px solid #eadff2;border-radius:14px;background:#fff;padding:0 18px}
+.page-faq-item summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.page-faq-item summary::-webkit-details-marker{display:none}
+.page-faq-item summary::after{content:"+";flex:0 0 auto;color:#ef7a35;font-size:22px;font-weight:700;line-height:1}
+.page-faq-item[open] summary::after{content:"–"}
+.page-faq-item summary h3{margin:0;font-size:17px;line-height:1.4;color:#2d1f3a}
+.page-faq-item p{margin:0 0 16px;color:#5f566a;line-height:1.65}

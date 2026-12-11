@@ -23,6 +23,7 @@ import {
   shortInstitutionProcess,
 } from "../data/institutionReadingLanding.js";
 import "./institution-reading-landing.css";
+import PageFaq from "../components/seo/PageFaq.jsx";
 
 const initialFormValues = {
   fullName: "",
@@ -725,6 +726,7 @@ export default function InstitutionReadingLanding() {
             </form>
           </div>
         </section>
+        <div className="page-faq-wrap"><PageFaq path="/kurumlar-icin-hizli-okuma-egitimi" /></div>
       </main>
       <Footer showCta={false} />
     </div>

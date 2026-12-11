@@ -6,7 +6,7 @@ import {
   notFoundSeo,
   panelSeo,
 } from "../../data/contentRoutes.js";
-import { buildContentSchemas } from "../../utils/seoSchemas.js";
+import { buildContentSchemas, SEO_OG_IMAGE_ALT, SEO_OG_IMAGE_PATH } from "../../utils/seoSchemas.js";
 
 function setMetaTag(attribute, value, content) {
   const selector = `meta[${attribute}="${value}"]`;
@@ -80,7 +80,14 @@ export function Seo({ route, pageType }) {
     setMetaTag("property", "og:url", canonical);
     setMetaTag("property", "og:type", isIndexable ? route.openGraphType : null);
     setMetaTag("property", "og:locale", isIndexable ? "tr_TR" : null);
-    setMetaTag("name", "twitter:card", isIndexable ? "summary" : null);
+    const ogImage = isIndexable ? buildSiteUrl(SEO_OG_IMAGE_PATH) : null;
+    setMetaTag("property", "og:image", ogImage);
+    setMetaTag("property", "og:image:width", ogImage ? "1200" : null);
+    setMetaTag("property", "og:image:height", ogImage ? "630" : null);
+    setMetaTag("property", "og:image:alt", ogImage ? SEO_OG_IMAGE_ALT : null);
+    setMetaTag("property", "og:site_name", isIndexable ? "Fixoku" : null);
+    setMetaTag("name", "twitter:card", isIndexable ? "summary_large_image" : null);
+    setMetaTag("name", "twitter:image", ogImage);
     setMetaTag("name", "twitter:title", isIndexable ? title : null);
     setMetaTag("name", "twitter:description", isIndexable ? description : null);
 

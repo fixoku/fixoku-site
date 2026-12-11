@@ -403,7 +403,8 @@ check(
 );
 
 const homeRoute = publicRouteRegistry.find((route) => route.path === "/");
-const homeSchemas = buildContentSchemas(homeRoute);
+// R424: the page FAQ is published as its own FAQPage node next to the graph.
+const homeSchemas = buildContentSchemas(homeRoute).filter((schema) => schema["@type"] !== "FAQPage");
 const homeGraph = homeSchemas[0];
 const homeSchemaNodes = getSchemaNodes(homeSchemas);
 const homeSchemaTypes = getSchemaTypes(homeSchemas);
@@ -466,7 +467,6 @@ check(
 );
 check(
   ![
-    "FAQPage",
     "LocalBusiness",
     "Product",
     "Course",
@@ -479,7 +479,7 @@ check(
 
 const contactRoute = publicRouteRegistry.find((route) => route.path === "/iletisim");
 check(
-  JSON.stringify(buildContentSchemas(contactRoute).map((schema) => schema["@type"])) ===
+  JSON.stringify(buildContentSchemas(contactRoute).map((schema) => schema["@type"]).filter((type) => type !== "FAQPage")) ===
     JSON.stringify(["ContactPage", "BreadcrumbList"]) &&
     contactRoute.breadcrumbs?.[0]?.path === "/" &&
     contactRoute.breadcrumbs?.[1]?.path === "/iletisim",

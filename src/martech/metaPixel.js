@@ -38,6 +38,7 @@ export function metaEventFor(envelope) {
   const names = items.map((item) => item?.item_name).filter((value) => typeof value === "string" && value);
   if (names.length) params.content_name = names.slice(0, 3).join(", ");
   if (name === "Purchase" && params.value == null) return null; // Meta rejects a purchase without a value.
+  if (name === "Purchase" && typeof envelope.transaction_id === "string") params.order_id = envelope.transaction_id;
   return { name, params, eventID: typeof envelope.event_id === "string" ? envelope.event_id : undefined };
 }
 
@@ -78,6 +79,28 @@ function watchRoutes(browser) {
   browser.addEventListener?.("popstate", later);
 }
 
+function readCookie(browser, name) {
+  try {
+    const match = String(browser.document?.cookie || "").split("; ").find((part) => part.startsWith(`${name}=`));
+    return match ? decodeURIComponent(match.slice(name.length + 1)) : undefined;
+  } catch { return undefined; }
+}
+
+/** Same event, same event_id, sent to our own Conversions API relay (deduplicated by Meta). */
+function relayToServer(browser, mapped) {
+  if (!mapped.eventID || typeof browser.fetch !== "function") return;
+  const payload = JSON.stringify({
+    event_name: mapped.name,
+    event_id: mapped.eventID,
+    event_source_url: browser.location?.href,
+    consent: "advertising",
+    custom_data: mapped.params,
+    fbp: readCookie(browser, "_fbp"),
+    fbc: readCookie(browser, "_fbc"),
+  });
+  browser.fetch("/api/public/meta-event", { method: "POST", headers: { "content-type": "application/json" }, body: payload, keepalive: true }).catch(() => {});
+}
+
 export function loadMetaPixel({ target = globalThis, pixelId = META_PIXEL_ID, consent = readConsent()?.categories } = {}) {
   const browser = target;
   if (!pixelId || !browser?.document?.createElement) return false;
@@ -90,7 +113,9 @@ export function loadMetaPixel({ target = globalThis, pixelId = META_PIXEL_ID, co
   browser.__fixokuMetaForward = (envelope) => {
     if (!browser.__fixokuMetaGranted) return;
     const mapped = metaEventFor(envelope);
-    if (mapped) browser.fbq("track", mapped.name, mapped.params, mapped.eventID ? { eventID: mapped.eventID } : undefined);
+    if (!mapped) return;
+    browser.fbq("track", mapped.name, mapped.params, mapped.eventID ? { eventID: mapped.eventID } : undefined);
+    relayToServer(browser, mapped);
   };
   if (browser.__fixokuMetaInitialized) {
     browser.fbq("consent", "grant");

@@ -23,7 +23,7 @@ export function reportPurchaseOnce({ orderId, amountMinor, buyer = "student", cu
   const value = Number.isSafeInteger(amountMinor) && amountMinor > 0 ? amountMinor / 100 : undefined;
   const result = pushEvent(
     "purchase",
-    { transaction_id: orderId, currency, value, user_type: buyer === "trainer" ? "trainer" : "student", payment_type: "card" },
+    { transaction_id: orderId, event_id: `purchase-${orderId}`, currency, value, user_type: buyer === "trainer" ? "trainer" : "student", payment_type: "card" },
     { target, onceKey: `purchase:${orderId}` },
   );
   if (!result.pushed) return false;

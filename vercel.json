@@ -2,6 +2,7 @@
     "git":  {
                 "deploymentEnabled":  false
             },
+    "regions":  ["fra1"],
     "cleanUrls":  true,
     "trailingSlash":  false,
     "headers":  [

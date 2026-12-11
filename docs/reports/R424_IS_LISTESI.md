@@ -76,3 +76,34 @@ Ad, fotoğraf, meslek, şehir, kısa biyografi, yetkinlik rozetleri, telefon ve 
 - Meta Pixel: yarın sabah hatırlatma kurulu.
 - Search Console: yeni `FAQPage` verisinin "Geliştirmeler" bölümünde görünmesi birkaç gün sürer. Ardından sitemap yeniden gönderilebilir.
 - Bing Webmaster Tools'a site eklenmesi önerilir; ChatGPT arama sonuçları Bing dizinini kullanır.
+
+## D. İkinci tur (11 Aralık 2026 akşamı, canlıda)
+
+### Süreli özel teklifler
+- Owner, teklif oluştururken 12, 24, 36 veya 72 saatlik süre seçiyor. Süre, teklif gönderildiği anda başlıyor.
+- Öğrenci panelinde, Paketler sayfasının altında "Size özel teklifler" bölümü var. Her teklifte liste fiyatı, özel fiyat ve geri sayım görünüyor; son 6 saatte uyarı kırmızıya dönüyor.
+- "Sepete ekle" teklifi normal sepete özel fiyatla koyuyor; ödeme, KDV, kargo ve paket hakkı normal satın almayla aynı şekilde işliyor. Sipariş teklife bağlanıyor; ödeme onaylanınca teklif "Kabul edildi" oluyor.
+- "Size özel paket teklifiniz hazır" e-postası yeni şablonla gidiyor; paket, liste fiyatı, özel fiyat ve süre yazıyor.
+- Satın alınmayan teklif için hatırlatma e-postaları kalan süreye göre gidiyor:
+  - 12 saatlikte 6 ve 2 saat kala
+  - 24 saatlikte 12, 6 ve 2 saat kala
+  - 36 saatlikte 24, 12, 6 ve 2 saat kala
+  - 72 saatlikte 48, 24, 12, 6 ve 2 saat kala
+- Süre dolunca teklif owner panelinde "Süresi doldu" oluyor. "Yeniden aktif et" ile yeni süre seçilip tekrar gönderilebiliyor.
+- Teklif kataloğu artık öğrenci mağazasındaki paketlerden geliyor.
+- Veritabanı: yalnızca ekleme yapıldı (R424_01): teklif süresi sütunu, hatırlatma kaydı tablosu ve sepette teklif bağlantısı. Mevcut kayıtlara dokunulmadı.
+- Deneme: Ali Asaf Ustaoğlu için 3 teklif gönderildi:
+  - İlkokul Platinum Eğitim: 19.990 ₺ yerine 14.990 ₺, 24 saat
+  - İlkokul Premium Eğitim: 15.990 ₺ yerine 12.790 ₺, 36 saat
+  - İlkokul Akıllı Sistem: 4.600 ₺ yerine 3.680 ₺, 72 saat
+  - Üç e-posta da gönderildi.
+
+### Atama sistemi
+- Sınıfa geri ekleme: canlı veritabanında doğru indeks zaten vardı; çıkarılan öğrenci aynı sınıfa yeniden eklenebiliyor. Ek değişiklik gerekmedi.
+- Son öğrencisi çıkarılan sınıf otomatik kapanıyor. Boş sınıflar öğretmene yeni sınıf açılmasını artık engellemiyor.
+- Eğitmen değişikliğinde owner, yeni öğretmenin hakedişini kendisi yazıp onaylıyor. Etkisiz olan "Mevcut hakedişi koru" seçeneği kaldırıldı; değişiklik denetim kaydına yazılıyor.
+- Öğretmenin telefonu ve e-postası öğrenciye görünmeye devam ediyor (onayınızla).
+
+### Arama motorları
+- Bing Webmaster Tools: fixoku.com, Google Search Console'dan içe aktarıldı (dersfixcom@gmail.com hesabı). Site haritası gönderildi.
+- IndexNow anahtarı siteye eklendi. `npm run seo:indexnow` komutu site haritasındaki adresleri Bing, Yandex ve diğer IndexNow motorlarına bildiriyor.

@@ -56,6 +56,7 @@
     "verify:r96p-runtime": "node scripts/verify-r96p-disposable-runtime.mjs",
     "test:r96p-local-review:http": "node scripts/test-r96p-local-review-http.mjs",
     "test:provider-browser": "node scripts/test-provider-browser.mjs",
+    "seo:indexnow": "node scripts/indexnow-submit.mjs",
     "test:email-renderer": "node scripts/test-email-renderer.mjs",
     "test:r60-email-lifecycle": "node scripts/test-r60-email-lifecycle.mjs",
     "test:r62-finance-contracts": "node scripts/test-r62-finance-contracts.mjs",

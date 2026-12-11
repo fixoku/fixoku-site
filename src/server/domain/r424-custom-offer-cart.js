@@ -16,6 +16,22 @@ export const R424_OFFER_REMINDER_SCHEDULE = Object.freeze({
 });
 export const R424_OFFER_PANEL_PATH = "/panel/ogrenci/paketler#ozel-teklifler";
 
+/** Owner bullet list for an offer card: one entry per line, at most 20 short lines. */
+export function normalizeOfferFeatures(value) {
+  const raw = Array.isArray(value) ? value : String(value ?? "").split(/\r?\n/u);
+  return raw.map((item) => String(item ?? "").replace(/^[\s•\-*✓]+/u, "").trim().slice(0, 200)).filter(Boolean).slice(0, 20);
+}
+
+export async function offerFeaturesColumnReady(client) {
+  return (await client.query("select exists(select 1 from information_schema.columns where table_schema='public' and table_name='r6_custom_offers' and column_name='features_json') as ok")).rows[0]?.ok === true;
+}
+
+const jsonList = (value) => {
+  if (Array.isArray(value)) return value.map(String).filter(Boolean);
+  try { const parsed = JSON.parse(value || "[]"); return Array.isArray(parsed) ? parsed.map(String).filter(Boolean) : []; } catch { return []; }
+};
+
+
 const fail = (code, status = 409) => { throw Object.assign(new Error(code), { code, status }); };
 
 export function normalizeOfferValidityHours(value) {
@@ -52,7 +68,7 @@ const OFFER_SQL = `select o.id,o.title,o.status,o.customer_user_id,o.customer_em
     o.list_gross_minor,o.special_gross_minor,o.discount_minor,o.discount_percent_bps,
     (select count(*)::int from r6_custom_offer_lines x where x.offer_id=o.id) as line_count,
     l.id as line_id,l.package_version_id,l.quantity,l.list_gross_minor as line_list_minor,l.special_gross_minor as line_special_minor,
-    pv.title as package_title,pv.short_description as package_subtitle,p.education_stage as package_stage,p.eligible_grades_json as eligible_grades,
+    pv.title as package_title,pv.short_description as package_subtitle,pv.features_json as package_features,to_jsonb(o)->'features_json' as offer_features,p.education_stage as package_stage,p.eligible_grades_json as eligible_grades,
     (p.catalog_scope='STUDENT_COMMERCE' and p.audience='STUDENT') as student_commerce,
     ord.status as order_status
   from r6_custom_offers o
@@ -130,6 +146,8 @@ export async function listStudentOffers(client, principal) {
       packageVersionId: row.package_version_id,
       packageTitle: row.package_title,
       packageSubtitle: row.package_subtitle,
+      features: jsonList(row.offer_features),
+      packageFeatures: jsonList(row.package_features),
       listPriceMinor: Number(row.line_list_minor ?? row.list_gross_minor),
       specialPriceMinor: Number(row.line_special_minor ?? row.special_gross_minor),
       discountPercentBps: Number(row.discount_percent_bps || 0),

@@ -15,7 +15,7 @@ import {
 } from "../../src/server/domain/r6-offers.js";
 import { normalizeCurrency } from "../../src/server/domain/commerce.js";
 import { requireApplicationOrigin } from "../../src/server/auth/origin.js";
-import { normalizeOfferValidityHours, queueOfferMail, r424OfferSchemaReady, readOfferMailRow } from "../../src/server/domain/r424-custom-offer-cart.js";
+import { normalizeOfferFeatures, normalizeOfferValidityHours, offerFeaturesColumnReady, queueOfferMail, r424OfferSchemaReady, readOfferMailRow } from "../../src/server/domain/r424-custom-offer-cart.js";
 
 const json = (res, status, body) => {
   res.statusCode = status;
@@ -83,6 +83,7 @@ function safeOffer(row, lines = []) {
     discountPercentBps: Number(row.discount_percent_bps || 0),
     expiresAt: row.expires_at,
     validityHours: row.validity_hours == null ? null : Number(row.validity_hours),
+    features: Array.isArray(row.features_json) ? row.features_json : [],
     sentAt: row.sent_at,
     acceptedAt: row.accepted_at,
     acceptedOrderId: row.accepted_order_id,
@@ -222,6 +223,11 @@ async function insertOffer(client, principal, body) {
   const currency = normalizeCurrency(body.currency || "TRY");
   if (!currency) throw Object.assign(new Error("OFFER_CURRENCY_INVALID"), { status: 400 });
   const row = (await client.query(`insert into r6_custom_offers(owner_user_id,customer_user_id,customer_email,title,status,token_hash,currency,list_gross_minor,special_gross_minor,discount_minor,discount_percent_bps,expires_at,sent_at) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) returning *`, [principal.user.id, customer.customerUserId, customer.customerEmail, title, requestedStatus, tokenHash, currency, normalized.summary.listGrossMinor, normalized.summary.specialGrossMinor, normalized.summary.discountMinor, normalized.summary.discountPercentBps, expiresAt, requestedStatus === "SENT" ? new Date() : null])).rows[0];
+  if (body.features != null && (await offerFeaturesColumnReady(client))) {
+    const features = normalizeOfferFeatures(body.features);
+    await client.query("update r6_custom_offers set features_json=$1::jsonb where id=$2", [JSON.stringify(features), row.id]);
+    row.features_json = features;
+  }
   if (validityHours) { row.validity_hours = validityHours; await client.query("update r6_custom_offers set validity_hours=$1 where id=$2", [validityHours, row.id]); }
   for (const line of normalized.lines) {
     const inserted = (await client.query(`insert into r6_custom_offer_lines(offer_id,line_kind,package_version_id,physical_product_id,title_snapshot,sku_snapshot,product_type_snapshot,education_stage,quantity,list_gross_minor,special_gross_minor,discount_minor,discount_percent_bps,vat_rate_bps,net_minor,vat_minor,gross_minor,line_order) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18) returning id`, [row.id, line.lineKind, line.packageVersionId, line.physicalProductId, line.titleSnapshot, line.skuSnapshot, line.productTypeSnapshot, line.educationStage, line.quantity, line.listGrossMinor, line.specialGrossMinor, line.discountMinor, line.discountPercentBps, line.vatRateBps, line.netMinor, line.vatMinor, line.grossMinor, line.lineOrder])).rows[0];
@@ -277,6 +283,15 @@ export default async function handler(req, res) {
     const current = (await client.query("select * from r6_custom_offers where id=$1 and owner_user_id=$2 for update", [id, principal.user.id])).rows[0];
     if (!current) throw Object.assign(new Error("OFFER_NOT_FOUND"), { status: 404 });
     const action = String(body.action || "").trim().toLowerCase();
+    if (req.method === "POST" && action === "features") {
+      // R424: the package-content bullets can be edited at any time; prices stay locked.
+      if (!(await offerFeaturesColumnReady(client))) throw Object.assign(new Error("OFFER_FEATURES_SCHEMA_NOT_READY"), { status: 409 });
+      const features = normalizeOfferFeatures(body.features);
+      const updated = (await client.query("update r6_custom_offers set features_json=$1::jsonb,updated_at=now() where id=$2 returning *", [JSON.stringify(features), id])).rows[0];
+      await client.query("insert into platform_audit_events(actor_user_id,action,subject_type,subject_id,result,correlation_id,metadata_json) values($1,'r6.custom_offer.features','r6_custom_offer',$2,'SUCCESS',$3,$4)", [principal.user.id, id, crypto.randomUUID(), JSON.stringify({ count: features.length })]);
+      await client.query("commit");
+      return json(res, 200, { offer: safeOffer(updated) });
+    }
     if (req.method === "POST" && !["send", "cancel", "expire", "reactivate"].includes(action)) throw Object.assign(new Error("OFFER_ACTION_INVALID"), { status: 400 });
     if (req.method === "POST" && action === "reactivate") {
       // R424: an expired offer is sent again with a new validity window and a new link.

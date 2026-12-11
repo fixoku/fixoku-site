@@ -735,7 +735,7 @@ export function StudentPackagesPage({
         })}
       </section>
 
-      <StudentCustomOffersR424 />
+      <StudentCustomOffersR424 packages={visiblePackages} stage={stage} theme={meta.theme} />
     </>,
   );
 }

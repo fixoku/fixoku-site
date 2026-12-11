@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { FamilyOfferWorkspace } from "./FamilyOfferPage";
 import "./admin-panel.css";
@@ -11,6 +11,7 @@ type CatalogItem = {
   currency: string;
   subtype?: string | null;
   imageReference?: string | null;
+  features?: string[];
 };
 
 type Offer = {
@@ -24,6 +25,7 @@ type Offer = {
   discountPercentBps: number;
   expiresAt?: string | null;
   validityHours?: number | null;
+  features?: string[];
   createdAt?: string | null;
   lines: Array<{ titleSnapshot: string; quantity: number; listGrossMinor: number; specialGrossMinor: number; vatMinor: number; grossMinor: number }>;
 };
@@ -142,6 +144,8 @@ export function R6CustomOffersPage() {
   const [lines, setLines] = useState<DraftLine[]>([]);
   const [expiresAt, setExpiresAt] = useState("");
   const [validityHours, setValidityHours] = useState("24");
+  const [featuresText, setFeaturesText] = useState("");
+  const [featureEdit, setFeatureEdit] = useState<{ id: string; text: string } | null>(null);
   const [reactivateHours, setReactivateHours] = useState<Record<string, string>>({});
   const [discountPercent, setDiscountPercent] = useState(0);
   const [specialTotalText, setSpecialTotalText] = useState("");
@@ -194,6 +198,7 @@ export function R6CustomOffersPage() {
           currency: version.currency || "TRY",
           subtype: "PACKAGE",
           imageReference: version.imageReference || version.image_reference || item.imageReference || item.image_reference || null,
+          features: Array.isArray(version.features) ? version.features.map(String).filter(Boolean) : [],
         }))
     );
 
@@ -339,6 +344,7 @@ export function R6CustomOffersPage() {
     setLines([]);
     setExpiresAt("");
     setValidityHours("24");
+    setFeaturesText("");
     setDiscountPercent(0);
     setSpecialTotalText("");
     setConfirmHighDiscount(false);
@@ -356,6 +362,8 @@ export function R6CustomOffersPage() {
       if (existing) return current.map((line) => line.key === existing.key ? { ...line, quantity: Math.min(99, line.quantity + 1) } : line);
       return [...current, { key: crypto.randomUUID(), kind: item.kind, reference: item.id, title: item.title, unitMinor: item.priceMinor, currency: item.currency, quantity: 1 }];
     });
+    // Start from the package's own content list; the Owner can rewrite it for the offer.
+    if (item.features?.length) setFeaturesText((current) => current.trim() ? current : item.features!.join("\n"));
     setSpecialTotalText("");
   };
 
@@ -396,6 +404,7 @@ export function R6CustomOffersPage() {
       // datetime-local has no zone: convert in the browser so Istanbul time is kept.
       expiresAt: validityHours ? null : expiresAt ? new Date(expiresAt).toISOString() : null,
       validityHours: validityHours ? Number(validityHours) : null,
+      features: featuresText.split("\n").map((line) => line.trim()).filter(Boolean),
       confirmHighDiscount,
       lines: lines.map((line, index) => ({
         lineKind: line.kind,
@@ -439,7 +448,7 @@ export function R6CustomOffersPage() {
       body: JSON.stringify({ action: actionName, ...extra }),
     });
     const result = await response.json().catch(() => ({}));
-    setMessage(response.ok ? `${statusLabel[result.offer?.status || actionName] || actionName} işlemi tamamlandı.` : result.error || "İşlem başarısız.");
+    setMessage(response.ok ? (actionName === "features" ? "Paket içeriği maddeleri kaydedildi." : `${statusLabel[result.offer?.status || actionName] || actionName} işlemi tamamlandı.`) : result.error || "İşlem başarısız.");
     if (response.ok) await load();
   };
 
@@ -518,15 +527,17 @@ export function R6CustomOffersPage() {
           <table className="offer-v3-table">
             <thead><tr><th>Teklif</th><th>Müşteri</th><th>Tür</th><th>Tutar</th><th>Geçerlilik</th><th>Durum</th><th>İşlem</th></tr></thead>
             <tbody>
-              {filteredRows.map((row) => <tr key={`${row.type}-${row.id}`}>
+              {filteredRows.map((row) => <Fragment key={`${row.type}-${row.id}`}><tr>
                 <td><strong>{row.title}</strong><small>#{row.id.slice(0, 8)}</small></td>
                 <td>{row.customer}</td>
                 <td><span className={`offer-v3-type ${row.type === "FAMILY" ? "is-family" : ""}`}>{row.type === "FAMILY" ? "Aile teklifi" : "Standart teklif"}</span></td>
                 <td><strong>{row.amountMinor == null ? "—" : money(row.amountMinor)}</strong></td>
                 <td>{row.expiresAt ? new Intl.DateTimeFormat("tr-TR", { dateStyle: "medium", timeStyle: "short" }).format(new Date(row.expiresAt)) : row.validityHours ? `${row.validityHours} saat (gönderimde başlar)` : "—"}{row.expiresAt && row.validityHours ? <small>{row.validityHours} saatlik teklif</small> : null}</td>
                 <td><span className={`offer-v3-status ${statusClass(row.status)}`}>{statusLabel[row.status] || row.status}</span></td>
-                <td>{row.type === "CUSTOM" ? <div className="offer-v3-row-actions">{row.status === "DRAFT" && <button type="button" onClick={() => void action(row.id, "send")}>Gönder</button>}{row.status === "SENT" && <button type="button" onClick={() => void action(row.id, "cancel")}>İptal</button>}{row.status === "EXPIRED" && <><select aria-label="Yeni teklif süresi" value={reactivateHours[row.id] || "24"} onChange={(event) => setReactivateHours({ ...reactivateHours, [row.id]: event.target.value })}>{["12", "24", "36", "72"].map((hours) => <option key={hours} value={hours}>{hours} saat</option>)}</select><button type="button" onClick={() => void action(row.id, "reactivate", { validityHours: Number(reactivateHours[row.id] || "24") })}>Yeniden aktif et</button></>}{!["DRAFT", "SENT", "EXPIRED"].includes(row.status) && <span>—</span>}</div> : <button type="button" className="offer-v3-open-family" onClick={() => { chooseQuoteType("FAMILY"); setView("CREATE"); }}>Aç</button>}</td>
-              </tr>)}
+                <td>{row.type === "CUSTOM" ? <div className="offer-v3-row-actions">{row.status !== "CANCELLED" && <button type="button" onClick={() => setFeatureEdit(featureEdit?.id === row.id ? null : { id: row.id, text: (offers.find((offer) => offer.id === row.id)?.features || []).join("\n") })}>Maddeler</button>}{row.status === "DRAFT" && <button type="button" onClick={() => void action(row.id, "send")}>Gönder</button>}{row.status === "SENT" && <button type="button" onClick={() => void action(row.id, "cancel")}>İptal</button>}{row.status === "EXPIRED" && <><select aria-label="Yeni teklif süresi" value={reactivateHours[row.id] || "24"} onChange={(event) => setReactivateHours({ ...reactivateHours, [row.id]: event.target.value })}>{["12", "24", "36", "72"].map((hours) => <option key={hours} value={hours}>{hours} saat</option>)}</select><button type="button" onClick={() => void action(row.id, "reactivate", { validityHours: Number(reactivateHours[row.id] || "24") })}>Yeniden aktif et</button></>}{!["DRAFT", "SENT", "EXPIRED"].includes(row.status) && <span>—</span>}</div> : <button type="button" className="offer-v3-open-family" onClick={() => { chooseQuoteType("FAMILY"); setView("CREATE"); }}>Aç</button>}</td>
+              </tr>
+              {featureEdit?.id === row.id && <tr className="offer-v3-features-row"><td colSpan={7}><label className="offer-v3-single-field">Paket içeriği maddeleri (her satıra bir madde)<textarea rows={6} maxLength={4000} value={featureEdit.text} onChange={(event) => setFeatureEdit({ id: row.id, text: event.target.value })} /></label><div className="offer-v3-row-actions"><button type="button" onClick={() => void action(row.id, "features", { features: featureEdit.text.split("\n").map((line) => line.trim()).filter(Boolean) }).then(() => setFeatureEdit(null))}>Maddeleri kaydet</button><button type="button" onClick={() => setFeatureEdit(null)}>Vazgeç</button></div></td></tr>}
+              </Fragment>)}
             </tbody>
           </table>
 
@@ -629,6 +640,11 @@ export function R6CustomOffersPage() {
                     {highDiscount && <label className="offer-v3-high-discount-confirm"><input type="checkbox" checked={confirmHighDiscount} onChange={(event) => setConfirmHighDiscount(event.target.checked)} /> %50 üzeri indirimi Owner teyidiyle onaylıyorum.</label>}
                   </div>
                   <div className="offer-v3-price-card">
+                    <h3>Paket içeriği maddeleri</h3>
+                    <label className="offer-v3-single-field">Her satıra bir madde yazın<textarea rows={6} maxLength={4000} value={featuresText} onChange={(event) => setFeaturesText(event.target.value)} placeholder={"Örn.\nAkıllı Sistem yazılımı\n8 hafta birebir eğitim\nKitaplar ücretsiz kargo ile"} /></label>
+                    <div className="offer-v3-info"><OfferIcon name="check" /><span>Bu maddeler öğrencinin panelinde teklif kartında “Paket içeriği” başlığıyla görünür. Paket seçildiğinde paketin kendi maddeleri otomatik gelir; dilediğiniz gibi değiştirebilirsiniz.</span></div>
+                  </div>
+                  <div className="offer-v3-price-card">
                     <h3>Geçerlilik</h3>
                     <label className="offer-v3-single-field">Teklif süresi<select value={validityHours} onChange={(event) => setValidityHours(event.target.value)}>{["12", "24", "36", "72"].map((hours) => <option key={hours} value={hours}>{hours} saat</option>)}<option value="">Süre sınırı yok (tarih seç)</option></select></label>
                     {!validityHours && <label className="offer-v3-single-field">Son geçerlilik tarihi<input type="datetime-local" value={expiresAt} onChange={(event) => setExpiresAt(event.target.value)} /></label>}
@@ -643,6 +659,7 @@ export function R6CustomOffersPage() {
                   <div><span>MÜŞTERİ</span><strong>{selectedCustomer?.displayName || "Kayıtlı müşteri seçilmedi"}</strong><small>{customerEmail || "E-posta bekleniyor"}</small></div>
                   <div><span>TEKLİF</span><strong>{title || "Başlık girilmedi"}</strong><small>{lines.length} kalem · {money(specialTotal)}</small></div>
                   <div><span>FİYAT</span><strong>{money(normalTotal)} → {money(specialTotal)}</strong><small>{money(discountMinor)} indirim · %{derivedDiscountPercent}</small></div>
+                  <div><span>PAKET İÇERİĞİ</span><strong>{featuresText.split("\n").filter((line) => line.trim()).length} madde</strong><small>Öğrenci kartında gösterilir.</small></div>
                   <div><span>GEÇERLİLİK</span><strong>{validityHours ? `${validityHours} saat` : expiresAt ? new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeStyle: "short" }).format(new Date(expiresAt)) : "Süre sınırı seçilmedi"}</strong><small>Teklif oluşturulduktan sonra gönderilebilir.</small></div>
                 </div>
               </section>}

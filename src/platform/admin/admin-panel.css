@@ -19095,3 +19095,10 @@ main.fx40-catalog.commerce-package-page .r60c4-content-row {
     gap:7px;
   }
 }
+
+/* R424: package-content bullets for custom offers. */
+.offer-v3-single-field textarea{width:100%;min-height:120px;padding:10px 12px;border:1px solid #e6e8ec;border-radius:10px;font:inherit;line-height:1.5;resize:vertical}
+.offer-v3-single-field textarea:focus{outline:none;border-color:#ff9f68;box-shadow:0 0 0 3px rgba(255,90,0,.07)}
+.offer-v3-features-row td{background:#fbf8ff}
+.offer-v3-features-row .offer-v3-row-actions{margin-top:10px}
+.offer-v3-row-actions select{min-height:32px;margin-right:6px;border:1px solid #e6e8ec;border-radius:8px}

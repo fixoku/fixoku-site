@@ -133,6 +133,10 @@ export function pushEvent(event, properties = {}, options = {}) {
   if (!envelope) return { pushed: false, reason: "unsupported_event", event: null };
   target.dataLayer = Array.isArray(target.dataLayer) ? target.dataLayer : [];
   target.dataLayer.push(envelope);
+  // Meta Pixel (metaPixel.js) installs this forwarder only after advertising consent.
+  if (typeof target.__fixokuMetaForward === "function") {
+    try { target.__fixokuMetaForward(envelope); } catch { /* the pixel must never break the page */ }
+  }
   return { pushed: true, reason: "ok", event: envelope };
 }
 

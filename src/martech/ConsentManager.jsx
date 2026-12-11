@@ -10,6 +10,7 @@ import {
 } from "./consent.js";
 import "./consent.css";
 import { consentAllowsGoogle, initializeGoogleRuntime, loadGoogleTagManager, updateGoogleConsent } from "./googleTagManager.js";
+import { loadMetaPixel } from "./metaPixel.js";
 
 export default function ConsentManager() {
   const [receipt, setReceipt] = useState(null);
@@ -25,6 +26,7 @@ export default function ConsentManager() {
       setDraft(stored.categories);
       updateGoogleConsent(stored.categories, window);
       if (consentAllowsGoogle(stored.categories)) loadGoogleTagManager({ target: window, consent: stored.categories });
+      loadMetaPixel({ target: window, consent: stored.categories });
     }
     const onOpen = () => {
       setDraft(readConsent()?.categories || deniedConsent());
@@ -60,6 +62,7 @@ export default function ConsentManager() {
     setDraft(next.categories);
     updateGoogleConsent(next.categories, window);
     if (consentAllowsGoogle(next.categories)) loadGoogleTagManager({ target: window, consent: next.categories });
+    loadMetaPixel({ target: window, consent: next.categories });
     window.dispatchEvent(new CustomEvent("fixoku:consent-updated", { detail: next }));
     setOpen(false);
   };

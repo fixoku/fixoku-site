@@ -515,6 +515,8 @@ export default defineConfig(({ mode }) => {
   },
   define: {
     'globalThis.__FIXOKU_GTM_ID__': JSON.stringify(testEnvIsolation ? '' : (process.env.GTM_CONTAINER_ID || 'GTM-T5GHCWX6')),
+    // Meta Pixel ID is public (it is visible in every page that loads it); not a secret.
+    'globalThis.__FIXOKU_META_PIXEL_ID__': JSON.stringify(testEnvIsolation ? '' : (process.env.META_PIXEL_ID || '1248707166807479')),
   },
   plugins: [react(), institutionApplicationApi(), betterAuthApi()],
   build: {

@@ -95,7 +95,7 @@ function Footer({ showCta = true }) {
         <div className="footer-main-inner">
           <div className="footer-brand">
             <Link to="/" className="footer-logo" aria-label="Fixoku Ana Sayfa">
-              <img src="/logo-fixoku.png" alt="Fixoku Logo" />
+              <img src="/logo-fixoku.png" alt="Fixoku Logo" width="250" height="150" loading="lazy" decoding="async" />
             </Link>
 
             <p className="footer-brand-subtitle">YENİ NESİL AKADEMİK GELİŞİM SİSTEMİ</p>
@@ -148,7 +148,7 @@ function Footer({ showCta = true }) {
 
               <div className="footer-etbis">
   <a href="https://etbis.ticaret.gov.tr/tr/SiteSorgulamaSonuc?siteId=2dce6d96-f0b8-4644-a7a2-73c51682be64" target="_blank" rel="noopener noreferrer" style={{display:"flex",flexDirection:"column",alignItems:"center",gap:"8px"}}>
-    <img src="/logo-etbis.png" alt="ETBİS" />
+    <img src="/logo-etbis.png" alt="ETBİS" width="350" height="156" loading="lazy" decoding="async" />
     <span style={{fontSize:"12px",color:"#333333",textDecoration:"underline",textAlign:"center"}}>ETBİS Kaydımızı Sorgulayın</span>
   </a>
 </div>

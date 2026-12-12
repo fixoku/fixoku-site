@@ -3,20 +3,20 @@ export const nedenFixokuPromoVideo = Object.freeze({
   video: "https://media.fixoku.com/media/promo/neden-fixoku.mp4",
   posters: Object.freeze({
     home: {
-      desktop: "https://media.fixoku.com/media/promo/neden-fixoku-masa-ustu-ana-sayfa.jpg",
-      mobile: "https://media.fixoku.com/media/promo/neden-fixoku-mobil-ana-sayfa.jpg",
+      desktop: "/media/promo/neden-fixoku-masa-ustu-ana-sayfa.webp",
+      mobile: "/media/promo/neden-fixoku-mobil-ana-sayfa.webp",
     },
     instructor: {
-      desktop: "https://media.fixoku.com/media/promo/neden-fixoku-masa-ustu-egtmen-ol-sayfasi.jpg",
-      mobile: "https://media.fixoku.com/media/promo/neden-fixoku-mobil-egtmen-ol-sayfasi.png",
+      desktop: "/media/promo/neden-fixoku-masa-ustu-egtmen-ol-sayfasi.webp",
+      mobile: "/media/promo/neden-fixoku-mobil-egtmen-ol-sayfasi.webp",
     },
     institution: {
-      desktop: "https://media.fixoku.com/media/promo/neden-fixoku-masa-ustu-kurum-sayfasi.jpg",
-      mobile: "https://media.fixoku.com/media/promo/neden-fixoku-mobil-kurum-sayfasi.jpg",
+      desktop: "/media/promo/neden-fixoku-masa-ustu-kurum-sayfasi.webp",
+      mobile: "/media/promo/neden-fixoku-mobil-kurum-sayfasi.webp",
     },
     student: {
-      desktop: "https://media.fixoku.com/media/promo/neden-fixoku-masa-ustu-ogrenci-sayfasi.jpg",
-      mobile: "https://media.fixoku.com/media/promo/neden-fixoku-mobil-ogrenci-sayfasi.jpg",
+      desktop: "/media/promo/neden-fixoku-masa-ustu-ogrenci-sayfasi.webp",
+      mobile: "/media/promo/neden-fixoku-mobil-ogrenci-sayfasi.webp",
     },
   }),
 });

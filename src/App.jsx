@@ -366,6 +366,7 @@ function App() {
       {({ openTest }) => (
         <div className="page">
           <Header />
+          <main id="main-content" className="home-main">
       <section className="hero-slider">
         {visibleSliderData.map((slide, index) => (
           <div
@@ -741,7 +742,7 @@ function App() {
                   </span>
                   <h4>{card.title}</h4>
                   <p>{card.description}</p>
-                  <Link to={card.to} className="help-audience-link">
+                  <Link to={card.to} className="help-audience-link" aria-label={`Bilgi Al: ${card.title}`}>
                     <span>Bilgi Al</span>
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                       <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -1098,7 +1099,7 @@ function App() {
       <div className="fixoku-label label-left-bottom">Konsantrasyon Egzersizleri</div>
       <div className="fixoku-label label-right-bottom">Gelişim Grafikleri</div>
 
-      <img src="/laptop.webp" alt="Fixoku eğitim paneli" className="fixoku-laptop-img" />
+      <img src="/laptop.webp" alt="Fixoku eğitim paneli" className="fixoku-laptop-img" width="500" height="276" loading="lazy" decoding="async" />
     </div>
 
     <div className="fixoku-experience-cards">
@@ -1168,9 +1169,13 @@ function App() {
       {/* 🔥 ESKİ WHEEL SİLİNDİ – SVG EKLENDİ */}
       <div className="benefits-infographic">
         <img
-          src="/infografik_final.svg"
+          src="/infografik_final.webp"
           alt="Fixoku Eğitim Kazanımları"
           className="benefits-infographic-img"
+          width="984"
+          height="876"
+          loading="lazy"
+          decoding="async"
         />
       </div>
     </div>
@@ -1255,6 +1260,7 @@ function App() {
 
   </div>
 </section>
+          </main>
           <Footer />
         </div>
       )}

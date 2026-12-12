@@ -110,7 +110,7 @@
     if(/(?:^|\/)(?:egitim-platformu-girisi|admin-davet-kabul|ogretmen-aday-aktivasyon|seniseviim)(?:\/|$)/.test(path))return false;
     return true;
   }
-  function refreshVisibility(){const visible=activePath();root.style.display=visible?'':'none';if(!visible&&state.open){state.open=false;panel.classList.remove('is-open');launch.setAttribute('aria-expanded','false');}top.classList.toggle('is-shown',window.scrollY>250);}
+  function refreshVisibility(){const scrolled=window.scrollY>250;const visible=activePath();root.style.display=visible?'':'none';if(!visible&&state.open){state.open=false;panel.classList.remove('is-open');launch.setAttribute('aria-expanded','false');}top.classList.toggle('is-shown',scrolled);}
   root.addEventListener('click',(e)=>{
     if(e.target.closest('.fxw-launch'))return handleOpen();
     if(e.target.closest('.fxw-close'))return handleOpen();

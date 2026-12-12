@@ -5,7 +5,7 @@
 #fxw-root .fxw-actions{display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:auto}
 #fxw-root .fxw-top{width:48px;height:48px;border-radius:50%;border:1px solid #d2e0e9;background:white;color:#102c43;display:none;align-items:center;justify-content:center;box-shadow:0 4px 18px #112c4027;font-size:25px;line-height:1}
 #fxw-root .fxw-top.is-shown{display:flex}
-#fxw-root .fxw-launch{display:flex;gap:10px;align-items:center;justify-content:center;border:0;border-radius:100px;background:#008e4e;color:white;padding:15px 20px;min-height:50px;box-shadow:0 6px 22px #173e3050;font-size:14px;font-weight:800}
+#fxw-root .fxw-launch{display:flex;gap:10px;align-items:center;justify-content:center;border:0;border-radius:100px;background:#007a43;color:white;padding:15px 20px;min-height:50px;box-shadow:0 6px 22px #173e3050;font-size:14px;font-weight:800}
 #fxw-root .fxw-launch svg{width:22px;height:22px}
 #fxw-root .fxw-panel{pointer-events:auto;position:absolute;right:0;bottom:74px;width:min(390px,calc(100vw - 20px));max-height:min(690px,calc(100dvh - 118px));background:#fff;border-radius:18px;box-shadow:0 12px 50px #071a3299;border:1px solid #d4e2ed;overflow:hidden;display:none;flex-direction:column}
 #fxw-root .fxw-panel.is-open{display:flex}

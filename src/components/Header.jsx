@@ -377,7 +377,7 @@ function Header() {
         <div className="desktop-logo-wrap">
           <div className="logo-floating">
             <Link to="/" className="logo-area" aria-label="Fixoku Ana Sayfa">
-              <img src={headerLogoSrc} alt="Fixoku Logo" className="site-logo" />
+              <img src={headerLogoSrc} alt="Fixoku Logo" className="site-logo" width="250" height="150" />
             </Link>
           </div>
         </div>
@@ -445,7 +445,7 @@ function Header() {
         <div className="topbar-wrap">
           <div className="logo-floating">
             <Link to="/" className="logo-area" aria-label="Fixoku Ana Sayfa" onClick={closeMobileMenu}>
-              <img src={headerLogoSrc} alt="Fixoku Logo" className="site-logo" />
+              <img src={headerLogoSrc} alt="Fixoku Logo" className="site-logo" width="250" height="150" />
             </Link>
           </div>
 
@@ -461,7 +461,7 @@ function Header() {
             <span /><span /><span />
           </button>
 
-          <aside
+          <div
             ref={mobileDrawerRef}
             id="fixoku-mobile-navigation"
             className={`mobile-drawer ${isMobileMenuOpen ? "is-open" : ""}`}
@@ -473,7 +473,7 @@ function Header() {
           >
             <div className="mobile-drawer-profile mobile-logo-only">
               <Link to="/" className="mobile-profile-logo" onClick={closeMobileMenu}>
-                <img src={headerLogoSrc} alt="Fixoku" />
+                <img src={headerLogoSrc} alt="Fixoku" width="250" height="150" loading="lazy" decoding="async" />
               </Link>
               <button type="button" className="mobile-drawer-close" aria-label="Menüyü kapat" onClick={closeMobileMenu}>
                 <span aria-hidden="true">×</span>
@@ -534,7 +534,7 @@ function Header() {
               <a className="mobile-contact-link" href="tel:+905334789253"><MobileIcon type="phone" /> +90 533 478 92 53</a>
               <a className="mobile-contact-link mobile-whatsapp-link" href="https://wa.me/905334789253?text=Merhaba%2C%20Fixoku%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> WhatsApp Destek</a>
             </div>
-          </aside>
+          </div>
         </div>
       </header>
 

@@ -44,7 +44,7 @@ async function paidOrderValue(orderId) {
 export default async function handler(req, res) {
   if (req.method !== "POST") return json(res, 405, { error: "METHOD_NOT_ALLOWED" });
   const token = process.env.META_CAPI_ACCESS_TOKEN;
-  const pixelId = process.env.META_PIXEL_ID || "1248707166807479";
+  const pixelId = process.env.META_PIXEL_ID || "2615986182509723";
   if (!token) return json(res, 202, { relayed: false, reason: "not_configured" });
   try {
     const input = await readBody(req);

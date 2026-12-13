@@ -67,6 +67,8 @@ ${sitemapEntries}
 
 const robots = `User-agent: *
 Allow: /
+Disallow: /panel/
+Disallow: /api/
 
 Sitemap: ${buildSiteUrl("/sitemap.xml")}
 `;

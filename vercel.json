@@ -128,6 +128,146 @@
       "source": "/okullar-icin",
       "destination": "/kurumlar-icin-hizli-okuma-egitimi",
       "permanent": true
+    },
+    {
+      "source": "/disleksi-testi",
+      "destination": "/dikkat-ve-odaklanma",
+      "permanent": true
+    },
+    {
+      "source": "/goz-egzersizler",
+      "destination": "/fixoku-egitimi/yazilim",
+      "permanent": true
+    },
+    {
+      "source": "/tersten-oku",
+      "destination": "/fixoku-egitimi/yazilim",
+      "permanent": true
+    },
+    {
+      "source": "/blok-okuma-calismalari",
+      "destination": "/fixoku-egitimi/yazilim",
+      "permanent": true
+    },
+    {
+      "source": "/gruplayarak-okuma-dervis",
+      "destination": "/fixoku-egitimi/yazilim",
+      "permanent": true
+    },
+    {
+      "source": "/dogru-rengi-bul",
+      "destination": "/fixoku-egitimi/yazilim",
+      "permanent": true
+    },
+    {
+      "source": "/tek-mi-cift-mi",
+      "destination": "/fixoku-egitimi/yazilim",
+      "permanent": true
+    },
+    {
+      "source": "/kac-adet-var",
+      "destination": "/fixoku-egitimi/yazilim",
+      "permanent": true
+    },
+    {
+      "source": "/ses-egzersizi",
+      "destination": "/fixoku-egitimi/yazilim",
+      "permanent": true
+    },
+    {
+      "source": "/sinav-odakli-egzersizler",
+      "destination": "/egitimler/sinav-odakli-hizli-okuma",
+      "permanent": true
+    },
+    {
+      "source": "/naim-suleymanoglu-175-300-kelime",
+      "destination": "/fixoku-egitimi/yazilim",
+      "permanent": true
+    },
+    {
+      "source": "/alper-gezeravci-175-300-kelime",
+      "destination": "/fixoku-egitimi/yazilim",
+      "permanent": true
+    },
+    {
+      "source": "/youtuber-ipekin-maceralari-100-175-kelime",
+      "destination": "/fixoku-egitimi/yazilim",
+      "permanent": true
+    },
+    {
+      "source": "/makaleler-hikayeler",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/fixoku-katalog",
+      "destination": "/egitim-paketleri",
+      "permanent": true
+    },
+    {
+      "source": "/3d-flip-book",
+      "destination": "/egitim-paketleri",
+      "permanent": true
+    },
+    {
+      "source": "/category/:slug*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/author/:slug*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/farkimiz-ne",
+      "destination": "/fixoku-egitimi/neden-fixoku",
+      "permanent": true
+    },
+    {
+      "source": "/nasil-ogretiyoruz",
+      "destination": "/fixoku-egitimi/egitim-sureci",
+      "permanent": true
+    },
+    {
+      "source": "/olculebilir-gelisim",
+      "destination": "/fixoku-egitimi/egitim-sureci",
+      "permanent": true
+    },
+    {
+      "source": "/sertifika",
+      "destination": "/fixoku-egitimi/egitim-sureci",
+      "permanent": true
+    },
+    {
+      "source": "/urun-kategori/:slug*",
+      "destination": "/egitim-paketleri",
+      "permanent": true
+    },
+    {
+      "source": "/frequently-questions",
+      "destination": "/sss",
+      "permanent": true
+    },
+    {
+      "source": "/bayimiz-olun",
+      "destination": "/hizli-okuma-egitmeni-ol",
+      "permanent": true
+    },
+    {
+      "source": "/egitimler/hizli-okuma/hizli-okuma-yazilimi",
+      "destination": "/fixoku-egitimi/yazilim",
+      "permanent": true
+    },
+    {
+      "source": "/egitimler/hizli-okuma-kursu/universite-ogrencileri-dgs-kps-hizli-okuma-kursu",
+      "destination": "/egitimler/sinav-odakli-hizli-okuma",
+      "permanent": true
+    },
+    {
+      "source": "/egitimler/hizli-okuma-kursu/:slug+",
+      "destination": "/egitimler",
+      "permanent": true
     }
   ],
   "crons": [

@@ -37,8 +37,8 @@ export default function Giris() {
   return (
     <main className="fixu-chooser-page">
       <section className="fixu-chooser" aria-labelledby="fixu-welcome-heading">
-        <img className="fixu-chooser-logo" src="/siyah-logo-fixoku.png" alt="Fixoku - Okuyan, Anlayan, Gelişen Nesiller" />
-        <h1 id="fixu-welcome-heading">Fixoku'ya hoş geldiniz</h1>
+        <img className="fixu-chooser-logo" src="/siyah-logo-fixoku.png" alt="Fixoku Akademi - Okuyan, Anlayan, Gelişen Nesiller" />
+        <h1 id="fixu-welcome-heading">Fixoku Akademi'ye hoş geldiniz</h1>
         <p className="fixu-chooser-lead">Devam etmek için size uygun giriş alanını seçin.</p>
         <div className="fixu-role-options">
           <Link className="fixu-role-option" to={rolePath("/ogrenci-girisi")}>

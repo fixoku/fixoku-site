@@ -22,8 +22,8 @@ export const institutionHero = {
   subheading: "FİXOKU AKADEMİ İLE TANIŞIN",
   paragraphs: [
     "Fixoku Akademi; yapay zekâ destekli yazılımı, akıcı okuma, hızlı okuma, paragraf teknikleri, dikkat ve odaklanma eğitimleriyle öğrencilerin bireysel gelişimini destekleyen; okuduğunu daha iyi anlamasına ve sınavlarda zamanı daha verimli kullanmasına yardımcı olan yeni nesil akademik gelişim sistemidir.",
-    "Fixoku olarak, Eğitim kurumlarıyla birlikte çalışarak öğrencilerin gelişimini ölçülebilir hâle getiriyor; velilere daha güçlü sonuçlar sunmanıza, kurumunuzun eğitim değerini artırmanıza ve gelecek dönemlerde daha fazla öğrenci kazanmanıza destek oluyoruz.",
-    "Fixoku, öğrencilerin okuma hızını artırmaya, okuduğunu daha iyi anlamasına, dikkatini güçlendirmesine ve sınavlarda zamanı daha verimli kullanmasına yardımcı olan yeni nesil akademik gelişim sistemidir.",
+    "Fixoku Akademi olarak, Eğitim kurumlarıyla birlikte çalışarak öğrencilerin gelişimini ölçülebilir hâle getiriyor; velilere daha güçlü sonuçlar sunmanıza, kurumunuzun eğitim değerini artırmanıza ve gelecek dönemlerde daha fazla öğrenci kazanmanıza destek oluyoruz.",
+    "Fixoku Akademi, öğrencilerin okuma hızını artırmaya, okuduğunu daha iyi anlamasına, dikkatini güçlendirmesine ve sınavlarda zamanı daha verimli kullanmasına yardımcı olan yeni nesil akademik gelişim sistemidir.",
   ],
   cta: "KURUMUMDA UYGULAMAK İSTİYORUM",
 };
@@ -98,7 +98,7 @@ export const institutionFeatures = [
   {
     id: "ai-software",
     title: "YAPAY ZEKÂ DESTEKLİ YAZILIM",
-    text: "Fixoku yazılımı, öğrencinin egzersiz performansını, okuma-anlama gelişimini, dikkat ve odaklanma sürecini takip eder. Elde edilen veriler sayesinde öğrencinin güçlü ve gelişime açık yönleri daha net görülebilir.",
+    text: "Fixoku Akademi yazılımı, öğrencinin egzersiz performansını, okuma-anlama gelişimini, dikkat ve odaklanma sürecini takip eder. Elde edilen veriler sayesinde öğrencinin güçlü ve gelişime açık yönleri daha net görülebilir.",
   },
   {
     id: "measurement-guidance",
@@ -128,7 +128,7 @@ export const institutionFeatures = [
   {
     id: "content-pool",
     title: "ZENGİN İÇERİK HAVUZU",
-    text: "Fixoku yazılımında yaklaşık 11.000 kelimelik içerik havuzu, 5.000 eş ve zıt anlamlı kelime, 3.000 deyim ve atasözü, 1.000’e yakın paragraf ve okuma metni yer alır. Bu zengin içerik yapısı öğrencilerin kelime, anlam ve paragraf becerilerini destekler.",
+    text: "Fixoku Akademi yazılımında yaklaşık 11.000 kelimelik içerik havuzu, 5.000 eş ve zıt anlamlı kelime, 3.000 deyim ve atasözü, 1.000’e yakın paragraf ve okuma metni yer alır. Bu zengin içerik yapısı öğrencilerin kelime, anlam ve paragraf becerilerini destekler.",
   },
   {
     id: "data-tracking",
@@ -170,7 +170,7 @@ export const shortInstitutionProcess = [
   {
     id: "short-trainer",
     title: "Eğitmen Süreci Planlanır",
-    text: "Kurum içi eğitmenler Fixoku sistemine göre yönlendirilir.",
+    text: "Kurum içi eğitmenler Fixoku Akademi sistemine göre yönlendirilir.",
   },
   {
     id: "short-measurement",
@@ -213,12 +213,12 @@ export const detailedInstitutionProcess = [
   {
     id: "trainer-preparation",
     title: "EĞİTMEN SÜRECİ VE UYGULAMA MODELİ HAZIRLANIR",
-    text: "Kurum içi eğitmenler Fixoku sisteminin işleyişi, kitap kullanımı, yazılım takibi, egzersiz uygulamaları ve veli bilgilendirme süreci konusunda yönlendirilir. Böylece kurum eğitime hazır bir modelle başlar.",
+    text: "Kurum içi eğitmenler Fixoku Akademi sisteminin işleyişi, kitap kullanımı, yazılım takibi, egzersiz uygulamaları ve veli bilgilendirme süreci konusunda yönlendirilir. Böylece kurum eğitime hazır bir modelle başlar.",
   },
   {
     id: "education-starts",
     title: "KİTAP, YAZILIM VE EĞİTMEN EŞLİĞİNDE EĞİTİM BAŞLAR",
-    text: "Öğrenciler Fixoku kitapları, yapay zekâ destekli yazılım ve eğitmen kontrolünde eğitim sürecine başlar. 21 günlük sistemli yapıda 9 kategori ve 126 egzersiz ile öğrencinin gelişimi düzenli olarak desteklenir.",
+    text: "Öğrenciler Fixoku Akademi kitapları, yapay zekâ destekli yazılım ve eğitmen kontrolünde eğitim sürecine başlar. 21 günlük sistemli yapıda 9 kategori ve 126 egzersiz ile öğrencinin gelişimi düzenli olarak desteklenir.",
   },
   {
     id: "reporting",
@@ -240,14 +240,14 @@ export const institutionClosing = {
 };
 
 export const institutionSocialProof = {
-  studentTitle: "Fixoku Eğitimi Alan Öğrenciler ve Veliler Ne Söylüyor?",
-  studentText: "Fixoku eğitim sürecini tamamlayan öğrenciler; okuma, anlama, dikkat, odaklanma ve sınav sürecindeki gelişimlerini kendi deneyimleriyle paylaşıyor.",
-  trainerTitle: "Fixoku Eğitmenleri Ne Söylüyor?",
-  trainerText: "Fixoku sistemini uygulayan eğitmenler; yazılım takibi, egzersiz süreci, öğrenci gelişimi ve veli geri dönüşleriyle ilgili deneyimlerini paylaşıyor.",
+  studentTitle: "Fixoku Akademi Eğitimi Alan Öğrenciler ve Veliler Ne Söylüyor?",
+  studentText: "Fixoku Akademi eğitim sürecini tamamlayan öğrenciler; okuma, anlama, dikkat, odaklanma ve sınav sürecindeki gelişimlerini kendi deneyimleriyle paylaşıyor.",
+  trainerTitle: "Fixoku Akademi Eğitmenleri Ne Söylüyor?",
+  trainerText: "Fixoku Akademi sistemini uygulayan eğitmenler; yazılım takibi, egzersiz süreci, öğrenci gelişimi ve veli geri dönüşleriyle ilgili deneyimlerini paylaşıyor.",
 };
 
 export const institutionApplicationCta = {
-  title: "KURUMUNUZDA FİXOKU EĞİTİMİNİ UYGULAMAK İSTER MİSİNİZ?",
+  title: "KURUMUNUZDA FİXOKU AKADEMİ EĞİTİMİNİ UYGULAMAK İSTER MİSİNİZ?",
   text: "Öğrencilerin gelişimini ölçülebilir hâle getiren, eğitmen destekli ve yazılım tabanlı akademik gelişim modelini kurumunuzda uygulamak için bizimle iletişime geçin.",
   cta: "KURUM BAŞVURU FORMUNU DOLDUR",
 };

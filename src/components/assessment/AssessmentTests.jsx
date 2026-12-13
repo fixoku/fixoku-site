@@ -230,7 +230,7 @@ export function AssessmentTestCards({
         {showCounter && (
           <div
             className="trusted-users-box"
-            aria-label={`${formatSocialProofCount(COMPLETED_FREE_TEST_COUNT)} Fixoku öğrencisi bu testleri çözdü`}
+            aria-label={`${formatSocialProofCount(COMPLETED_FREE_TEST_COUNT)} Fixoku Akademi öğrencisi bu testleri çözdü`}
             data-counter-target={COMPLETED_FREE_TEST_COUNT}
           >
             <div className="trusted-avatar-stack" aria-hidden="true">
@@ -254,7 +254,7 @@ export function AssessmentTestCards({
                 <strong className="trusted-counter-fixed">
                   {formatSocialProofCount(testCounter)}
                 </strong>
-                <span>Fixoku Öğrencisi Bu Testleri Çözdü</span>
+                <span>Fixoku Akademi Öğrencisi Bu Testleri Çözdü</span>
               </p>
             </div>
           </div>

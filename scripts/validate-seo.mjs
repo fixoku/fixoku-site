@@ -184,9 +184,9 @@ check(
 check(attentionFocusRoutePaths.length === 6, "Dikkat ve Odaklanma route sayısı tam olarak 6.");
 check(
   requiredFixokuEducationRoutes.every((routePath) => fixokuEducationRoutePaths.includes(routePath)),
-  "Yedi Fixoku Eğitimi route'u merkezi registry içinde kayıtlı.",
+  "Yedi Fixoku Akademi Eğitimi route'u merkezi registry içinde kayıtlı.",
 );
-check(fixokuEducationRoutePaths.length === 7, "Fixoku Eğitimi route sayısı tam olarak 7.");
+check(fixokuEducationRoutePaths.length === 7, "Fixoku Akademi Eğitimi route sayısı tam olarak 7.");
 check(
   knowledgeCenterRoutePaths.length === 1 && knowledgeCenterRoutePaths[0] === "/blog",
   "Bilgi Merkezi yalnızca /blog hub route'u ile kayıtlı.",
@@ -279,9 +279,9 @@ check(
   publicRouteRegistry.filter(
     (route) => route.path === studentReadingLandingRoute.path,
   ).length === 1 &&
-    studentReadingLandingRoute.title === "Öğrenciler İçin Hızlı Okuma Eğitimi | Fixoku" &&
+    studentReadingLandingRoute.title === "Öğrenciler İçin Hızlı Okuma Eğitimi | Fixoku Akademi" &&
     studentReadingLandingRoute.description ===
-      "Fixoku’nun ücretsiz dikkat, okuma ve anlama testleriyle öğrencinizin mevcut seviyesini ölçün; hızlı okuma, anlama, dikkat ve odaklanma eğitim modelini inceleyin." &&
+      "Fixoku Akademi’nin ücretsiz dikkat, okuma ve anlama testleriyle öğrencinizin mevcut seviyesini ölçün; hızlı okuma, anlama, dikkat ve odaklanma eğitim modelini inceleyin." &&
     studentReadingLandingRoute.schemaType === "WebPage",
   "Öğrenci landing route'u tekil ve onaylı metadata ile merkezi registry içinde.",
 );
@@ -308,9 +308,9 @@ const approvedMetadataExceptions = new Map([
   [
     studentReadingLandingRoute.path,
     {
-      title: "Öğrenciler İçin Hızlı Okuma Eğitimi | Fixoku",
+      title: "Öğrenciler İçin Hızlı Okuma Eğitimi | Fixoku Akademi",
       description:
-        "Fixoku’nun ücretsiz dikkat, okuma ve anlama testleriyle öğrencinizin mevcut seviyesini ölçün; hızlı okuma, anlama, dikkat ve odaklanma eğitim modelini inceleyin.",
+        "Fixoku Akademi’nin ücretsiz dikkat, okuma ve anlama testleriyle öğrencinizin mevcut seviyesini ölçün; hızlı okuma, anlama, dikkat ve odaklanma eğitim modelini inceleyin.",
     },
   ],
   [
@@ -424,7 +424,7 @@ check(
 );
 check(
     homeOrganization?.["@id"] === `${buildSiteUrl("/")}#organization` &&
-    homeOrganization?.name === "Fixoku" &&
+    homeOrganization?.name === "Fixoku Akademi" &&
     homeOrganization?.legalName === "Fixoku Yayınları — Mavi Yeşil Ajans" &&
     homeOrganization?.alternateName === "Fixoku Akademi" &&
     homeOrganization?.url === buildSiteUrl("/") &&
@@ -624,7 +624,7 @@ const unsafeFixokuClaims = [
 ];
 check(
   unsafeFixokuClaims.every((pattern) => !pattern.test(fixokuEducationContent)),
-  "Fixoku Eğitimi içeriklerinde garanti, kesin sonuç veya doğrulanmamış karşılaştırmalı iddia bulunmuyor.",
+  "Fixoku Akademi Eğitimi içeriklerinde garanti, kesin sonuç veya doğrulanmamış karşılaştırmalı iddia bulunmuyor.",
 );
 check(
   fixokuEducationContent.includes("eğitmenin yerini almaz") &&
@@ -765,7 +765,7 @@ const requiredAboutHeadings = [
   "Fixoku Akademi Nedir?",
   "Eğitim Modelimiz",
   "Fixoku Akademi Nasıl Çalışır?",
-  "Fixoku Metodu",
+  "Fixoku Akademi Metodu",
   "Eğitim Alanlarımız",
   "Kimler İçin Uygundur?",
   "Neden Fixoku Akademi?",
@@ -837,7 +837,7 @@ check(
 const expectedExplorerCounts = new Map([
   ["Hızlı Okuma", 6],
   ["Dikkat ve Odaklanma", 6],
-  ["Fixoku Eğitimi", 7],
+  ["Fixoku Akademi Eğitimi", 7],
   ["Bilgi Merkezi", 6],
   ["Eğitimlerimiz", 8],
   ["Kurumsal", 2],
@@ -880,7 +880,7 @@ check(
   headerSource.includes("fixokuEducationArticles") &&
     headerSource.includes("FIXOKU_EDUCATION_HUB_PATH") &&
     footerSource.includes('/fixoku-egitimi'),
-  "Fixoku Eğitimi masaüstü, mobil ve footer navigasyonuna bağlı.",
+  "Fixoku Akademi Eğitimi masaüstü, mobil ve footer navigasyonuna bağlı.",
 );
 check(
   headerSource.includes("trainingArticles") &&
@@ -966,14 +966,14 @@ const attentionTestSource = await readFile(path.join(projectRoot, "src", "Attent
 const requiredHomepagePhrases = [
   "Çocuğunuzun dikkat ve odaklanma seviyesini 2 dakikada ölçün",
   "Okuma Ölçümünü Başlat",
-  "Fixoku Eğitim Kitapları",
+  "Fixoku Akademi Eğitim Kitapları",
   "21 Günlük Başarı Serüveni",
   "126 Egzersiz İçeriği",
   "9 Kategoride Ölçümleme ve Analiz",
   "1 Yıl Aktif Serbest Çalışma Alanı",
   "21 günlük eğitim sonunda öğrencilerin okuma hızında ve anlama",
   "Yapay zekâ destekli yazılımımız, öğrencilerin gelişimini anlık olarak takip",
-  "Fixoku Yazılımı",
+  "Fixoku Akademi Yazılımı",
   "becerilerini geliştiren bütüncül eğitim sistemiyle öğrencilerin akademik",
   "Uzman eğitmen eğitim vererek gelişimi takip eder.",
 ];
@@ -983,7 +983,7 @@ const forbiddenHomepagePhrases = [
   "ortalama 2 kat",
   "ortalama iki kat",
   "2 kat okuma",
-  "Fixoku Eğitim Deneyimi",
+  "Fixoku Akademi Eğitim Deneyimi",
   "Eğitim online mı yapılmaktadır?",
   "Okuma Testini Başlat",
   "2 dakikalık test ile",
@@ -992,7 +992,7 @@ const homepageExperienceSource = `${appSource}\n${assessmentTestsSource}\n${stud
 check(
   requiredHomepagePhrases.every((phrase) => homepageExperienceSource.includes(phrase)) &&
     forbiddenHomepagePhrases.every((phrase) => !homepageExperienceSource.includes(phrase)) &&
-    !/Fixoku Eğitim Kitabı(?!ları)/u.test(homepageExperienceSource),
+    !/Fixoku Akademi Eğitim Kitabı(?!ları)/u.test(homepageExperienceSource),
   "Ana sayfa kaynak içeriği güncel Word sözleşmesindeki metinlerle eşleşiyor.",
 );
 check(
@@ -1186,7 +1186,7 @@ check(
     institutionLandingSource.includes('fetch("/api/institution-application"') &&
     institutionLandingSource.includes('href="/kvkk"') &&
     !institutionLandingSource.includes("mailto:") &&
-    institutionLandingSource.includes("Başvurunuz alınmıştır. Ekibimiz sizinle iletişime geçecektir."),
+    institutionLandingSource.includes("Teşekkür ederiz! Kurum başvurunuz Fixoku Akademi ekibine ulaştı. En kısa sürede sizinle iletişime geçeceğiz."),
   "Kurum formu tüm alanları, KVKK onayını, same-origin API çağrısını ve yalnız gerçek 200 sonrası başarı mesajını içeriyor.",
 );
 check(
@@ -1234,7 +1234,7 @@ check(
     studentLandingSource.includes("width: 1405") &&
     studentLandingSource.includes("height: 1120") &&
     studentLandingSource.includes('alt="Okuma, anlama ve dikkat gelişimini destekleyen öğrenci"') &&
-    studentLandingSource.includes('alt="Fixoku ücretsiz seviye tespit testlerini uygulayan öğrenci"') &&
+    studentLandingSource.includes('alt="Fixoku Akademi ücretsiz seviye tespit testlerini uygulayan öğrenci"') &&
     studentLandingSource.includes('loading="lazy"') &&
     studentLandingSource.includes('decoding="async"') &&
     studentLandingCssSource.includes("object-fit: contain") &&
@@ -1270,7 +1270,7 @@ check(
 );
 check(
   footerSource.includes("Çocuğunuzun Akademik Gelişimini Ertelemeyin") &&
-    footerSource.includes("Fixoku, Mavi Yeşil Ajans kuruluşudur.") &&
+    footerSource.includes("Fixoku Akademi, Mavi Yeşil Ajans kuruluşudur.") &&
     footerSource.includes("Fixoku Yayınları — Mavi Yeşil Ajans") &&
     !footerSource.includes("Ersin Usta") &&
     !footerSource.includes("Okuyan, Anlayan, Gelişen Nesiller"),

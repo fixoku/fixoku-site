@@ -5,7 +5,7 @@ import StoryVideoModal from "./StoryVideoModal.jsx";
 
 export default function TrainerStoriesSection({
   className = "",
-  subtitle = "Fixoku eğitmenleri, sistemin öğrenciler üzerindeki etkilerini ve eğitim sürecindeki deneyimlerini anlatıyor.",
+  subtitle = "Fixoku Akademi eğitmenleri, sistemin öğrenciler üzerindeki etkilerini ve eğitim sürecindeki deneyimlerini anlatıyor.",
 }) {
   const [activeVideoIndex, setActiveVideoIndex] = useState(null);
   const storiesGridRef = useRef(null);
@@ -33,7 +33,7 @@ export default function TrainerStoriesSection({
     <section className={`trainer-videos-section ${className}`.trim()}>
       <div className="trainer-videos-container">
         <div className="trainer-videos-heading">
-          <h2 className="trainer-videos-title"><span>Fixoku</span> Eğitmenleri Ne Söylüyor?</h2>
+          <h2 className="trainer-videos-title"><span>Fixoku Akademi</span> Eğitmenleri Ne Söylüyor?</h2>
           <p className="trainer-videos-subtitle">{subtitle}</p>
         </div>
         <div className="trainer-videos-panel">
@@ -61,8 +61,8 @@ export default function TrainerStoriesSection({
           <button type="button" className="trainer-slider-arrow trainer-slider-next" onClick={() => scrollStories(1)} aria-label="Sonraki video">›</button>
         </div>
         <div className="trainer-apply-panel">
-          <h3>Siz de <span>Fixoku</span> Eğitmeni Olabilirsiniz</h3>
-          <p>Fixoku eğitmeni olarak kendi eğitim programınızı başlatabilir ve öğrencilerinizin gelişimine katkı sağlayabilirsiniz.</p>
+          <h3>Siz de <span>Fixoku Akademi</span> Eğitmeni Olabilirsiniz</h3>
+          <p>Fixoku Akademi eğitmeni olarak kendi eğitim programınızı başlatabilir ve öğrencilerinizin gelişimine katkı sağlayabilirsiniz.</p>
           <Link to="/hizli-okuma-egitmeni-ol" className="trainer-apply-btn"><span>Eğitmen Başvurusu Yap</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg></Link>
         </div>
       </div>

@@ -20,9 +20,9 @@ const sitemapEntries = indexableRoutePaths
 // llms-full.txt adds every page's visible questions and answers, word for word.
 const routesByPath = new Map(publicRouteRegistry.map((route) => [route.path, route]));
 const faqAnswer = (item) => (item.list?.length ? `${item.a}\n${item.list.map((line) => `  - ${line}`).join("\n")}` : item.a);
-const llmsIntro = `# Fixoku
+const llmsIntro = `# Fixoku Akademi
 
-> Fixoku; yapay zekâ destekli yazılımı, akıcı okuma, hızlı okuma, okuduğunu anlama, paragraf teknikleri, dikkat ve odaklanma programlarıyla öğrencilerin ve yetişkinlerin öğrenme becerilerini kitap, yazılım ve uzman eğitmen desteğiyle geliştiren İzmir merkezli bir eğitim sistemidir. Eğitimler Türkiye genelinde online veya yüz yüze verilir.
+> Fixoku Akademi; yapay zekâ destekli yazılımı, akıcı okuma, hızlı okuma, okuduğunu anlama, paragraf teknikleri, dikkat ve odaklanma programlarıyla öğrencilerin ve yetişkinlerin öğrenme becerilerini kitap, yazılım ve uzman eğitmen desteğiyle geliştiren İzmir merkezli bir eğitim sistemidir. Eğitimler Türkiye genelinde online veya yüz yüze verilir.
 
 - Web: ${buildSiteUrl("/")}
 - 21 günlük temel program, 9 kategoride 126 egzersiz

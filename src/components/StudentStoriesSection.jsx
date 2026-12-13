@@ -10,7 +10,7 @@ import StoryVideoModal from "./StoryVideoModal.jsx";
 const studentStories = publicStudentVideoMedia;
 export default function StudentStoriesSection({
   className = "",
-  subtitle = "Fixoku hızlı okuma ve dikkat geliştirme eğitimi alan öğrenciler ve veliler, eğitim sürecindeki deneyimlerini paylaşıyor.",
+  subtitle = "Fixoku Akademi hızlı okuma ve dikkat geliştirme eğitimi alan öğrenciler ve veliler, eğitim sürecindeki deneyimlerini paylaşıyor.",
 }) {
   const [activeVideoIndex, setActiveVideoIndex] = useState(null);
   const storiesGridRef = useRef(null);
@@ -39,7 +39,7 @@ export default function StudentStoriesSection({
       <div className="stories-container">
         <div className="stories-heading">
           <h2 className="stories-title">
-            <span>Fixoku</span> Eğitimi Alan Öğrenciler ve Veliler
+            <span>Fixoku Akademi</span> Eğitimi Alan Öğrenciler ve Veliler
             <br />
             Ne Söylüyor?
           </h2>
@@ -114,7 +114,7 @@ export default function StudentStoriesSection({
             </div>
 
             <Link to="/iletisim" className="stories-cta">
-              <span>Siz de Fixoku Eğitimi Hakkında Bilgi Alın</span>
+              <span>Siz de Fixoku Akademi Eğitimi Hakkında Bilgi Alın</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
                   d="M5 12h14M13 6l6 6-6 6"

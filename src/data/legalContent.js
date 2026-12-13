@@ -14,7 +14,7 @@ export const contactPhones = {
 };
 
 export const businessIdentity = {
-  brandName: "Fixoku",
+  brandName: "Fixoku Akademi",
   legalName: "Fixoku Yayınları — Mavi Yeşil Ajans",
   address: "1202/2 Sok. No:80/L Temsil Plaza, Yenişehir, Konak / İzmir",
   email: "info@fixoku.com",
@@ -23,7 +23,7 @@ export const businessIdentity = {
   socialProfiles: [
     "https://www.instagram.com/fixokuakademi",
     "https://www.youtube.com/@fixoku",
-    "https://www.facebook.com/fixoku",
+    "https://www.facebook.com/fixokuakademi",
     "https://www.linkedin.com/company/fixoku",
   ],
 };
@@ -37,11 +37,11 @@ export const legalPages = [
     path: "/kvkk",
     eyebrow: "Yasal Bilgilendirme",
     heading: "Kişisel Verilerin Korunması ve Aydınlatma Metni",
-    seoTitle: "KVKK Aydınlatma Metni ve Kişisel Veriler | Fixoku",
+    seoTitle: "KVKK Aydınlatma Metni ve Kişisel Veriler | Fixoku Akademi",
     metaDescription:
-      "Fixoku tarafından işlenebilecek kişisel veri kategorilerini, işleme amaçlarını, hukuki sebepleri, saklama yaklaşımını ve KVKK haklarınızı inceleyin.",
+      "Fixoku Akademi tarafından işlenebilecek kişisel veri kategorilerini, işleme amaçlarını, hukuki sebepleri, saklama yaklaşımını ve KVKK haklarınızı inceleyin.",
     summary:
-      "Bu aydınlatma metni, Fixoku ile iletişim kurduğunuzda veya mevcut test araçlarını kullandığınızda kişisel verilerin hangi koşullarda işlenebileceğini açıklar.",
+      "Bu aydınlatma metni, Fixoku Akademi ile iletişim kurduğunuzda veya mevcut test araçlarını kullandığınızda kişisel verilerin hangi koşullarda işlenebileceğini açıklar.",
     readingTime: "8 dakika",
     schemaType: "WebPage",
     updatedAt,
@@ -50,7 +50,7 @@ export const legalPages = [
         id: "veri-sorumlusu",
         title: "Veri sorumlusu ve iletişim bilgileri",
         paragraphs: [
-          "6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu Fixoku Yayınları — Mavi Yeşil Ajans’tır. Fixoku marka adıyla sunulan hizmetlere ilişkin başvurularınızı 1202/2 Sok. No:80/L Temsil Plaza, Yenişehir, Konak / İzmir adresine veya info@fixoku.com e-posta adresine iletebilirsiniz.",
+          "6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu Fixoku Yayınları — Mavi Yeşil Ajans’tır. Fixoku Akademi marka adıyla sunulan hizmetlere ilişkin başvurularınızı 1202/2 Sok. No:80/L Temsil Plaza, Yenişehir, Konak / İzmir adresine veya info@fixoku.com e-posta adresine iletebilirsiniz.",
           "Telefon ve WhatsApp iletişim numarası +90 533 478 92 53'tür. Bu metin açık rıza beyanı veya kullanıcı sözleşmesi değildir; veri işleme faaliyetleri hakkında bilgilendirme sağlar.",
         ],
       },
@@ -58,7 +58,7 @@ export const legalPages = [
         id: "kapsam-ve-veriler",
         title: "Kapsam ve doğrulanan kişisel veri kategorileri",
         paragraphs: [
-          "Mevcut site kaynaklarında ad-soyad, telefon, e-posta, şehir, öğrencinin sınıf düzeyi, kullanıcı tarafından yazılan mesajlar ile okuma ve dikkat testlerinde oluşan sonuçların iletişim amacıyla kullanılabildiği görülmektedir. Bu bilgiler yalnızca kullanıcı bunları e-posta, telefon veya WhatsApp gibi bir iletişim kanalı üzerinden Fixoku'ya ulaştırdığında Fixoku tarafından teslim alınır.",
+          "Mevcut site kaynaklarında ad-soyad, telefon, e-posta, şehir, öğrencinin sınıf düzeyi, kullanıcı tarafından yazılan mesajlar ile okuma ve dikkat testlerinde oluşan sonuçların iletişim amacıyla kullanılabildiği görülmektedir. Bu bilgiler yalnızca kullanıcı bunları e-posta, telefon veya WhatsApp gibi bir iletişim kanalı üzerinden Fixoku Akademi'ye ulaştırdığında Fixoku Akademi tarafından teslim alınır.",
           "Sitedeki iletişim formu mevcut teknik yapıda veriyi bir sunucuya göndermemektedir. Okuma ve dikkat testi sonuç ekranlarındaki alanlar tarayıcı içinde tutulur; kullanıcı WhatsApp bağlantısını seçerse yazdığı bilgiler ve test özeti WhatsApp mesajına eklenir.",
           "Okuma testi metin rotasyonunun korunması için tarayıcıda kişiyi doğrudan tanımlamayan teknik bir localStorage kaydı kullanılır. Mevcut kaynaklarda reklam profili, analiz kimliği, ödeme kartı verisi veya aktif bir ödeme sağlayıcısına veri aktarımı doğrulanmamıştır.",
         ],
@@ -67,7 +67,7 @@ export const legalPages = [
         id: "isleme-amaclari",
         title: "Kişisel verilerin işlenme amaçları",
         paragraphs: [
-          "Fixoku'ya ulaştırılan veriler; bilgi ve destek taleplerini yanıtlamak, öğrenci eğitimi, eğitmenlik veya kurum iş birliği hakkında iletişim kurmak, talebin içeriğine uygun yönlendirme yapmak, hizmet güvenliğini sağlamak ve hukuki yükümlülükleri yerine getirmek amaçlarıyla işlenebilir.",
+          "Fixoku Akademi'ye ulaştırılan veriler; bilgi ve destek taleplerini yanıtlamak, öğrenci eğitimi, eğitmenlik veya kurum iş birliği hakkında iletişim kurmak, talebin içeriğine uygun yönlendirme yapmak, hizmet güvenliğini sağlamak ve hukuki yükümlülükleri yerine getirmek amaçlarıyla işlenebilir.",
           "Test sonuçları kullanıcı tarafından paylaşılırsa, talep edilen eğitimsel bilgilendirmeyi bağlama oturtmak için kullanılabilir. Testler tıbbi tanı aracı değildir ve sonuçlar sağlık değerlendirmesi amacıyla işlenmez.",
         ],
       },
@@ -119,11 +119,11 @@ export const legalPages = [
     path: "/gizlilik-politikasi",
     eyebrow: "Gizlilik ve Veri Güvenliği",
     heading: "Gizlilik Politikası",
-    seoTitle: "Gizlilik Politikası ve Veri Güvenliği | Fixoku",
+    seoTitle: "Gizlilik Politikası ve Veri Güvenliği | Fixoku Akademi",
     metaDescription:
-      "Fixoku sitesinde iletişim, test ve tarayıcı işlevleri kapsamında verilerin nasıl ele alındığını, güvenlik yaklaşımını, saklama ve kullanıcı haklarını öğrenin.",
+      "Fixoku Akademi sitesinde iletişim, test ve tarayıcı işlevleri kapsamında verilerin nasıl ele alındığını, güvenlik yaklaşımını, saklama ve kullanıcı haklarını öğrenin.",
     summary:
-      "Bu politika, Fixoku web sitesini kullanırken paylaşabileceğiniz bilgilerin mevcut teknik yapı içinde nasıl ele alındığını ve hangi gizlilik ilkelerinin uygulandığını açıklar.",
+      "Bu politika, Fixoku Akademi web sitesini kullanırken paylaşabileceğiniz bilgilerin mevcut teknik yapı içinde nasıl ele alındığını ve hangi gizlilik ilkelerinin uygulandığını açıklar.",
     readingTime: "7 dakika",
     schemaType: "WebPage",
     updatedAt,
@@ -132,7 +132,7 @@ export const legalPages = [
         id: "politika-kapsami",
         title: "Politikanın kapsamı",
         paragraphs: [
-          "Bu politika Fixoku'nun kamuya açık web sitesi, iletişim kanalları, okuma hızı ve dikkat testi arayüzleri ile mevcut demo panel deneyimi için geçerlidir. Başka internet siteleri ve kullanıcı tarafından seçilerek açılan üçüncü taraf hizmetler kendi gizlilik politikalarına tabidir.",
+          "Bu politika Fixoku Akademi'nin kamuya açık web sitesi, iletişim kanalları, okuma hızı ve dikkat testi arayüzleri ile mevcut demo panel deneyimi için geçerlidir. Başka internet siteleri ve kullanıcı tarafından seçilerek açılan üçüncü taraf hizmetler kendi gizlilik politikalarına tabidir.",
           "Mevcut teknik incelemede gerçek bir sunucu kimlik doğrulaması, ödeme entegrasyonu, analiz veya reklam izleme sistemi doğrulanmamıştır. Bu nedenle politika yalnızca güncel teknik yapıda kanıtlanan işleyişi açıklar.",
         ],
       },
@@ -149,7 +149,7 @@ export const legalPages = [
         id: "kullanim-amaclari",
         title: "Verilerin kullanım amaçları",
         paragraphs: [
-          "Doğrudan iletişim kanallarıyla Fixoku'ya gönderilen bilgiler talebi yanıtlamak, uygun eğitim veya destek başlığını belirlemek, geri dönüş sağlamak ve gerekli kayıtları yönetmek için kullanılabilir.",
+          "Doğrudan iletişim kanallarıyla Fixoku Akademi'ye gönderilen bilgiler talebi yanıtlamak, uygun eğitim veya destek başlığını belirlemek, geri dönüş sağlamak ve gerekli kayıtları yönetmek için kullanılabilir.",
           "Tarayıcıdaki teknik rotasyon bilgisi, aynı sınıf havuzundaki bütün ölçüm metinleri kullanılmadan tekrar oluşmasını önlemek için kullanılır. Bu kayıt pazarlama, reklam hedefleme veya kullanıcı profilleme amacı taşımaz.",
         ],
       },
@@ -165,7 +165,7 @@ export const legalPages = [
         id: "guvenlik",
         title: "Teknik ve organizasyonel güvenlik yaklaşımı",
         paragraphs: [
-          "Fixoku, kişisel verilere yetkisiz erişim, kayıp, değişiklik veya açıklama riskini azaltmak için işleme faaliyetinin niteliğine uygun teknik ve organizasyonel tedbirler uygulamayı hedefler. Erişimlerin sınırlandırılması, güncel yazılım kullanımı, güvenli iletişim ve gerekli kayıtların kontrollü tutulması bu yaklaşımın parçalarıdır.",
+          "Fixoku Akademi, kişisel verilere yetkisiz erişim, kayıp, değişiklik veya açıklama riskini azaltmak için işleme faaliyetinin niteliğine uygun teknik ve organizasyonel tedbirler uygulamayı hedefler. Erişimlerin sınırlandırılması, güncel yazılım kullanımı, güvenli iletişim ve gerekli kayıtların kontrollü tutulması bu yaklaşımın parçalarıdır.",
           "Bununla birlikte hiçbir internet aktarımı veya saklama yöntemi sıfır risk garantisi vermez. Kullanıcılar e-posta veya mesaj yoluyla parola, kart bilgisi ya da talep için gerekmeyen hassas verileri göndermemelidir.",
         ],
       },
@@ -181,7 +181,7 @@ export const legalPages = [
         id: "cocuklar",
         title: "Çocuklar, öğrenciler ve kanuni temsilciler",
         paragraphs: [
-          "Fixoku'nun test ve eğitim içerikleri öğrenciler tarafından kullanılabilir. Çocuklara ait iletişim bilgileri paylaşılırken veli veya kanuni temsilci gözetimi sağlanmalı ve yalnızca talebin karşılanması için gerekli bilgiler iletilmelidir.",
+          "Fixoku Akademi'nin test ve eğitim içerikleri öğrenciler tarafından kullanılabilir. Çocuklara ait iletişim bilgileri paylaşılırken veli veya kanuni temsilci gözetimi sağlanmalı ve yalnızca talebin karşılanması için gerekli bilgiler iletilmelidir.",
           "Test sonuçları öğrencinin kapasitesi hakkında kesin hüküm veya tıbbi değerlendirme değildir. Çocuğa ait gereksiz hassas bilgi, sağlık bilgisi ya da özel nitelikli kişisel veri iletişim alanlarına yazılmamalıdır.",
         ],
       },
@@ -189,7 +189,7 @@ export const legalPages = [
         id: "saklama-ve-haklar",
         title: "Saklama yaklaşımı ve kullanıcı hakları",
         paragraphs: [
-          "Fixoku'ya ulaşan kişisel veriler, iletişim talebinin yönetilmesi ve uygulanabilir hukuki yükümlülükler için gerekli süreyle sınırlı olarak saklanır; gerek kalmadığında silinir, yok edilir veya anonim hâle getirilir.",
+          "Fixoku Akademi'ye ulaşan kişisel veriler, iletişim talebinin yönetilmesi ve uygulanabilir hukuki yükümlülükler için gerekli süreyle sınırlı olarak saklanır; gerek kalmadığında silinir, yok edilir veya anonim hâle getirilir.",
           "Kişisel verilerinize ilişkin bilgi, düzeltme, silme, itiraz ve diğer KVKK taleplerinizi info@fixoku.com adresine iletebilirsiniz. Ayrıntılı hak ve başvuru açıklamaları KVKK Aydınlatma Metni'nde yer alır.",
         ],
       },
@@ -209,11 +209,11 @@ export const legalPages = [
     path: "/cerez-politikasi",
     eyebrow: "Tarayıcı Teknolojileri",
     heading: "Çerez Politikası",
-    seoTitle: "Çerez Politikası ve Tarayıcı Depolaması | Fixoku",
+    seoTitle: "Çerez Politikası ve Tarayıcı Depolaması | Fixoku Akademi",
     metaDescription:
-      "Fixoku sitesinde doğrulanan localStorage kullanımını, çerez ve tarayıcı depolama farkını, saklama yaklaşımını ve tarayıcı kontrollerini inceleyin.",
+      "Fixoku Akademi sitesinde doğrulanan localStorage kullanımını, çerez ve tarayıcı depolama farkını, saklama yaklaşımını ve tarayıcı kontrollerini inceleyin.",
     summary:
-      "Bu politika, Fixoku'nun kamuya açık sitesinde doğrulanan tarayıcı depolama teknolojisini ve kullanıcıların bu teknoloji üzerindeki kontrollerini açıklar.",
+      "Bu politika, Fixoku Akademi'nin kamuya açık sitesinde doğrulanan tarayıcı depolama teknolojisini ve kullanıcıların bu teknoloji üzerindeki kontrollerini açıklar.",
     readingTime: "5 dakika",
     schemaType: "WebPage",
     updatedAt,
@@ -230,7 +230,7 @@ export const legalPages = [
         id: "zorunlu-teknoloji",
         title: "Doğrulanan işlevsel depolama kaydı",
         paragraphs: [
-          "Fixoku sitesinde doğrulanan tek kalıcı tarayıcı depolama kaydı \"fixoku-reading-text-rotation-v1\" adlı birinci taraf localStorage anahtarıdır. Bu kayıt, öğrencinin seçtiği sınıf havuzunda hangi okuma ölçüm metinlerinin kullanıldığını izleyerek bütün metinler gösterilmeden tekrar oluşmasını önler.",
+          "Fixoku Akademi sitesinde doğrulanan tek kalıcı tarayıcı depolama kaydı \"fixoku-reading-text-rotation-v1\" adlı birinci taraf localStorage anahtarıdır. Bu kayıt, öğrencinin seçtiği sınıf havuzunda hangi okuma ölçüm metinlerinin kullanıldığını izleyerek bütün metinler gösterilmeden tekrar oluşmasını önler.",
           "Kayıt kişiyi doğrudan tanımlayan ad, telefon, e-posta veya reklam kimliği içermez. Otomatik bir sona erme süresi tanımlı değildir; kullanıcı tarayıcıdaki site verilerini temizlediğinde veya uygulama kayıt yapısı sıfırlandığında kaldırılır.",
         ],
       },
@@ -246,7 +246,7 @@ export const legalPages = [
         id: "kategori-ve-taraflar",
         title: "Kategori ve birinci/üçüncü taraf ayrımı",
         paragraphs: [
-          "Doğrulanan localStorage kaydı Fixoku alan adı altında çalışan birinci taraf ve işlevsel bir teknolojidir. Mevcut site açılışında zorunlu olmayan analiz, reklam veya davranışsal hedefleme çerezi yüklenmez.",
+          "Doğrulanan localStorage kaydı Fixoku Akademi alan adı altında çalışan birinci taraf ve işlevsel bir teknolojidir. Mevcut site açılışında zorunlu olmayan analiz, reklam veya davranışsal hedefleme çerezi yüklenmez.",
           "WhatsApp ve sosyal medya platformları site içine gömülü değildir; yalnızca kullanıcı tarafından seçilebilen dış bağlantılar olarak sunulur. Bu platformlara geçildiğinde ilgili sağlayıcının kendi depolama ve gizlilik uygulamaları geçerli olabilir.",
         ],
       },
@@ -263,7 +263,7 @@ export const legalPages = [
         title: "Politika güncellemeleri ve iletişim",
         paragraphs: [
           `Son güncelleme: ${updatedAt}. Yeni bir çerez, analiz veya reklam teknolojisi kullanılmaya başlanırsa bu envanter ve gerekiyorsa tercih mekanizması kullanım öncesinde güncellenmelidir.`,
-          "Çerez ve tarayıcı depolaması hakkındaki sorularınızı info@fixoku.com adresine iletebilir veya +90 533 478 92 53 numarasından Fixoku ile iletişim kurabilirsiniz.",
+          "Çerez ve tarayıcı depolaması hakkındaki sorularınızı info@fixoku.com adresine iletebilir veya +90 533 478 92 53 numarasından Fixoku Akademi ile iletişim kurabilirsiniz.",
         ],
       },
     ],

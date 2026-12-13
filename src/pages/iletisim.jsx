@@ -67,7 +67,7 @@ function formatTrPhone(value) {
 
 const CONTACT_TURNSTILE_SITE_KEY = import.meta.env.VITE_FIXOKU_CONTACT_TURNSTILE_SITE_KEY || "";
 const CONTACT_WHATSAPP_HELP =
-  "Merhaba Fixoku, internet sitenizdeki iletişim sayfası üzerinden size ulaşıyorum. " +
+  "Merhaba Fixoku Akademi, internet sitenizdeki iletişim sayfası üzerinden size ulaşıyorum. " +
   "Eğitimleriniz ve hizmetleriniz hakkında bilgi ve destek almak istiyorum. Yardımcı olabilir misiniz?";
 const WHATSAPP_SUPPORT_LINK = `${contactPhones.mobile.whatsappUrl}?text=${encodeURIComponent(CONTACT_WHATSAPP_HELP)}`;
 
@@ -84,7 +84,7 @@ function isValidEmail(value) {
 }
 
 function buildWhatsappMessage(formData) {
-  const lines = ["Merhaba Fixoku,", ""];
+  const lines = ["Merhaba Fixoku Akademi,", ""];
   const fields = [
     ["Ad Soyad", formData.fullName],
     ["Telefon", formData.phone],
@@ -164,11 +164,11 @@ function Iletisim() {
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.ok !== true) {
         throw Object.assign(
-          new Error("İletiniz gönderilemedi. E-posta servisi henüz etkin olmayabilir. Lütfen WhatsApp üzerinden bize ulaşın."),
+          new Error("Mesajınız şu anda gönderilemedi. Lütfen birkaç dakika sonra tekrar deneyin ya da WhatsApp üzerinden bize ulaşın."),
           { responseStatus: response.status },
         );
       }
-      setEmailStatus({ kind: "success", message: "Mesajınız e-posta sunucusu tarafından kabul edildi. En kısa sürede dönüş yapacağız." });
+      setEmailStatus({ kind: "success", message: "Teşekkür ederiz! Mesajınız Fixoku Akademi ekibine ulaştı. En kısa sürede sizinle iletişime geçeceğiz." });
       pushEvent("form_submit_success", { form_id: "contact_form", channel: "email" });
     } catch (error) {
       pushEvent("form_error", {
@@ -204,7 +204,7 @@ function Iletisim() {
     const sanitized = sanitizeFormData(formData);
     const nextErrors = {};
 
-    if (!sanitized.fullName) nextErrors.fullName = "Lütfen adınızı ve soyadınızı yazın.";
+    if (sanitized.fullName.length < 2) nextErrors.fullName = "Lütfen adınızı ve soyadınızı yazın.";
     const phoneDigits = sanitized.phone.replace(/\D/g, "");
     if (sanitized.phone && !/^0\d{10}$/.test(phoneDigits)) {
       nextErrors.phone = "Telefon 0 ile başlayan tam 11 rakam olmalıdır.";
@@ -212,7 +212,7 @@ function Iletisim() {
     if (!sanitized.email || !isValidEmail(sanitized.email)) {
       nextErrors.email = "Lütfen geçerli bir e-posta adresi yazın.";
     }
-    if (!sanitized.message) nextErrors.message = "Lütfen iletmek istediğiniz mesajı yazın.";
+    if (sanitized.message.length < 5) nextErrors.message = "Lütfen iletmek istediğiniz mesajı en az 5 karakterle yazın.";
 
     setFormData(sanitized);
     setErrors(nextErrors);
@@ -256,9 +256,9 @@ function Iletisim() {
                   { label: "İletişim", path: "/iletisim" },
                 ]}
               />
-              <span className="contact-eyebrow">Fixoku ile iletişime geçin</span>
+              <span className="contact-eyebrow">Fixoku Akademi ile iletişime geçin</span>
               <h1>
-                Size en uygun <span>Fixoku</span> eğitim çözümünü birlikte planlayalım.
+                Size en uygun <span>Fixoku Akademi</span> eğitim çözümünü birlikte planlayalım.
               </h1>
               <p>
                 Öğrenci eğitimleri, eğitmen başvuruları, yazılım kullanımı ve kurum iş birlikleri için bize ulaşabilirsiniz.
@@ -268,7 +268,7 @@ function Iletisim() {
                 <a
                   href={contactPhones.mobile.telUri}
                   className="contact-action-card"
-                  aria-label="Fixoku cep telefonunu ara"
+                  aria-label="Fixoku Akademi cep telefonunu ara"
                 >
                   <div className="contact-action-icon">☎</div>
                   <div>
@@ -280,7 +280,7 @@ function Iletisim() {
                 <a
                   href={contactPhones.office.telUri}
                   className="contact-action-card"
-                  aria-label="Fixoku ofis telefonunu ara"
+                  aria-label="Fixoku Akademi ofis telefonunu ara"
                 >
                   <div className="contact-action-icon">☎</div>
                   <div>
@@ -377,7 +377,7 @@ function Iletisim() {
                       <select id="contact-subject" name="subject" value={formData.subject} onChange={handleFieldChange}>
                         <option value="">Seçiniz</option>
                         <option>Öğrenci eğitimi hakkında bilgi almak istiyorum</option>
-                        <option>Fixoku eğitmeni olmak istiyorum</option>
+                        <option>Fixoku Akademi eğitmeni olmak istiyorum</option>
                         <option>Kurum / okul iş birliği hakkında görüşmek istiyorum</option>
                         <option>Yazılım kullanımı hakkında destek istiyorum</option>
                       </select>
@@ -452,7 +452,7 @@ function Iletisim() {
                   </div>
 
                   <p className="contact-preview-note" aria-live="polite">
-                    WhatsApp mesajını yalnızca siz gönderirsiniz. E-posta için ayrı onay gerekir; başarılı işlemde sunucu kabul bilgisi gösterilir.
+                    WhatsApp mesajını yalnızca siz gönderirsiniz. E-posta ile gönderdiğinizde mesajınız doğrudan Fixoku Akademi ekibine ulaşır.
                   </p>
                 </section>
               )}
@@ -480,7 +480,7 @@ function Iletisim() {
             <div className="contact-info-card">
               <div className="contact-info-icon">⏰</div>
               <h3>Çalışma Saatleri</h3>
-              <p>Pazartesi - Cuma<br />09:00 - 18:00</p>
+              <p>Pazartesi - Cumartesi<br />08:30 - 20:00</p>
             </div>
 
             <div className="contact-info-card">

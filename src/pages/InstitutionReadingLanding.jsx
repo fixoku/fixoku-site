@@ -247,11 +247,11 @@ function BeeFace({ faceGradientId, look, transform }) {
 }
 
 const institutionBeeImageAssets = {
-  school: { src: "/images/institution-bees/bee-school.webp", width: 307, height: 323, alt: "Kitap tutan Fixoku okul arısı" },
-  exam: { src: "/images/institution-bees/bee-course.webp", width: 303, height: 323, alt: "Açık kitap tutan taçlı Fixoku kurs arısı" },
-  study: { src: "/images/institution-bees/bee-study.webp", width: 303, height: 323, alt: "Kitap yığını taşıyan Fixoku etüt arısı" },
-  development: { src: "/images/institution-bees/bee-development.webp", width: 306, height: 323, alt: "Kitap yığını taşıyan taçlı Fixoku kişisel gelişim arısı" },
-  academy: { src: "/images/institution-bees/bee-academy.webp", width: 309, height: 323, alt: "Takım elbiseli Fixoku akademi arısı" },
+  school: { src: "/images/institution-bees/bee-school.webp", width: 307, height: 323, alt: "Kitap tutan Fixoku Akademi okul arısı" },
+  exam: { src: "/images/institution-bees/bee-course.webp", width: 303, height: 323, alt: "Açık kitap tutan taçlı Fixoku Akademi kurs arısı" },
+  study: { src: "/images/institution-bees/bee-study.webp", width: 303, height: 323, alt: "Kitap yığını taşıyan Fixoku Akademi etüt arısı" },
+  development: { src: "/images/institution-bees/bee-development.webp", width: 306, height: 323, alt: "Kitap yığını taşıyan taçlı Fixoku Akademi kişisel gelişim arısı" },
+  academy: { src: "/images/institution-bees/bee-academy.webp", width: 309, height: 323, alt: "Takım elbiseli Fixoku Akademi akademi arısı" },
 };
 
 function InstitutionBeeIllustration({ variant, title, animated = true, className = "" }) {
@@ -342,7 +342,7 @@ export default function InstitutionReadingLanding() {
         pushEvent("form_submit_success", { form_id: "institution_application" });
         setFormStatus({
           type: "success",
-          message: "Başvurunuz alınmıştır. Ekibimiz sizinle iletişime geçecektir.",
+          message: "Teşekkür ederiz! Kurum başvurunuz Fixoku Akademi ekibine ulaştı. En kısa sürede sizinle iletişime geçeceğiz.",
         });
         return;
       }
@@ -394,7 +394,7 @@ export default function InstitutionReadingLanding() {
             <p className="institution-hero-kicker">{institutionHero.kicker}</p>
             <h1 id="institution-landing-title">{institutionReadingLandingRoute.heading}</h1>
             <p className="institution-reading__hero-subtitle" aria-label={institutionHero.subheading}>
-              <span className="institution-reading__brand-fixoku">FİXOKU</span>
+              <span className="institution-reading__brand-fixoku">FİXOKU AKADEMİ</span>
               <span className="institution-reading__brand-academy"> AKADEMİ</span>
               <span> İLE TANIŞIN</span>
             </p>
@@ -404,12 +404,12 @@ export default function InstitutionReadingLanding() {
             <div className="institution-hero-media-row">
               <SharedPromoVideo
                 context="institution"
-                title="Neden Fixoku?"
-                label="Kurumlar için Neden Fixoku tanıtım videosunu oynat"
+                title="Neden Fixoku Akademi?"
+                label="Kurumlar için Neden Fixoku Akademi tanıtım videosunu oynat"
               />
               <img
                 src="/kurumsal-egitim-uzmani.webp"
-                alt="Fixoku kurumsal eğitim danışmanı"
+                alt="Fixoku Akademi kurumsal eğitim danışmanı"
                 className="institution-hero-expert-image"
               />
             </div>
@@ -522,7 +522,7 @@ export default function InstitutionReadingLanding() {
 
             <SharedPromoVideo
               context="institution"
-              title="Neden Fixoku?"
+              title="Neden Fixoku Akademi?"
               label="Fixoku Akademi özellik tanıtım videosunu oynat"
             />
           </div>
@@ -544,7 +544,7 @@ export default function InstitutionReadingLanding() {
 
         <section className="institution-short-process-section" aria-labelledby="institution-short-process-title">
           <div className="institution-shell">
-            <h2 id="institution-short-process-title"><span>FİXOKU SİSTEMİ</span> NASIL UYGULANIR?</h2>
+            <h2 id="institution-short-process-title"><span>FİXOKU AKADEMİ SİSTEMİ</span> NASIL UYGULANIR?</h2>
             <ol className="institution-arrow-process" data-process-steps={shortInstitutionProcess.length}>
               {shortInstitutionProcess.map((step, index) => (
                 <li className={`arrow-step-${index + 1}`} key={step.id}>
@@ -625,7 +625,7 @@ export default function InstitutionReadingLanding() {
           <div className="institution-shell">
             <h2 id="institution-application-cta-title" aria-label={institutionApplicationCta.title}>
               <span>KURUMUNUZDA </span>
-              <span className="institution-reading__brand-fixoku">FİXOKU</span>
+              <span className="institution-reading__brand-fixoku">FİXOKU AKADEMİ</span>
               <span> EĞİTİMİNİ UYGULAMAK İSTER MİSİNİZ?</span>
             </h2>
             <p><InstitutionBrandText>{institutionApplicationCta.text}</InstitutionBrandText></p>
@@ -643,7 +643,7 @@ export default function InstitutionReadingLanding() {
                 seçeneklerini değerlendirmek üzere sizinle iletişime geçsin.
               </p>
               <ul>
-                <li>Başvuru yalnızca sabit Fixoku alıcısına iletilir.</li>
+                <li>Başvuru yalnızca sabit Fixoku Akademi alıcısına iletilir.</li>
                 <li>Bilgileriniz kurum başvurusuna dönüş amacıyla kullanılır.</li>
                 <li>Program kapsamı ve koşulları görüşmede netleştirilir.</li>
               </ul>

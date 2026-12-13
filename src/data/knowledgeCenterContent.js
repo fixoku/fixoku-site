@@ -68,21 +68,21 @@ export const knowledgeCenterHub = {
   path: KNOWLEDGE_CENTER_HUB_PATH,
   navLabel: "Bilgi Merkezi",
   icon: "book",
-  eyebrow: "Fixoku Bilgi Merkezi",
+  eyebrow: "Fixoku Akademi Bilgi Merkezi",
   heading: "Bilgi Merkezi: Okuma, Dikkat ve Öğrenme Rehberleri",
-  seoTitle: "Bilgi Merkezi: Okuma, Dikkat ve Öğrenme Rehberleri | Fixoku",
+  seoTitle: "Bilgi Merkezi: Okuma, Dikkat ve Öğrenme Rehberleri | Fixoku Akademi",
   metaDescription:
-    "Fixoku Bilgi Merkezi'nde hızlı okuma, dikkat, odaklanma, hafıza, öğrenme teknikleri, sınav hazırlığı ve verimli ders çalışma konularını keşfedin.",
+    "Fixoku Akademi Bilgi Merkezi'nde hızlı okuma, dikkat, odaklanma, hafıza, öğrenme teknikleri, sınav hazırlığı ve verimli ders çalışma konularını keşfedin.",
   readingTime: "4 dakika",
   summary:
-    "Fixoku Bilgi Merkezi; okuma, dikkat, odaklanma ve öğrenme becerileri hakkında güvenilir, anlaşılır ve konu bazlı rehberleri bir araya getiren içerik merkezidir.",
+    "Fixoku Akademi Bilgi Merkezi; okuma, dikkat, odaklanma ve öğrenme becerileri hakkında güvenilir, anlaşılır ve konu bazlı rehberleri bir araya getiren içerik merkezidir.",
   sections: [
     {
       id: "bilgi-merkezi-nedir",
       title: "Bilgi Merkezi nedir?",
       paragraphs: [
         "Bilgi Merkezi, öğrencilerin, velilerin ve eğitimcilerin okuma ile öğrenme becerileri hakkında aradıkları temel bilgilere düzenli bir yapı içinde ulaşabilmesi için hazırlanmıştır.",
-        "İçerikler tek bir sonuç vaadine dayanmak yerine kavramları açıklamayı, uygulanabilir çalışma önerileri sunmayı ve ilgili Fixoku rehberlerine yönlendirmeyi amaçlar.",
+        "İçerikler tek bir sonuç vaadine dayanmak yerine kavramları açıklamayı, uygulanabilir çalışma önerileri sunmayı ve ilgili Fixoku Akademi rehberlerine yönlendirmeyi amaçlar.",
       ],
     },
     {

@@ -1252,7 +1252,7 @@ export default function AttentionFocusTest({ isOpen, onClose }) {
                         {isVisible || isOpened ? (
                           <span className="attention-cell-number">{cell.number}</span>
                         ) : (
-                          <span className="attention-cell-logo">Fixoku</span>
+                          <span className="attention-cell-logo">Fixoku Akademi</span>
                         )}
                       </span>
                     </button>

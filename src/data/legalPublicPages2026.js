@@ -7,9 +7,9 @@ export const legalPublicPages2026 = [
     "path": "/satici-bilgileri",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Satıcı ve Sağlayıcı Bilgileri",
-    "seoTitle": "Satıcı ve Sağlayıcı Bilgileri | Fixoku",
-    "metaDescription": "Fixoku hizmetlerinin sunucusu, iletişim ve başvuru kanalları.",
-    "summary": "Fixoku hizmetlerinin sunucusu, iletişim ve başvuru kanalları.",
+    "seoTitle": "Satıcı ve Sağlayıcı Bilgileri | Fixoku Akademi",
+    "metaDescription": "Fixoku Akademi hizmetlerinin sunucusu, iletişim ve başvuru kanalları.",
+    "summary": "Fixoku Akademi hizmetlerinin sunucusu, iletişim ve başvuru kanalları.",
     "readingTime": "5 dakika",
     "schemaType": "WebPage",
     "updatedAt": "15 Ekim 2026",
@@ -18,7 +18,7 @@ export const legalPublicPages2026 = [
         "id": "bolum-1",
         "title": "İşletme ve marka",
         "paragraphs": [
-          "Fixoku markası altında sunulan hizmetlerin işletme tarafı, mevcut işletme kayıtlarında Mavi Yeşil Ajans Ersin USTA olarak belirtilmektedir. Resmî unvan ve kayıt numaraları kesin yayından önce işletme belgeleriyle eşleştirilir.",
+          "Fixoku Akademi markası altında sunulan hizmetlerin işletme tarafı, mevcut işletme kayıtlarında Mavi Yeşil Ajans Ersin USTA olarak belirtilmektedir. Resmî unvan ve kayıt numaraları kesin yayından önce işletme belgeleriyle eşleştirilir.",
           "İletişim ve iade adresi: Temsil Plaza, Mersinli Mahallesi, 1202/2. Sokak No: 80/L, 35170 Konak / İzmir. Destek: info@fixoku.com. Kişisel veri başvuruları: kvkk@fixoku.com. Telefon: +90 232 462 07 43 ve +90 533 478 92 53."
         ]
       },
@@ -26,7 +26,7 @@ export const legalPublicPages2026 = [
         "id": "bolum-2",
         "title": "Hizmet kapsamı",
         "paragraphs": [
-          "Fixoku, fiziksel eğitim kitapları, dijital yazılım ve içerik erişimleri, eğitmen destekli birebir veya grup eğitim paketleri sunabilir. Satın alınan paketin kapsamı, süreleri ve varsa kargo bileşenleri ilgili ürün ve sipariş özetinde açıklanır."
+          "Fixoku Akademi, fiziksel eğitim kitapları, dijital yazılım ve içerik erişimleri, eğitmen destekli birebir veya grup eğitim paketleri sunabilir. Satın alınan paketin kapsamı, süreleri ve varsa kargo bileşenleri ilgili ürün ve sipariş özetinde açıklanır."
         ]
       },
       {
@@ -44,9 +44,9 @@ export const legalPublicPages2026 = [
     "path": "/kullanim-kosullari",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Platform Kullanım Koşulları",
-    "seoTitle": "Platform Kullanım Koşulları | Fixoku",
-    "metaDescription": "Fixoku hesabını, eğitim içeriklerini ve hizmetlerini kullanırken geçerli temel kurallar.",
-    "summary": "Fixoku hesabını, eğitim içeriklerini ve hizmetlerini kullanırken geçerli temel kurallar.",
+    "seoTitle": "Platform Kullanım Koşulları | Fixoku Akademi",
+    "metaDescription": "Fixoku Akademi hesabını, eğitim içeriklerini ve hizmetlerini kullanırken geçerli temel kurallar.",
+    "summary": "Fixoku Akademi hesabını, eğitim içeriklerini ve hizmetlerini kullanırken geçerli temel kurallar.",
     "readingTime": "5 dakika",
     "schemaType": "WebPage",
     "updatedAt": "15 Ekim 2026",
@@ -87,7 +87,7 @@ export const legalPublicPages2026 = [
     "path": "/uyelik-sozlesmesi",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Üyelik Sözleşmesi",
-    "seoTitle": "Üyelik Sözleşmesi | Fixoku",
+    "seoTitle": "Üyelik Sözleşmesi | Fixoku Akademi",
     "metaDescription": "Öğrenci ve eğitmen hesaplarının kullanım, güvenlik ve üyelik koşulları.",
     "summary": "Öğrenci ve eğitmen hesaplarının kullanım, güvenlik ve üyelik koşulları.",
     "readingTime": "5 dakika",
@@ -130,7 +130,7 @@ export const legalPublicPages2026 = [
     "path": "/on-bilgilendirme-formu",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Mesafeli Satış Ön Bilgilendirme Formu",
-    "seoTitle": "Mesafeli Satış Ön Bilgilendirme Formu | Fixoku",
+    "seoTitle": "Mesafeli Satış Ön Bilgilendirme Formu | Fixoku Akademi",
     "metaDescription": "Sipariş öncesinde ürünler, toplam ücret, teslimat ve cayma hakları hakkında bilgilendirme.",
     "summary": "Sipariş öncesinde ürünler, toplam ücret, teslimat ve cayma hakları hakkında bilgilendirme.",
     "readingTime": "7 dakika",
@@ -141,7 +141,7 @@ export const legalPublicPages2026 = [
         "id": "bolum-1",
         "title": "Satıcı ve alıcı",
         "paragraphs": [
-          "Ürün ve hizmetler Fixoku markasıyla Mavi Yeşil Ajans Ersin USTA tarafından sunulur. İletişim: info@fixoku.com; adres: Temsil Plaza, Mersinli Mahallesi, 1202/2. Sokak No: 80/L, 35170 Konak / İzmir. Alıcıya ait ad-soyad ve fatura/teslimat bilgileri her sipariş sırasında ayrıca gösterilir."
+          "Ürün ve hizmetler Fixoku Akademi markasıyla Mavi Yeşil Ajans Ersin USTA tarafından sunulur. İletişim: info@fixoku.com; adres: Temsil Plaza, Mersinli Mahallesi, 1202/2. Sokak No: 80/L, 35170 Konak / İzmir. Alıcıya ait ad-soyad ve fatura/teslimat bilgileri her sipariş sırasında ayrıca gösterilir."
         ]
       },
       {
@@ -187,9 +187,9 @@ export const legalPublicPages2026 = [
     "path": "/mesafeli-satis-sozlesmesi",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Mesafeli Satış Sözleşmesi",
-    "seoTitle": "Mesafeli Satış Sözleşmesi | Fixoku",
-    "metaDescription": "Fixoku üzerinden gerçekleştirilen mesafeli satış işlemlerine ilişkin genel sözleşme hükümleri.",
-    "summary": "Fixoku üzerinden gerçekleştirilen mesafeli satış işlemlerine ilişkin genel sözleşme hükümleri.",
+    "seoTitle": "Mesafeli Satış Sözleşmesi | Fixoku Akademi",
+    "metaDescription": "Fixoku Akademi üzerinden gerçekleştirilen mesafeli satış işlemlerine ilişkin genel sözleşme hükümleri.",
+    "summary": "Fixoku Akademi üzerinden gerçekleştirilen mesafeli satış işlemlerine ilişkin genel sözleşme hükümleri.",
     "readingTime": "7 dakika",
     "schemaType": "WebPage",
     "updatedAt": "15 Ekim 2026",
@@ -244,7 +244,7 @@ export const legalPublicPages2026 = [
     "path": "/iptal-iade-cayma-politikasi",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "İptal, İade ve Cayma Politikası",
-    "seoTitle": "İptal, İade ve Cayma Politikası | Fixoku",
+    "seoTitle": "İptal, İade ve Cayma Politikası | Fixoku Akademi",
     "metaDescription": "Kitap, yazılım ve eğitmenli eğitim alımlarında iptal, cayma ve iade başvuruları.",
     "summary": "Kitap, yazılım ve eğitmenli eğitim alımlarında iptal, cayma ve iade başvuruları.",
     "readingTime": "6 dakika",
@@ -294,7 +294,7 @@ export const legalPublicPages2026 = [
     "path": "/teslimat-kargo-politikasi",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Teslimat ve Kargo Politikası",
-    "seoTitle": "Teslimat ve Kargo Politikası | Fixoku",
+    "seoTitle": "Teslimat ve Kargo Politikası | Fixoku Akademi",
     "metaDescription": "Fiziksel eğitim kitaplarının hazırlanması, gönderimi ve teslimat sorunlarına ilişkin bilgiler.",
     "summary": "Fiziksel eğitim kitaplarının hazırlanması, gönderimi ve teslimat sorunlarına ilişkin bilgiler.",
     "readingTime": "5 dakika",
@@ -344,7 +344,7 @@ export const legalPublicPages2026 = [
     "path": "/dijital-icerik-ve-hizmet-kosullari",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Dijital İçerik ve Eğitim Hizmeti Koşulları",
-    "seoTitle": "Dijital İçerik ve Eğitim Hizmeti Koşulları | Fixoku",
+    "seoTitle": "Dijital İçerik ve Eğitim Hizmeti Koşulları | Fixoku Akademi",
     "metaDescription": "Yazılım, video, müfredat ve eğitmen destekli eğitimlerin erişim ve kullanım esasları.",
     "summary": "Yazılım, video, müfredat ve eğitmen destekli eğitimlerin erişim ve kullanım esasları.",
     "readingTime": "5 dakika",
@@ -394,7 +394,7 @@ export const legalPublicPages2026 = [
     "path": "/kvkk",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "KVKK Aydınlatma Metni",
-    "seoTitle": "KVKK Aydınlatma Metni | Fixoku",
+    "seoTitle": "KVKK Aydınlatma Metni | Fixoku Akademi",
     "metaDescription": "Kişisel verilerinizin işlenmesine ilişkin veri sorumlusu, amaç, hukuki sebep ve haklarınız.",
     "summary": "Kişisel verilerinizin işlenmesine ilişkin veri sorumlusu, amaç, hukuki sebep ve haklarınız.",
     "readingTime": "8 dakika",
@@ -405,7 +405,7 @@ export const legalPublicPages2026 = [
         "id": "bolum-1",
         "title": "Veri sorumlusu",
         "paragraphs": [
-          "Fixoku hizmetleri bakımından mevcut işletme kayıtlarında veri sorumlusu Mavi Yeşil Ajans Ersin USTA olarak belirtilmektedir. İletişim: kvkk@fixoku.com; adres: Temsil Plaza, Mersinli Mahallesi, 1202/2. Sokak No: 80/L, 35170 Konak / İzmir. Resmî işletme kimliği yayımdan önce yetkili belgelerle doğrulanmalıdır."
+          "Fixoku Akademi hizmetleri bakımından mevcut işletme kayıtlarında veri sorumlusu Mavi Yeşil Ajans Ersin USTA olarak belirtilmektedir. İletişim: kvkk@fixoku.com; adres: Temsil Plaza, Mersinli Mahallesi, 1202/2. Sokak No: 80/L, 35170 Konak / İzmir. Resmî işletme kimliği yayımdan önce yetkili belgelerle doğrulanmalıdır."
         ]
       },
       {
@@ -451,9 +451,9 @@ export const legalPublicPages2026 = [
     "path": "/kvkk-aydinlatma-metni",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "KVKK Aydınlatma Metni",
-    "seoTitle": "KVKK Aydınlatma Metni | Fixoku",
-    "metaDescription": "Fixoku kullanıcıları için kişisel veri işleme ve başvuru bilgilendirmesi.",
-    "summary": "Fixoku kullanıcıları için kişisel veri işleme ve başvuru bilgilendirmesi.",
+    "seoTitle": "KVKK Aydınlatma Metni | Fixoku Akademi",
+    "metaDescription": "Fixoku Akademi kullanıcıları için kişisel veri işleme ve başvuru bilgilendirmesi.",
+    "summary": "Fixoku Akademi kullanıcıları için kişisel veri işleme ve başvuru bilgilendirmesi.",
     "readingTime": "8 dakika",
     "schemaType": "WebPage",
     "updatedAt": "15 Ekim 2026",
@@ -462,7 +462,7 @@ export const legalPublicPages2026 = [
         "id": "bolum-1",
         "title": "Veri sorumlusu",
         "paragraphs": [
-          "Fixoku hizmetleri bakımından mevcut işletme kayıtlarında veri sorumlusu Mavi Yeşil Ajans Ersin USTA olarak belirtilmektedir. İletişim: kvkk@fixoku.com; adres: Temsil Plaza, Mersinli Mahallesi, 1202/2. Sokak No: 80/L, 35170 Konak / İzmir. Resmî işletme kimliği yayımdan önce yetkili belgelerle doğrulanmalıdır."
+          "Fixoku Akademi hizmetleri bakımından mevcut işletme kayıtlarında veri sorumlusu Mavi Yeşil Ajans Ersin USTA olarak belirtilmektedir. İletişim: kvkk@fixoku.com; adres: Temsil Plaza, Mersinli Mahallesi, 1202/2. Sokak No: 80/L, 35170 Konak / İzmir. Resmî işletme kimliği yayımdan önce yetkili belgelerle doğrulanmalıdır."
         ]
       },
       {
@@ -508,9 +508,9 @@ export const legalPublicPages2026 = [
     "path": "/gizlilik-politikasi",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Gizlilik ve Bilgi Güvenliği Politikası",
-    "seoTitle": "Gizlilik ve Bilgi Güvenliği Politikası | Fixoku",
-    "metaDescription": "Fixoku hesap, eğitim ve sipariş verilerinin gizliliğine ilişkin ilkeler.",
-    "summary": "Fixoku hesap, eğitim ve sipariş verilerinin gizliliğine ilişkin ilkeler.",
+    "seoTitle": "Gizlilik ve Bilgi Güvenliği Politikası | Fixoku Akademi",
+    "metaDescription": "Fixoku Akademi hesap, eğitim ve sipariş verilerinin gizliliğine ilişkin ilkeler.",
+    "summary": "Fixoku Akademi hesap, eğitim ve sipariş verilerinin gizliliğine ilişkin ilkeler.",
     "readingTime": "6 dakika",
     "schemaType": "WebPage",
     "updatedAt": "15 Ekim 2026",
@@ -558,7 +558,7 @@ export const legalPublicPages2026 = [
     "path": "/cerez-politikasi",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Çerez Politikası",
-    "seoTitle": "Çerez Politikası | Fixoku",
+    "seoTitle": "Çerez Politikası | Fixoku Akademi",
     "metaDescription": "Zorunlu ve isteğe bağlı tarayıcı teknolojileri hakkında açıklamalar.",
     "summary": "Zorunlu ve isteğe bağlı tarayıcı teknolojileri hakkında açıklamalar.",
     "readingTime": "5 dakika",
@@ -608,7 +608,7 @@ export const legalPublicPages2026 = [
     "path": "/ticari-elektronik-ileti",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Ticari Elektronik İleti Bilgilendirmesi",
-    "seoTitle": "Ticari Elektronik İleti Bilgilendirmesi | Fixoku",
+    "seoTitle": "Ticari Elektronik İleti Bilgilendirmesi | Fixoku Akademi",
     "metaDescription": "Kampanya ve duyuru iletişimine ilişkin izin, ret ve iletişim tercihleri.",
     "summary": "Kampanya ve duyuru iletişimine ilişkin izin, ret ve iletişim tercihleri.",
     "readingTime": "4 dakika",
@@ -651,7 +651,7 @@ export const legalPublicPages2026 = [
     "path": "/acik-riza",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "KVKK Açık Rıza Hakkında Bilgilendirme",
-    "seoTitle": "KVKK Açık Rıza Hakkında Bilgilendirme | Fixoku",
+    "seoTitle": "KVKK Açık Rıza Hakkında Bilgilendirme | Fixoku Akademi",
     "metaDescription": "Açık rızanın ne zaman istendiği ve nasıl geri alınabileceği hakkında açıklama.",
     "summary": "Açık rızanın ne zaman istendiği ve nasıl geri alınabileceği hakkında açıklama.",
     "readingTime": "4 dakika",
@@ -694,7 +694,7 @@ export const legalPublicPages2026 = [
     "path": "/veri-sahibi-basvuru-formu",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Kişisel Veri Başvuru ve Talep Yöntemleri",
-    "seoTitle": "Kişisel Veri Başvuru ve Talep Yöntemleri | Fixoku",
+    "seoTitle": "Kişisel Veri Başvuru ve Talep Yöntemleri | Fixoku Akademi",
     "metaDescription": "KVKK kapsamında başvuru haklarınızı kullanma ve taleplerinizi iletme yöntemleri.",
     "summary": "KVKK kapsamında başvuru haklarınızı kullanma ve taleplerinizi iletme yöntemleri.",
     "readingTime": "5 dakika",
@@ -737,7 +737,7 @@ export const legalPublicPages2026 = [
     "path": "/cocuk-ve-kanuni-temsilci-bilgilendirme",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Çocuk Öğrenci ve Kanuni Temsilci Bilgilendirmesi",
-    "seoTitle": "Çocuk Öğrenci ve Kanuni Temsilci Bilgilendirmesi | Fixoku",
+    "seoTitle": "Çocuk Öğrenci ve Kanuni Temsilci Bilgilendirmesi | Fixoku Akademi",
     "metaDescription": "Küçüklerin hesapları, eğitim verileri ve aile tekliflerinde temsil ilkeleri.",
     "summary": "Küçüklerin hesapları, eğitim verileri ve aile tekliflerinde temsil ilkeleri.",
     "readingTime": "5 dakika",
@@ -780,7 +780,7 @@ export const legalPublicPages2026 = [
     "path": "/egitmen-kvkk-aydinlatma",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Eğitmen ve Başvuru Sahipleri KVKK Aydınlatması",
-    "seoTitle": "Eğitmen ve Başvuru Sahipleri KVKK Aydınlatması | Fixoku",
+    "seoTitle": "Eğitmen ve Başvuru Sahipleri KVKK Aydınlatması | Fixoku Akademi",
     "metaDescription": "Eğitmen başvuruları ve öğretmen paneli işlemleri kapsamındaki kişisel veriler.",
     "summary": "Eğitmen başvuruları ve öğretmen paneli işlemleri kapsamındaki kişisel veriler.",
     "readingTime": "5 dakika",
@@ -823,7 +823,7 @@ export const legalPublicPages2026 = [
     "path": "/musteri-sikayetleri-ve-uyusmazlik",
     "eyebrow": "Yasal Bilgilendirme",
     "heading": "Şikâyet ve Uyuşmazlık Çözümü",
-    "seoTitle": "Şikâyet ve Uyuşmazlık Çözümü | Fixoku",
+    "seoTitle": "Şikâyet ve Uyuşmazlık Çözümü | Fixoku Akademi",
     "metaDescription": "Sipariş ve eğitim hizmetleriyle ilgili destek ve yasal başvuru kanalları.",
     "summary": "Sipariş ve eğitim hizmetleriyle ilgili destek ve yasal başvuru kanalları.",
     "readingTime": "4 dakika",

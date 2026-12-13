@@ -19,7 +19,7 @@ export const instructorReadingLandingRoute = {
 };
 
 export const instructorHero = {
-  kicker: "FİXOKU EĞİTİM MODELİYLE",
+  kicker: "FİXOKU AKADEMİ EĞİTİM MODELİYLE",
   headingLead: "EĞİTMENLİK KARİYERİNİZİ GÜÇLENDİRİN,",
   headingAccent: "YENİ BİR KAZANÇ FIRSATINA ADIM ATIN",
   paragraphs: [
@@ -33,29 +33,29 @@ export const instructorHero = {
   images: {
     instructor: {
       src: "/images/instructor-landing/egitmen.webp",
-      alt: "Fixoku eğitmenlik modelini temsil eden kadın eğitmen",
+      alt: "Fixoku Akademi eğitmenlik modelini temsil eden kadın eğitmen",
     },
     computer: {
       src: "/images/instructor-landing/bilgisayar.webp",
-      alt: "Fixoku eğitim sisteminin masaüstü bilgisayar görünümü",
+      alt: "Fixoku Akademi eğitim sisteminin masaüstü bilgisayar görünümü",
     },
     phone: {
       src: "/images/instructor-landing/telefon.webp",
-      alt: "Fixoku eğitim sisteminin mobil telefon görünümü",
+      alt: "Fixoku Akademi eğitim sisteminin mobil telefon görünümü",
     },
   },
 };
 
 export const instructorVideoDiscovery = {
   id: "egitmen-modelini-kesfet",
-  headingLead: "FİXOKU EĞİTMENLİK MODELİNİ",
+  headingLead: "FİXOKU AKADEMİ EĞİTMENLİK MODELİNİ",
   headingAccent: "5 KISA VİDEODA KEŞFEDİN",
   topics: [
-    "Fixoku Eğitmeni Olmak Ne Demek?",
-    "Fixoku Sistemi Nedir?",
+    "Fixoku Akademi Eğitmeni Olmak Ne Demek?",
+    "Fixoku Akademi Sistemi Nedir?",
     "Eğitmen Olarak Kazanç ve Fırsatlar",
-    "Fixoku Eğitimi Nasıl Uygulanır?",
-    "Fixoku Eğitmenlik Yolculuğu",
+    "Fixoku Akademi Eğitimi Nasıl Uygulanır?",
+    "Fixoku Akademi Eğitmenlik Yolculuğu",
   ],
 };
 
@@ -131,7 +131,7 @@ export const instructorPreferenceReasons = [
     id: "book-software-trainer",
     icon: "laptop-book",
     title: "Kitap + Yazılım + Eğitmen Modeli",
-    text: "Fixoku yalnızca dijital bir sistem değildir. Kitap, yazılım ve eğitmen desteği birlikte kullanılır.",
+    text: "Fixoku Akademi yalnızca dijital bir sistem değildir. Kitap, yazılım ve eğitmen desteği birlikte kullanılır.",
   },
   {
     id: "twenty-one-days",
@@ -188,7 +188,7 @@ export const instructorApplicationProcess = [
     id: "training-starts",
     icon: "training",
     title: "Eğitim Başlar",
-    text: "Eğitmen, Fixoku kitapları ve yazılımı ile öğrencilerine sistemli eğitim sürecini uygular.",
+    text: "Eğitmen, Fixoku Akademi kitapları ve yazılımı ile öğrencilerine sistemli eğitim sürecini uygular.",
   },
   {
     id: "progress-tracking",

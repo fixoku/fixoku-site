@@ -133,7 +133,7 @@ export default function TrainingArticlePackages() {
     <section className="fx-training-packages" aria-label={`${categoryName} eğitim paketleri`}>
       <div className="fx-training-packages__heading">
         <div>
-          <span className="fx-training-packages__overline">{categoryName} • Fixoku Eğitim Paketleri</span>
+          <span className="fx-training-packages__overline">{categoryName} • Fixoku Akademi Eğitim Paketleri</span>
           <h2>{categoryName} Eğitim Paketlerini Keşfedin</h2>
           <p>Bu eğitim düzeyine uygun, web sitesinde yayımlanan güncel paketleri inceleyin.</p>
         </div>

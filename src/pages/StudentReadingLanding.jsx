@@ -250,12 +250,12 @@ export default function StudentReadingLanding() {
             <div className="student-stories-zone">
               <StudentStoriesSection />
 
-              <section className="student-proof-section" aria-label="Fixoku kullanım istatistikleri">
+              <section className="student-proof-section" aria-label="Fixoku Akademi kullanım istatistikleri">
                 <div className="student-landing-shell student-proof-grid">
                   <article>
-                    <span className="student-proof-label">Fixoku eğitimi</span>
+                    <span className="student-proof-label">Fixoku Akademi eğitimi</span>
                     <strong>{formatSocialProofCount(TRAINED_STUDENT_COUNT)}</strong>
-                    <p>öğrenci Fixoku eğitimi aldı</p>
+                    <p>öğrenci Fixoku Akademi eğitimi aldı</p>
                   </article>
                   <article>
                     <span className="student-proof-label">Ücretsiz ön değerlendirme</span>
@@ -270,13 +270,13 @@ export default function StudentReadingLanding() {
               <div className="student-landing-shell">
                 <div className="student-why-copy">
                   <span className="student-section-kicker">Kitap, yazılım ve uzman desteği</span>
-                  <h2>Neden Fixoku?</h2>
+                  <h2>Neden Fixoku Akademi?</h2>
                   <p className="student-why-lead">
                     Okuma, anlama, dikkat ve odaklanma becerileri öğrencinin akademik
                     çalışmalarında bilgiyi etkili kullanmasına yardımcı olur.
                   </p>
                   <p>
-                    Fixoku; akıcı okuma, hızlı okuma, anlama, paragraf teknikleri,
+                    Fixoku Akademi; akıcı okuma, hızlı okuma, anlama, paragraf teknikleri,
                     dikkat ve odaklanma çalışmalarını kitap, yapay zekâ destekli yazılım
                     ve uzman eğitmen desteğiyle bir araya getirir. Öğrencinin gelişimi,
                     21 günlük eğitim planındaki egzersizler ve ölçümler üzerinden takip edilir.
@@ -286,8 +286,8 @@ export default function StudentReadingLanding() {
                 <div className="student-why-media-layout">
                   <SharedPromoVideo
                     context="student"
-                    title="Neden Fixoku?"
-                    label="Neden Fixoku öğrenci tanıtım videosunu oynat"
+                    title="Neden Fixoku Akademi?"
+                    label="Neden Fixoku Akademi öğrenci tanıtım videosunu oynat"
                   />
 
                   <div className="student-feature-list">
@@ -365,7 +365,7 @@ export default function StudentReadingLanding() {
                     src={STANDING_CHILD_IMAGE.src}
                     width={STANDING_CHILD_IMAGE.width}
                     height={STANDING_CHILD_IMAGE.height}
-                    alt="Fixoku ücretsiz seviye tespit testlerini uygulayan öğrenci"
+                    alt="Fixoku Akademi ücretsiz seviye tespit testlerini uygulayan öğrenci"
                     loading="lazy"
                     decoding="async"
                   />

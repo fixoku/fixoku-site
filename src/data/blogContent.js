@@ -14,7 +14,7 @@ export const blogArticles = [
     navLabel: "Hızlı Okumanın Sınav Başarısına Etkisi",
     eyebrow: "Sınav Hazırlığı",
     heading: "Hızlı Okumanın Sınav Başarısına Etkisi",
-    seoTitle: "Hızlı Okumanın Sınav Başarısına Etkisi | Fixoku",
+    seoTitle: "Hızlı Okumanın Sınav Başarısına Etkisi | Fixoku Akademi",
     metaDescription:
       "Hızlı okumanın sınavlarda süre yönetimi, soru kökünü doğru anlama, paragraf temposu ve hız-anlama dengesi üzerindeki olası katkılarını inceleyin.",
     readingTime: "7 dakika",
@@ -101,7 +101,7 @@ export const blogArticles = [
     navLabel: "Kelime Dağarcığı ve Kendini İfade Etme",
     eyebrow: "Kitap Okuma",
     heading: "Kelime Dağarcığı Kendini İfade Etmeyi Nasıl Etkiler?",
-    seoTitle: "Kelime Dağarcığı Kendini İfade Etmeyi Nasıl Etkiler? | Fixoku",
+    seoTitle: "Kelime Dağarcığı Kendini İfade Etmeyi Nasıl Etkiler? | Fixoku Akademi",
     metaDescription:
       "Kelime dağarcığının sözlü ve yazılı anlatımla ilişkisini, düzenli okumanın etkisini ve yeni kelimeleri bağlam içinde öğrenme yollarını keşfedin.",
     readingTime: "7 dakika",
@@ -188,7 +188,7 @@ export const blogArticles = [
     navLabel: "Türkiye'de Hızlı Okumanın Önemi",
     eyebrow: "Hızlı Okuma",
     heading: "Türkiye'de Hızlı Okuma Eğitiminin Önemi",
-    seoTitle: "Türkiye'de Hızlı Okuma Eğitiminin Önemi | Fixoku",
+    seoTitle: "Türkiye'de Hızlı Okuma Eğitiminin Önemi | Fixoku Akademi",
     metaDescription:
       "Türkiye'de artan metin yoğunluğu, sınavlarda zaman yönetimi, dijital içerik tüketimi ve yaşa uygun hızlı okuma eğitiminin önemini inceleyin.",
     readingTime: "7 dakika",
@@ -251,9 +251,9 @@ export const blogArticles = [
       "/blog/hizli-okumanin-sinav-basarisina-etkisi",
     ],
     cta: {
-      title: "Fixoku'nun hızlı okuma yaklaşımını inceleyin",
+      title: "Fixoku Akademi'nin hızlı okuma yaklaşımını inceleyin",
       text: "Eğitim modeli, kitaplar, yazılım ve eğitmen rehberliğinin birlikte nasıl ele alındığını öğrenebilirsiniz.",
-      primary: { label: "Fixoku Eğitimlerini İncele", to: "/fixoku-egitimi" },
+      primary: { label: "Fixoku Akademi Eğitimlerini İncele", to: "/fixoku-egitimi" },
       secondary: { label: "Bilgi Merkezi'ne Dön", to: BLOG_HUB_PATH },
     },
   },
@@ -269,7 +269,7 @@ export const blogArticles = [
     navLabel: "Dikkat ve Odaklanmanın Eğitime Etkisi",
     eyebrow: "Dikkat",
     heading: "Dikkat ve Odaklanmanın Eğitime Etkisi",
-    seoTitle: "Dikkat ve Odaklanmanın Eğitime Etkisi | Fixoku",
+    seoTitle: "Dikkat ve Odaklanmanın Eğitime Etkisi | Fixoku Akademi",
     metaDescription:
       "Dikkat ve odaklanmanın ders takibi, okuduğunu anlama, çalışma düzeni ve sınavlarda soru kökünü değerlendirme üzerindeki eğitimsel rolünü inceleyin.",
     readingTime: "7 dakika",
@@ -350,7 +350,7 @@ export const blogArticles = [
     navLabel: "Takistoskop Nedir?",
     eyebrow: "Öğrenme Teknikleri",
     heading: "Takistoskop Nedir ve Nasıl Kullanılır?",
-    seoTitle: "Takistoskop Nedir? Okuma ve Görsel Algı Çalışmaları | Fixoku",
+    seoTitle: "Takistoskop Nedir? Okuma ve Görsel Algı Çalışmaları | Fixoku Akademi",
     metaDescription:
       "Takistoskopun kısa süreli görsel sunum mantığını, hızlı okuma ve görsel algı çalışmalarındaki kullanımını, dijital örneklerini ve sınırlarını öğrenin.",
     readingTime: "7 dakika",

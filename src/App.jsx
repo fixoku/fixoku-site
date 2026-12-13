@@ -169,7 +169,7 @@ function App() {
       ),
       desc: (
         <>
-          İlkokul, LGS ve YKS öğrencileri için geliştirilen <strong>Fixoku</strong> sistemi ile
+          İlkokul, LGS ve YKS öğrencileri için geliştirilen <strong>Fixoku Akademi</strong> sistemi ile
           okuma hızını artırın, paragraf sorularını daha hızlı çözün,
           sınavlarda zaman kazanın.
         </>
@@ -246,7 +246,7 @@ function App() {
         <>
           Sen de
           <br />
-          <span className="highlight">Fixoku Eğitmeni</span> Ol!
+          <span className="highlight">Fixoku Akademi Eğitmeni</span> Ol!
         </>
       ),
       desc: (
@@ -256,7 +256,7 @@ function App() {
           <div className="trainer-quote-text">
             Türkiye’de yüzlerce eğitmen
             <br />
-            Fixoku sistemi ile
+            Fixoku Akademi sistemi ile
             <br />
             <span className="highlight-inline">hızlı okuma ve dikkat eğitimleri</span>
             <br />
@@ -477,7 +477,7 @@ function App() {
                     <div className="trainer-note-wrap">
                       <span className="trainer-note-arrow">↖</span>
                       <div className="trainer-note">
-                        Fixoku ailesine
+                        Fixoku Akademi ailesine
                         <br />
                         sen de katıl!
                       </div>
@@ -492,14 +492,14 @@ function App() {
                     <div className="engine-layout engine-layout-compact">
                       <div className="engine-left engine-left-compact">
                         <div className="engine-kicker">
-                          Fixoku Canlı Eğitim Sistemi
+                          Fixoku Akademi Canlı Eğitim Sistemi
                         </div>
 
                         <HeroSlideHeading
                           active={activeSlide === index}
                           className="engine-title-main"
                         >
-                          <span className="engine-title-topline">Fixoku’da</span>
+                          <span className="engine-title-topline">Fixoku Akademi’de</span>
                           <span className="engine-title-highlight">
                             Eğitim Süreci
                           </span>
@@ -600,14 +600,14 @@ function App() {
 
                   <div className="engine-mobile-intro">
                     <div className="engine-mobile-kicker">
-                      Fixoku Canlı Eğitim Sistemi
+                      Fixoku Akademi Canlı Eğitim Sistemi
                     </div>
 
                     <HeroSlideHeading
                       active={activeSlide === index}
                       className="engine-mobile-title"
                     >
-                      Fixoku’da Eğitim Süreci
+                      Fixoku Akademi’de Eğitim Süreci
                       <span>Canlı Çalışır</span>
                     </HeroSlideHeading>
 
@@ -646,7 +646,7 @@ function App() {
               {slide.type === "engine-mobile" && (
                 <div className="engine-mobile-engine-slide">
                   <div className="engine-mobile-panel-kicker">
-                    Fixoku Öğrenci Sistemi
+                    Fixoku Akademi Öğrenci Sistemi
                   </div>
                   <HeroSlideHeading
                     active={activeSlide === index}
@@ -678,12 +678,12 @@ function App() {
           <div className="why-fixoku-header">
             <div className="why-fixoku-eyebrow">
               <span aria-hidden="true" />
-              <p>Fixoku Eğitim Sistemi</p>
+              <p>Fixoku Akademi Eğitim Sistemi</p>
               <span aria-hidden="true" />
             </div>
 
             <h2>
-              Neden <strong>Fixoku?</strong>
+              Neden <strong>Fixoku Akademi?</strong>
             </h2>
           </div>
 
@@ -724,8 +724,8 @@ function App() {
             <SharedPromoVideo
               context="home"
               className="why-video-box"
-              title="Neden Fixoku?"
-              label="Neden Fixoku tanıtım videosunu oynat"
+              title="Neden Fixoku Akademi?"
+              label="Neden Fixoku Akademi tanıtım videosunu oynat"
             />
           </div>
 
@@ -759,7 +759,7 @@ function App() {
 <section className="how-it-works-section">
   <div className="how-it-works-container">
     <div className="how-it-works-hero">
-      <h2 className="how-it-works-title">Fixoku Sistemi Nasıl Çalışır?</h2>
+      <h2 className="how-it-works-title">Fixoku Akademi Sistemi Nasıl Çalışır?</h2>
 
       <p className="how-it-works-subtitle">
         <strong>Fixoku Akademi</strong>; eğitim sürecini üç temel bileşen üzerine
@@ -774,12 +774,12 @@ function App() {
       <div
         className="how-it-works-grid how-it-works-carousel"
         role="region"
-        aria-label="Fixoku sisteminin üç temel bileşeni"
+        aria-label="Fixoku Akademi sisteminin üç temel bileşeni"
         tabIndex={0}
       >
         <article className="how-card">
           <div className="how-card-head how-card-head-orange">
-            Fixoku Eğitim Kitapları
+            Fixoku Akademi Eğitim Kitapları
           </div>
 
           <div className="how-card-visual how-card-visual-book">
@@ -789,7 +789,7 @@ function App() {
               <img
                 className="how-card-image how-card-image-contain"
                 src="/images/home/fixoku-system/fixoku-kitaplari-icerikleri.webp"
-                alt="Fixoku Eğitim Kitapları görseli"
+                alt="Fixoku Akademi Eğitim Kitapları görseli"
                 width="250"
                 height="250"
                 loading="lazy"
@@ -830,7 +830,7 @@ function App() {
               <img
                 className="how-card-image how-card-image-contain"
                 src="/images/home/fixoku-system/fixoku-yazilim-uygulama-gorseli.webp"
-                alt="Fixoku yapay zekâ destekli yazılım ekranı"
+                alt="Fixoku Akademi yapay zekâ destekli yazılım ekranı"
                 width="250"
                 height="250"
                 loading="lazy"
@@ -871,7 +871,7 @@ function App() {
               <img
                 className="how-card-image how-card-image-cover"
                 src="/images/home/fixoku-system/fixoku-yazilim-uygulama.webp"
-                alt="Fixoku uzman eğitmen desteğiyle sınıf eğitimi"
+                alt="Fixoku Akademi uzman eğitmen desteğiyle sınıf eğitimi"
                 width="250"
                 height="250"
                 loading="lazy"
@@ -1003,7 +1003,7 @@ function App() {
     </div>
 
     <div className="education-model-block">
-      <h2 className="education-model-title">Fixoku Eğitim Modeli</h2>
+      <h2 className="education-model-title">Fixoku Akademi Eğitim Modeli</h2>
 
       <div className="education-model-panel">
         <div className="homepage-education-model-grid">
@@ -1067,7 +1067,7 @@ function App() {
         </div>
 
         <p className="education-model-desc">
-          Fixoku eğitim sistemi; <strong>kitap, yazılım ve uzman eğitmen</strong>{" "}
+          Fixoku Akademi eğitim sistemi; <strong>kitap, yazılım ve uzman eğitmen</strong>{" "}
           desteğini bir araya getirerek öğrencilerin hızlı okuma, anlama ve
           dikkat becerilerini geliştirmeyi hedefler.
         </p>
@@ -1080,7 +1080,7 @@ function App() {
   <div className="fixoku-experience-container">
     <div className="fixoku-experience-head">
       <h2>
-        <span>Fixoku Yazılımı</span> Öğrenciyi Nasıl Destekler?
+        <span>Fixoku Akademi Yazılımı</span> Öğrenciyi Nasıl Destekler?
       </h2>
       <p>
         Yapay zekâ destekli yazılım; öğrencinin gelişimini analiz ederek eğitim
@@ -1099,7 +1099,7 @@ function App() {
       <div className="fixoku-label label-left-bottom">Konsantrasyon Egzersizleri</div>
       <div className="fixoku-label label-right-bottom">Gelişim Grafikleri</div>
 
-      <img src="/laptop.webp" alt="Fixoku eğitim paneli" className="fixoku-laptop-img" width="500" height="276" loading="lazy" decoding="async" />
+      <img src="/laptop.webp" alt="Fixoku Akademi eğitim paneli" className="fixoku-laptop-img" width="500" height="276" loading="lazy" decoding="async" />
     </div>
 
     <div className="fixoku-experience-cards">
@@ -1144,9 +1144,9 @@ function App() {
     </div>
 
     <div className="fixoku-experience-bottom">
-      <h2><span>Kimler Fixoku</span> Eğitiminden Faydalanabilir?</h2>
+      <h2><span>Kimler Fixoku Akademi</span> Eğitiminden Faydalanabilir?</h2>
       <p>
-        Fixoku eğitimi; okuma hızını, dikkatini, anlama becerisini ve sınav
+        Fixoku Akademi eğitimi; okuma hızını, dikkatini, anlama becerisini ve sınav
         performansını geliştirmek isteyen öğrenciler için uygundur.
       </p>
     </div>
@@ -1157,11 +1157,11 @@ function App() {
 
     <div className="benefits-block">
       <h2 className="benefits-title">
-        Fixoku Eğitimi ile Öğrenciler Neler Kazanır?
+        Fixoku Akademi Eğitimi ile Öğrenciler Neler Kazanır?
       </h2>
 
       <p className="benefits-subtitle">
-        Fixoku; akıcı okuma, hızlı okuma, anlama, dikkat, odaklanma ve paragraf
+        Fixoku Akademi; akıcı okuma, hızlı okuma, anlama, dikkat, odaklanma ve paragraf
         becerilerini geliştiren bütüncül eğitim sistemiyle öğrencilerin akademik
         başarılarını destekler.
       </p>
@@ -1170,7 +1170,7 @@ function App() {
       <div className="benefits-infographic">
         <img
           src="/infografik_final.webp"
-          alt="Fixoku Eğitim Kazanımları"
+          alt="Fixoku Akademi Eğitim Kazanımları"
           className="benefits-infographic-img"
           width="984"
           height="876"
@@ -1181,7 +1181,7 @@ function App() {
     </div>
 
     <div className="process-block">
-      <h2 className="process-title">Fixoku Eğitim Süreci Nasıl İlerler?</h2>
+      <h2 className="process-title">Fixoku Akademi Eğitim Süreci Nasıl İlerler?</h2>
 
       <div className="process-steps">
         <div className="process-step">
@@ -1240,7 +1240,7 @@ function App() {
     <HomeStudentPackagesShowcase />
 
     <div className="faq-block">
-      <h2 className="faq-title">Fixoku Hakkında Sık Sorulan Sorular</h2>
+      <h2 className="faq-title">Fixoku Akademi Hakkında Sık Sorulan Sorular</h2>
 
       <div className="faq-list">
         {getPageFaqs("/").map((item) => (

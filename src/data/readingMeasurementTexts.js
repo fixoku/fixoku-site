@@ -1,5 +1,5 @@
 /**
- * Fixoku sınıf bazlı okuma hızı ve okuduğunu anlama ölçüm metinleri.
+ * Fixoku Akademi sınıf bazlı okuma hızı ve okuduğunu anlama ölçüm metinleri.
  * Kaynak: düzeltilmiş öğretmen/okul ölçüm metinleri belgesi.
  *
  * Dağılım: 3. sınıf 10, 4. sınıf 10, 5–6. sınıf 5,

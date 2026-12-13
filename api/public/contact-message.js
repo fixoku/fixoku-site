@@ -1,4 +1,4 @@
-/* Fixoku public contact email endpoint. Disabled until server SMTP and Turnstile are configured. */
+/* Fixoku Akademi public contact email endpoint. Disabled until server SMTP and Turnstile are configured. */
 import nodemailer from "nodemailer";
 import { queueAcceptedPublicOwnerEmail } from "../../src/server/domain/owner-public-notifications-r391.js";
 import { getSmtpConfig } from "../../src/server/domain/email-outbox.js";
@@ -7,7 +7,7 @@ import { cleanPreviewGateResponse } from "../../src/server/auth/preview-contract
 const RECIPIENT = "destek@fixoku.com";
 const SUBJECTS = new Set([
   "Öğrenci eğitimi hakkında bilgi almak istiyorum",
-  "Fixoku eğitmeni olmak istiyorum",
+  "Fixoku Akademi eğitmeni olmak istiyorum",
   "Kurum / okul iş birliği hakkında görüşmek istiyorum",
   "Yazılım kullanımı hakkında destek istiyorum",
 ]);
@@ -96,9 +96,9 @@ export default async function handler(req, res) {
       from: smtp.from,
       to: RECIPIENT,
       replyTo: email,
-      subject: "[Fixoku İletişim] Yeni ziyaretçi mesajı",
+      subject: "[Fixoku Akademi İletişim] Yeni ziyaretçi mesajı",
       text: [
-        "Fixoku iletişim sayfasından yeni destek talebi:", "",
+        "Fixoku Akademi iletişim sayfasından yeni destek talebi:", "",
         `Ad Soyad: ${safeText(fullName)}`,
         `Telefon: ${phone || "Belirtilmedi"}`,
         `E-posta: ${safeText(email)}`,

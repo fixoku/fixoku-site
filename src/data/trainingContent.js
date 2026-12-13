@@ -8,14 +8,14 @@ export const trainingHub = {
   path: TRAINING_HUB_PATH,
   navLabel: collectionLabel,
   icon: "book",
-  eyebrow: "Fixoku Eğitim Programları",
+  eyebrow: "Fixoku Akademi Eğitim Programları",
   heading: "Eğitimlerimiz: Yaşa ve Okuma Hedefine Uygun Programlar",
-  seoTitle: "Fixoku Eğitimleri: Okuma Programlarını İnceleyin | Fixoku",
+  seoTitle: "Eğitimlerimiz: Okuma Programlarını İnceleyin | Fixoku Akademi",
   metaDescription:
-    "İlkokuldan yetişkinlere uzanan Fixoku akıcı okuma, hızlı okuma, paragraf ve sınav odaklı eğitimlerini hedef kitle ve çalışma amacıyla inceleyin.",
+    "İlkokuldan yetişkinlere uzanan Fixoku Akademi akıcı okuma, hızlı okuma, paragraf ve sınav odaklı eğitimlerini hedef kitle ve çalışma amacıyla inceleyin.",
   readingTime: "5 dakika",
   summary:
-    "Fixoku eğitimleri; okurun yaşı, mevcut okuma deneyimi, kullandığı metinler ve çalışma amacı dikkate alınarak farklı program başlıkları altında ele alınır.",
+    "Fixoku Akademi eğitimleri; okurun yaşı, mevcut okuma deneyimi, kullandığı metinler ve çalışma amacı dikkate alınarak farklı program başlıkları altında ele alınır.",
   sections: [
     {
       id: "dogru-egitimi-secme",
@@ -50,13 +50,13 @@ export const trainingHub = {
       ],
     },
   ],
-  cardsHeading: "Fixoku eğitim programlarını hedefinize göre inceleyin",
+  cardsHeading: "Fixoku Akademi eğitim programlarını hedefinize göre inceleyin",
   cardsIntro:
     "Yedi eğitim başlığı yaş grubu, metin düzeyi ve çalışma amacı bakımından birbirinden ayrılır. Size uygun başlangıç noktasını seçmek için program ayrıntılarını karşılaştırabilirsiniz.",
   cta: {
     title: "Uygun programı birlikte değerlendirin",
     text: "Okurun yaşı, mevcut okuma alışkanlığı ve çalışma hedefi hakkında bilgi paylaşarak eğitim seçenekleri konusunda destek alabilirsiniz.",
-    primary: { label: "Fixoku ile İletişime Geçin", to: "/iletisim" },
+    primary: { label: "Fixoku Akademi ile İletişime Geçin", to: "/iletisim" },
     secondary: { label: "Hızlı Okuma Rehberini İnceleyin", to: "/hizli-okuma" },
   },
 };
@@ -73,7 +73,7 @@ export const trainingArticles = [
     icon: "book",
     eyebrow: "İlkokul Öğrencileri",
     heading: "İlkokul Akıcı Okuma Eğitimi",
-    seoTitle: "İlkokul Akıcı Okuma Eğitimi ve Çalışma Yaklaşımı | Fixoku",
+    seoTitle: "İlkokul Akıcı Okuma Eğitimi ve Çalışma Yaklaşımı | Fixoku Akademi",
     metaDescription:
       "İlkokul akıcı okuma eğitiminde kelime tanıma, satır takibi, duraklama, vurgu, uygun tempo ve anlamayı koruyan kısa çalışmaların yaklaşımını inceleyin.",
     readingTime: "6 dakika",
@@ -162,7 +162,7 @@ export const trainingArticles = [
     icon: "speed",
     eyebrow: "3. ve 4. Sınıf Öğrencileri",
     heading: "İlkokul Hızlı Okuma Eğitimi",
-    seoTitle: "İlkokul Hızlı Okuma Eğitimi: Hız ve Anlama | Fixoku",
+    seoTitle: "İlkokul Hızlı Okuma Eğitimi: Hız ve Anlama | Fixoku Akademi",
     metaDescription:
       "İlkokul hızlı okuma eğitiminde yaşa uygun tempo, kelime grupları, satır takibi, kısa metinler ve anlama kontrolünün nasıl dengelendiğini keşfedin.",
     readingTime: "6 dakika",
@@ -235,7 +235,7 @@ export const trainingArticles = [
     icon: "student",
     eyebrow: "5-8. Sınıf Öğrencileri",
     heading: "Ortaokul Hızlı Okuma Eğitimi",
-    seoTitle: "Ortaokul Hızlı Okuma ve Paragraf Eğitimi | Fixoku",
+    seoTitle: "Ortaokul Hızlı Okuma ve Paragraf Eğitimi | Fixoku Akademi",
     metaDescription:
       "Ortaokul hızlı okuma eğitiminde ders metinleri, paragraf yapısı, ana fikir, soru kökü, düzenli pratik ve süre yönetiminin nasıl ele alındığını öğrenin.",
     readingTime: "7 dakika",
@@ -308,7 +308,7 @@ export const trainingArticles = [
     icon: "book",
     eyebrow: "Lise Öğrencileri",
     heading: "Lise Hızlı Okuma Eğitimi",
-    seoTitle: "Lise Hızlı Okuma Eğitimi ve Seçici Okuma | Fixoku",
+    seoTitle: "Lise Hızlı Okuma Eğitimi ve Seçici Okuma | Fixoku Akademi",
     metaDescription:
       "Lise hızlı okuma eğitiminde uzun ve yoğun metinler, seçici okuma, soru kökü, not alma, hız-doğruluk dengesi ve sınav süresi yaklaşımını inceleyin.",
     readingTime: "7 dakika",
@@ -381,7 +381,7 @@ export const trainingArticles = [
     icon: "book",
     eyebrow: "Ortaokul, Lise ve Sınav Adayları",
     heading: "Paragraf Teknikleri Eğitimi",
-    seoTitle: "Paragraf Teknikleri ve Soru Çözme Eğitimi | Fixoku",
+    seoTitle: "Paragraf Teknikleri ve Soru Çözme Eğitimi | Fixoku Akademi",
     metaDescription:
       "Paragraf Teknikleri eğitiminde konu, ana düşünce, yardımcı düşünce, soru kökü, anlam bütünlüğü, çeldiriciler ve metinden kanıt bulmayı inceleyin.",
     readingTime: "7 dakika",
@@ -463,7 +463,7 @@ export const trainingArticles = [
     icon: "speed",
     eyebrow: "Yetişkin Okurlar",
     heading: "Yetişkin Hızlı Okuma Eğitimi",
-    seoTitle: "Yetişkin Hızlı Okuma ve Verimli Okuma Eğitimi | Fixoku",
+    seoTitle: "Yetişkin Hızlı Okuma ve Verimli Okuma Eğitimi | Fixoku Akademi",
     metaDescription:
       "Yetişkin hızlı okuma eğitiminde rapor, e-posta, kitap ve akademik metinleri amaç odaklı okuma, seçici ilerleme, not alma ve tempo ayarını keşfedin.",
     readingTime: "7 dakika",
@@ -536,7 +536,7 @@ export const trainingArticles = [
     icon: "target",
     eyebrow: "LGS, YKS ve Diğer Sınav Adayları",
     heading: "Sınav Odaklı Hızlı Okuma Eğitimi",
-    seoTitle: "Sınav Odaklı Hızlı Okuma ve Süre Yönetimi | Fixoku",
+    seoTitle: "Sınav Odaklı Hızlı Okuma ve Süre Yönetimi | Fixoku Akademi",
     metaDescription:
       "Sınav odaklı hızlı okuma eğitiminde soru kökü, paragraf yoğunluğu, hız-doğruluk dengesi, deneme analizi ve metne göre süre yönetimini inceleyin.",
     readingTime: "7 dakika",

@@ -324,7 +324,7 @@ check(
     "Çocuğunuzun dikkat ve odaklanma seviyesini 2 dakikada ölçün, gelişim alanlarını uzman eğitmenimizle değerlendirin.",
     "Çocuğunuzun okuma hızını ve anlama becerisini ölçün, sonuçları uzman eğitmenimizle değerlendirin.",
     "Okuma Ölçümünü Başlat",
-    "Fixoku Eğitim Kitapları",
+    "Fixoku Akademi Eğitim Kitapları",
     "21 Günlük Başarı Serüveni",
     "126 Egzersiz İçeriği",
     "9 Kategoride Ölçümleme ve Analiz",
@@ -338,12 +338,12 @@ check(
       "ortalama 2 kat",
       "ortalama iki kat",
       "2 kat okuma",
-      "Fixoku Eğitim Deneyimi",
+      "Fixoku Akademi Eğitim Deneyimi",
       "Eğitim online mı yapılmaktadır?",
       "Okuma Testini Başlat",
       "2 dakikalık test ile",
     ].some((phrase) => homeVisibleText.includes(phrase)) &&
-    !/Fixoku Eğitim Kitabı(?!ları)/u.test(homeVisibleText),
+    !/Fixoku Akademi Eğitim Kitabı(?!ları)/u.test(homeVisibleText),
   "Ana sayfa rendered görünür içeriği güncel Word metin sözleşmesine uyuyor.",
 );
 check(
@@ -354,7 +354,7 @@ check(
 );
 check(
   homeFooterText.includes("Çocuğunuzun Akademik Gelişimini Ertelemeyin") &&
-    homeFooterText.includes("Fixoku, Mavi Yeşil Ajans kuruluşudur.") &&
+    homeFooterText.includes("Fixoku Akademi, Mavi Yeşil Ajans kuruluşudur.") &&
     homeFooterText.includes("Fixoku Yayınları — Mavi Yeşil Ajans") &&
     !homeRendered?.html.includes("Ersin Usta") &&
     !homeFooterText.includes("Okuyan, Anlayan, Gelişen Nesiller") &&
@@ -443,14 +443,14 @@ check(
 );
 check(
   studentLandingHtml.includes(formatSocialProofCount(TRAINED_STUDENT_COUNT)) &&
-    studentLandingHtml.includes("öğrenci Fixoku eğitimi aldı") &&
+    studentLandingHtml.includes("öğrenci Fixoku Akademi eğitimi aldı") &&
     studentLandingHtml.includes(formatSocialProofCount(COMPLETED_FREE_TEST_COUNT)) &&
     studentLandingHtml.includes("öğrenci ücretsiz testleri çözdü") &&
     !studentLandingHtml.includes("3.000+ öğrenci eğitim aldı"),
   "Öğrenci landing sosyal kanıt değerleri 2.000+ eğitim ve 3.000+ test bağlamlarında ayrışıyor.",
 );
 check(
-  studentLandingHtml.includes("Fixoku</span> Eğitimi Alan Öğrenciler ve Veliler") &&
+  studentLandingHtml.includes("Fixoku Akademi</span> Eğitimi Alan Öğrenciler ve Veliler") &&
     studentLandingHtml.includes('aria-label="Önceki öğrenci videosu"') &&
     studentLandingHtml.includes('aria-label="Sonraki öğrenci videosu"') &&
     studentLandingHtml.includes('/images/landing/ogrenciler-icin-hizli-okuma-egitimi/ayakta-cocuk.webp') &&
@@ -490,8 +490,8 @@ check(
   "Kurum landing ilk HTML'i WebPage + BreadcrumbList, tek H1 ve güvenli schema sözleşmesini karşılıyor.",
 );
 check(
-  institutionLandingHtml.includes("Fixoku</span> Eğitimi Alan Öğrenciler ve Veliler") &&
-    institutionLandingHtml.includes("Fixoku</span> Eğitmenleri Ne Söylüyor?") &&
+  institutionLandingHtml.includes("Fixoku Akademi</span> Eğitimi Alan Öğrenciler ve Veliler") &&
+    institutionLandingHtml.includes("Fixoku Akademi</span> Eğitmenleri Ne Söylüyor?") &&
     institutionLandingHtml.includes('aria-label="Önceki öğrenci videosu"') &&
     institutionLandingHtml.includes('aria-label="Sonraki öğrenci videosu"') &&
     institutionLandingHtml.includes('aria-label="Önceki video"') &&
@@ -500,7 +500,7 @@ check(
 );
 check(
   (institutionLandingHtml.match(/class="shared-promo-video shared-promo-video-institution/g) ?? []).length === 2 &&
-    institutionLandingHtml.includes('aria-label="Kurumlar için Neden Fixoku tanıtım videosunu oynat"') &&
+    institutionLandingHtml.includes('aria-label="Kurumlar için Neden Fixoku Akademi tanıtım videosunu oynat"') &&
     institutionLandingHtml.includes('aria-label="Fixoku Akademi özellik tanıtım videosunu oynat"'),
   "Kurum landing ilk HTML'inde iki supplied shared promo video alanı poster ve erişilebilir etiketle geliyor.",
 );

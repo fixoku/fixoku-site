@@ -9,7 +9,7 @@ export const attentionFocusHub = {
   icon: "target",
   eyebrow: "Dikkat ve Odaklanma İçerik Merkezi",
   heading: "Dikkat ve Odaklanma: Öğrenme ve Okuma Becerileri",
-  seoTitle: "Dikkat ve Odaklanma Rehberi ve Eğitim Yaklaşımı | Fixoku",
+  seoTitle: "Dikkat ve Odaklanma Rehberi ve Eğitim Yaklaşımı | Fixoku Akademi",
   metaDescription:
     "Dikkat ve odaklanmanın öğrenme, okuma ve sınav süreciyle ilişkisini; eğitim yaklaşımını ve destekleyici çalışma yöntemlerini sade biçimde keşfedin.",
   readingTime: "5 dakika",
@@ -51,12 +51,12 @@ export const attentionFocusHub = {
   ],
   cardsHeading: "Dikkat ve odaklanma hakkında doğru içeriği seçin",
   cardsIntro:
-    "Temel tanımdan başlayabilir; öğrenme, öğrenci davranışları, hızlı okuma ilişkisi veya Fixoku yaklaşımı hakkında daha ayrıntılı içeriklere geçebilirsiniz.",
+    "Temel tanımdan başlayabilir; öğrenme, öğrenci davranışları, hızlı okuma ilişkisi veya Fixoku Akademi yaklaşımı hakkında daha ayrıntılı içeriklere geçebilirsiniz.",
   cta: {
     title: "Öğrenme becerilerini dengeli bir planla destekleyin",
-    text: "Fixoku eğitim seçeneklerini inceleyebilir veya öğrencinin ihtiyaçlarına uygun çalışma yaklaşımı hakkında bilgi alabilirsiniz.",
+    text: "Fixoku Akademi eğitim seçeneklerini inceleyebilir veya öğrencinin ihtiyaçlarına uygun çalışma yaklaşımı hakkında bilgi alabilirsiniz.",
     primary: { label: "Eğitim Programlarını İncele", to: "/egitimler" },
-    secondary: { label: "Fixoku ile İletişime Geç", to: "/iletisim" },
+    secondary: { label: "Fixoku Akademi ile İletişime Geç", to: "/iletisim" },
   },
 };
 
@@ -71,7 +71,7 @@ export const attentionFocusArticles = [
     icon: "target",
     eyebrow: "Temel Yaklaşım",
     heading: "Dikkat ve Odaklanma Eğitimi Nedir?",
-    seoTitle: "Dikkat ve Odaklanma Eğitimi Nedir? | Fixoku Rehberi",
+    seoTitle: "Dikkat ve Odaklanma Eğitimi Nedir? | Fixoku Akademi Rehberi",
     metaDescription:
       "Dikkat ve odaklanma eğitiminin amacını, içerdiği çalışmaları, okuma ve öğrenmeyle ilişkisini ve eğitimsel sınırlarını açıklayıcı biçimde inceleyin.",
     readingTime: "5 dakika",
@@ -134,7 +134,7 @@ export const attentionFocusArticles = [
     cta: {
       title: "Çalışma yaklaşımını öğrencinin ihtiyacına göre değerlendirin",
       text: "Yaş, seviye ve çalışma alışkanlığı hakkında bilgi paylaşarak eğitim seçeneklerini inceleyebilirsiniz.",
-      primary: { label: "Fixoku ile İletişime Geç", to: "/iletisim" },
+      primary: { label: "Fixoku Akademi ile İletişime Geç", to: "/iletisim" },
       secondary: { label: "Dikkat ve Odaklanma Merkezine Dön", to: ATTENTION_FOCUS_HUB_PATH },
     },
   },
@@ -148,7 +148,7 @@ export const attentionFocusArticles = [
     icon: "book",
     eyebrow: "Öğrenme Süreci",
     heading: "Dikkat ve Odaklanmanın Öğrenmeye Etkisi",
-    seoTitle: "Dikkat ve Odaklanmanın Öğrenmeye Etkisi | Fixoku",
+    seoTitle: "Dikkat ve Odaklanmanın Öğrenmeye Etkisi | Fixoku Akademi",
     metaDescription:
       "Dikkat ve odaklanmanın bilgi takibi, okuduğunu anlama, çalışma verimi ve sınav süreciyle ilişkisini öğrenci odaklı ve dengeli bir yaklaşımla öğrenin.",
     readingTime: "6 dakika",
@@ -232,7 +232,7 @@ export const attentionFocusArticles = [
     icon: "student",
     eyebrow: "Gözlem ve Destek",
     heading: "Öğrencilerde Dikkat Zayıflığı Nelere Yol Açabilir?",
-    seoTitle: "Öğrencilerde Dikkat Zayıflığı Nelere Yol Açabilir? | Fixoku",
+    seoTitle: "Öğrencilerde Dikkat Zayıflığı Nelere Yol Açabilir? | Fixoku Akademi",
     metaDescription:
       "Öğrencilerde dikkati sürdürme güçlüğünün ders, okuma, soru çözme ve motivasyonla ilişkisini; tanı koymadan, destekleyici önerilerle inceleyin.",
     readingTime: "6 dakika",
@@ -295,7 +295,7 @@ export const attentionFocusArticles = [
     cta: {
       title: "Öğrenciyi etiketlemeden ihtiyaçlarını anlamaya başlayın",
       text: "Eğitim seçeneklerini inceleyebilir; süreğen veya belirgin güçlüklerde uygun uzman desteğini değerlendirebilirsiniz.",
-      primary: { label: "Fixoku ile İletişime Geç", to: "/iletisim" },
+      primary: { label: "Fixoku Akademi ile İletişime Geç", to: "/iletisim" },
       secondary: { label: "Dikkat ve Odaklanma Merkezine Dön", to: ATTENTION_FOCUS_HUB_PATH },
     },
   },
@@ -309,7 +309,7 @@ export const attentionFocusArticles = [
     icon: "speed",
     eyebrow: "Okuma ve Dikkat",
     heading: "Hızlı Okumanın Dikkat ve Odaklanmaya Etkisi",
-    seoTitle: "Hızlı Okumanın Dikkat ve Odaklanmaya Etkisi | Fixoku",
+    seoTitle: "Hızlı Okumanın Dikkat ve Odaklanmaya Etkisi | Fixoku Akademi",
     metaDescription:
       "Hızlı okuma ile dikkat ve odaklanma arasındaki ilişkiyi; kontrollü tempo, kelime grupları, anlama kontrolü ve sınav metinleri üzerinden keşfedin.",
     readingTime: "5 dakika",
@@ -375,22 +375,22 @@ export const attentionFocusArticles = [
     path: "/dikkat-ve-odaklanma/fixoku-nasil-destekler",
     collectionPath: ATTENTION_FOCUS_HUB_PATH,
     collectionLabel,
-    navLabel: "Fixoku Dikkat ve Odaklanmayı Nasıl Destekler?",
+    navLabel: "Fixoku Akademi Dikkat ve Odaklanmayı Nasıl Destekler?",
     icon: "ai",
-    eyebrow: "Fixoku Yaklaşımı",
-    heading: "Fixoku Dikkat ve Odaklanmayı Nasıl Destekler?",
-    seoTitle: "Fixoku Dikkat ve Odaklanmayı Nasıl Destekler?",
+    eyebrow: "Fixoku Akademi Yaklaşımı",
+    heading: "Fixoku Akademi Dikkat ve Odaklanmayı Nasıl Destekler?",
+    seoTitle: "Fixoku Akademi Dikkat ve Odaklanmayı Nasıl Destekler?",
     metaDescription:
-      "Fixoku'nun dikkat ve odaklanmayı hızlı okuma, görsel takip, kelime algısı, anlama çalışmaları, ölçüm ve geri bildirimle nasıl ele aldığını inceleyin.",
+      "Fixoku Akademi'nin dikkat ve odaklanmayı hızlı okuma, görsel takip, kelime algısı, anlama çalışmaları, ölçüm ve geri bildirimle nasıl ele aldığını inceleyin.",
     readingTime: "7 dakika",
     summary:
-      "Fixoku yaklaşımı dikkat ve odaklanmayı tek başına bir beceri olarak değil; okuma, anlama, kelime algısı, görev takibi ve düzenli çalışma alışkanlığıyla birlikte ele alır.",
+      "Fixoku Akademi yaklaşımı dikkat ve odaklanmayı tek başına bir beceri olarak değil; okuma, anlama, kelime algısı, görev takibi ve düzenli çalışma alışkanlığıyla birlikte ele alır.",
     sections: [
       {
         id: "butuncul-yaklasim",
         title: "Bütüncül bir eğitim yaklaşımı",
         paragraphs: [
-          "Okuma sırasında dikkat, göz takibi, kelime tanıma ve anlam kurma birlikte çalışır. Fixoku eğitim yaklaşımında bu alanlar birbirinden kopuk etkinlikler yerine aynı öğrenme hedefini destekleyen çalışmalar olarak değerlendirilir.",
+          "Okuma sırasında dikkat, göz takibi, kelime tanıma ve anlam kurma birlikte çalışır. Fixoku Akademi eğitim yaklaşımında bu alanlar birbirinden kopuk etkinlikler yerine aynı öğrenme hedefini destekleyen çalışmalar olarak değerlendirilir.",
           "Amaç öğrenciye yalnızca “daha dikkatli ol” demek değil; açık yönergeler, kademeli görevler ve düzenli geri bildirimle dikkatini nasıl kullandığını fark ettirmektir.",
         ],
       },
@@ -431,7 +431,7 @@ export const attentionFocusArticles = [
         title: "Düzenli çalışma ve eğitmen yönlendirmesi",
         paragraphs: [
           "Kısa ve düzenli çalışmalar, öğrencinin göreve başlama ve görevi sürdürme alışkanlığı geliştirmesine yardımcı olabilir. Eğitmen geri bildirimi ise çalışma güçlüğünü ve süreyi öğrencinin ihtiyacına göre ayarlamayı destekler.",
-          "Fixoku yaklaşımı kesin sonuç, sabit gelişim oranı veya tıbbi tedavi vaat etmez. İlerleme öğrencinin başlangıç düzeyine, katılımına, çalışma düzenine ve diğer bireysel koşullara göre değişebilir.",
+          "Fixoku Akademi yaklaşımı kesin sonuç, sabit gelişim oranı veya tıbbi tedavi vaat etmez. İlerleme öğrencinin başlangıç düzeyine, katılımına, çalışma düzenine ve diğer bireysel koşullara göre değişebilir.",
         ],
       },
     ],
@@ -441,9 +441,9 @@ export const attentionFocusArticles = [
       "/dikkat-ve-odaklanma/hizli-okumanin-etkisi",
     ],
     cta: {
-      title: "Fixoku eğitim yaklaşımı hakkında bilgi alın",
+      title: "Fixoku Akademi eğitim yaklaşımı hakkında bilgi alın",
       text: "Öğrencinin yaşına, seviyesine ve çalışma hedeflerine uygun seçenekleri değerlendirebilirsiniz.",
-      primary: { label: "Fixoku ile İletişime Geç", to: "/iletisim" },
+      primary: { label: "Fixoku Akademi ile İletişime Geç", to: "/iletisim" },
       secondary: { label: "Eğitim Programlarını İncele", to: "/egitimler" },
     },
   },

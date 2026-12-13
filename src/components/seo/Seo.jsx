@@ -85,7 +85,7 @@ export function Seo({ route, pageType }) {
     setMetaTag("property", "og:image:width", ogImage ? "1200" : null);
     setMetaTag("property", "og:image:height", ogImage ? "630" : null);
     setMetaTag("property", "og:image:alt", ogImage ? SEO_OG_IMAGE_ALT : null);
-    setMetaTag("property", "og:site_name", isIndexable ? "Fixoku" : null);
+    setMetaTag("property", "og:site_name", isIndexable ? "Fixoku Akademi" : null);
     setMetaTag("name", "twitter:card", isIndexable ? "summary_large_image" : null);
     setMetaTag("name", "twitter:image", ogImage);
     setMetaTag("name", "twitter:title", isIndexable ? title : null);

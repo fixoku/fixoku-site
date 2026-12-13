@@ -71,7 +71,7 @@ export default function LegalPage({ page }) {
             <p className="content-summary">{page.summary}</p>
             {sourceDocument && (
               <p className="legal-source-reference" data-legal-document-id={sourceDocument.id}>
-                Fixoku belge kütüphanesi · Belge {String(sourceDocument.id).padStart(2, "0")} · V1.0 müşteri metni
+                Fixoku Akademi belge kütüphanesi · Belge {String(sourceDocument.id).padStart(2, "0")} · V1.0 müşteri metni
               </p>
             )}
             <div className="content-reading-time" aria-label={`Tahmini okuma süresi ${page.readingTime}`}>

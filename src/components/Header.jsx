@@ -92,7 +92,7 @@ const desktopMenuItems = [
   },
   {
     key: "fixoku",
-    label: "FİXOKU EĞİTİMİ",
+    label: "FİXOKU AKADEMİ EĞİTİMİ",
     to: FIXOKU_EDUCATION_HUB_PATH,
     items: fixokuEducationArticles.map((article) => ({
       label: article.navLabel,
@@ -141,7 +141,7 @@ const mobileMenuItems = [
   },
   {
     key: "fixoku",
-    label: "Fixoku Eğitimi",
+    label: "Fixoku Akademi Eğitimi",
     icon: "spark",
     to: FIXOKU_EDUCATION_HUB_PATH,
     items: fixokuEducationArticles.map((article) => ({
@@ -401,8 +401,8 @@ function Header() {
       <div className="desktop-logo-layer">
         <div className="desktop-logo-wrap">
           <div className="logo-floating">
-            <Link to="/" className="logo-area" aria-label="Fixoku Ana Sayfa">
-              <img src={headerLogoSrc} alt="Fixoku Logo" className="site-logo" width="250" height="150" />
+            <Link to="/" className="logo-area" aria-label="Fixoku Akademi Ana Sayfa">
+              <img src={headerLogoSrc} alt="Fixoku Akademi Logo" className="site-logo" width="250" height="150" />
             </Link>
           </div>
         </div>
@@ -469,8 +469,8 @@ function Header() {
       <header className={`mobile-topbar ${isHomePath ? "is-home" : "is-inner"}`}>
         <div className="topbar-wrap">
           <div className="logo-floating">
-            <Link to="/" className="logo-area" aria-label="Fixoku Ana Sayfa" onClick={closeMobileMenu}>
-              <img src={isHomePath ? "/logo-fixoku.webp" : "/siyah-logo-fixoku.webp"} alt="Fixoku Logo" className="site-logo" width="250" height="150" />
+            <Link to="/" className="logo-area" aria-label="Fixoku Akademi Ana Sayfa" onClick={closeMobileMenu}>
+              <img src={isHomePath ? "/logo-fixoku.webp" : "/siyah-logo-fixoku.webp"} alt="Fixoku Akademi Logo" className="site-logo" width="250" height="150" />
             </Link>
           </div>
 
@@ -492,13 +492,13 @@ function Header() {
             className={`mobile-drawer ${isMobileMenuOpen ? "is-open" : ""}`}
             role="dialog"
             aria-modal="true"
-            aria-label="Fixoku mobil menü"
+            aria-label="Fixoku Akademi mobil menü"
             aria-hidden={!isMobileMenuOpen}
             tabIndex={-1}
           >
             <div className="mobile-drawer-profile mobile-logo-only">
               <Link to="/" className="mobile-profile-logo" onClick={closeMobileMenu}>
-                <img src={headerLogoSrc} alt="Fixoku" width="250" height="150" loading="lazy" decoding="async" />
+                <img src={headerLogoSrc} alt="Fixoku Akademi" width="250" height="150" loading="lazy" decoding="async" />
               </Link>
               <button type="button" className="mobile-drawer-close" aria-label="Menüyü kapat" onClick={closeMobileMenu}>
                 <span aria-hidden="true">×</span>

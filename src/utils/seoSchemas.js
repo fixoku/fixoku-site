@@ -3,7 +3,7 @@ import { contactPhones } from "../data/legalContent.js";
 import { faqsFromSections, getPageFaqs } from "../data/seoFaqs.js";
 
 export const SEO_OG_IMAGE_PATH = "/brand/fixoku-og-1200x630.jpg";
-export const SEO_OG_IMAGE_ALT = "Fixoku hızlı okuma, anlama, dikkat ve odaklanma eğitimi";
+export const SEO_OG_IMAGE_ALT = "Fixoku Akademi hızlı okuma, anlama, dikkat ve odaklanma eğitimi";
 const CONTENT_DATE_PUBLISHED = "2026-07-19";
 const CONTENT_DATE_MODIFIED = "2026-12-13";
 
@@ -34,20 +34,14 @@ function buildFaqSchema(route) {
 
 
 const homeOrganizationDescription =
-  "Fixoku; yapay zekâ destekli yazılımı, akıcı okuma, hızlı okuma, okuduğunu anlama, paragraf teknikleri, dikkat ve odaklanma programlarıyla öğrencilerin ve yetişkinlerin öğrenme becerilerini bütüncül bir eğitim modeli içinde geliştiren yeni nesil akademik gelişim sistemidir.";
+  "Fixoku Akademi; yapay zekâ destekli yazılımı, akıcı okuma, hızlı okuma, okuduğunu anlama, paragraf teknikleri, dikkat ve odaklanma programlarıyla öğrencilerin ve yetişkinlerin öğrenme becerilerini bütüncül bir eğitim modeli içinde geliştiren yeni nesil akademik gelişim sistemidir.";
 
 const homeContactHours = [
   {
     "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     opens: "08:30",
-    closes: "19:00",
-  },
-  {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: "Saturday",
-    opens: "08:30",
-    closes: "13:00",
+    closes: "20:00",
   },
 ];
 
@@ -64,7 +58,7 @@ function buildHomeSchemas(route) {
         {
           "@type": "Organization",
           "@id": organizationId,
-          name: "Fixoku",
+          name: "Fixoku Akademi",
           legalName: "Fixoku Yayınları — Mavi Yeşil Ajans",
           alternateName: "Fixoku Akademi",
           url: pageUrl,
@@ -120,7 +114,7 @@ function buildHomeSchemas(route) {
           sameAs: [
             "https://www.instagram.com/fixokuakademi",
             "https://www.youtube.com/@fixoku",
-            "https://www.facebook.com/fixoku",
+            "https://www.facebook.com/fixokuakademi",
             "https://www.linkedin.com/company/fixoku",
           ],
           identifier: [
@@ -140,7 +134,7 @@ function buildHomeSchemas(route) {
           "@type": "WebSite",
           "@id": websiteId,
           url: pageUrl,
-          name: "Fixoku",
+          name: "Fixoku Akademi",
           publisher: { "@id": organizationId },
           inLanguage: "tr-TR",
         },
@@ -191,7 +185,7 @@ export function buildContentSchemas(route) {
         author: { "@type": "Organization", name: "Fixoku Akademi", url: buildSiteUrl("/hakkimizda") },
         publisher: {
           "@type": "Organization",
-          name: "Fixoku",
+          name: "Fixoku Akademi",
           logo: { "@type": "ImageObject", url: buildSiteUrl("/brand/fixoku-logo-schema-512.png") },
         },
         inLanguage: "tr-TR",

@@ -14,9 +14,9 @@ export { instructorReadingLandingRoute } from "./instructorReadingLanding.js";
 
 export const studentReadingLandingRoute = {
   path: "/ogrenciler-icin-hizli-okuma-egitimi",
-  title: "Öğrenciler İçin Hızlı Okuma Eğitimi | Fixoku",
+  title: "Öğrenciler İçin Hızlı Okuma Eğitimi | Fixoku Akademi",
   description:
-    "Fixoku’nun ücretsiz dikkat, okuma ve anlama testleriyle öğrencinizin mevcut seviyesini ölçün; hızlı okuma, anlama, dikkat ve odaklanma eğitim modelini inceleyin.",
+    "Fixoku Akademi’nin ücretsiz dikkat, okuma ve anlama testleriyle öğrencinizin mevcut seviyesini ölçün; hızlı okuma, anlama, dikkat ve odaklanma eğitim modelini inceleyin.",
   heading: "Çocuğunuzun Okuma, Anlama ve Dikkat Seviyesini Ücretsiz Ölçün",
   distinguishingText: "Çocuğunuzun Okuma, Anlama ve Dikkat Seviyesini Ücretsiz Ölçün",
   schemaType: "WebPage",
@@ -31,9 +31,9 @@ export const studentReadingLandingRoute = {
 
 export const educationPackagesPublicRoute = {
   path: "/egitim-paketleri",
-  title: "Eğitim Paketleri ve Hızlı Okuma Programları | Fixoku",
+  title: "Eğitim Paketleri ve Hızlı Okuma Programları | Fixoku Akademi",
   description:
-    "Fixoku eğitim paketlerini ilkokul, ortaokul, lise, yetişkin ve paragraf kategorilerinde inceleyin. İçerik, kitap ve güncel paket seçeneklerini keşfedin.",
+    "Fixoku Akademi eğitim paketlerini ilkokul, ortaokul, lise, yetişkin ve paragraf kategorilerinde inceleyin. İçerik, kitap ve güncel paket seçeneklerini keşfedin.",
   heading: "Eğitim Paketlerimiz",
   distinguishingText: "Eğitim Paketlerimiz",
   schemaType: "CollectionPage",
@@ -46,19 +46,19 @@ export const educationPackagesPublicRoute = {
 const existingPublicRoutes = [
   {
     path: "/",
-    title: "Fixoku Eğitim Sistemi | Hızlı Okuma, Anlama ve Dikkat",
+    title: "Fixoku Akademi Eğitim Sistemi | Hızlı Okuma, Anlama ve Dikkat",
     description:
-      "Fixoku ile hızlı okuma, okuduğunu anlama, dikkat ve odaklanma becerilerine yönelik eğitim programlarını ve ücretsiz ölçüm araçlarını keşfedin.",
+      "Fixoku Akademi ile hızlı okuma, okuduğunu anlama, dikkat ve odaklanma becerilerine yönelik eğitim programlarını ve ücretsiz ölçüm araçlarını keşfedin.",
     heading: "21 Günde Okuma, Anlama, Dikkat ve Odaklanma Gelişimi",
     distinguishingText: "21 Günde",
     schemaType: "WebPage",
   },
   {
     path: "/iletisim",
-    title: "Fixoku İletişim | Eğitim Programları Hakkında Bilgi",
+    title: "Fixoku Akademi İletişim | Eğitim Programları Hakkında Bilgi",
     description:
-      "Fixoku öğrenci eğitimleri, eğitmen başvuruları, yazılım kullanımı ve kurum iş birlikleri hakkında bilgi almak için iletişim kanallarımıza ulaşın.",
-    heading: "Size en uygun Fixoku eğitim çözümünü birlikte planlayalım.",
+      "Fixoku Akademi öğrenci eğitimleri, eğitmen başvuruları, yazılım kullanımı ve kurum iş birlikleri hakkında bilgi almak için iletişim kanallarımıza ulaşın.",
+    heading: "Size en uygun Fixoku Akademi eğitim çözümünü birlikte planlayalım.",
     distinguishingText: "Size en uygun",
     schemaType: "ContactPage",
     breadcrumbs: [
@@ -108,7 +108,7 @@ const attentionFocusRoutes = createContentRoutes(attentionFocusPages, {
 });
 
 const fixokuEducationRoutes = createContentRoutes(fixokuEducationPages, {
-  collectionLabel: "Fixoku Eğitimi",
+  collectionLabel: "Fixoku Akademi Eğitimi",
   collectionPath: "/fixoku-egitimi",
 });
 
@@ -134,7 +134,7 @@ const corporateRoutes = createContentRoutes(corporatePages, {
 
 const legalRoutes = legalPages.map((page) => ({
   path: page.path,
-  title: page.path === "/kvkk" ? "Kişisel Veriler ve KVKK Hakları | Fixoku" : page.seoTitle,
+  title: page.path === "/kvkk" ? "Kişisel Veriler ve KVKK Hakları | Fixoku Akademi" : page.seoTitle,
   description: page.metaDescription,
   heading: page.heading,
   distinguishingText: page.heading,
@@ -173,15 +173,15 @@ export const corporateRoutePaths = corporateRoutes.map((route) => route.path);
 export const legalRoutePaths = legalRoutes.map((route) => route.path);
 
 export const panelSeo = {
-  title: "Fixoku Panel",
-  description: "Fixoku kullanıcı paneli.",
+  title: "Fixoku Akademi Panel",
+  description: "Fixoku Akademi kullanıcı paneli.",
   robots: "noindex, nofollow",
 };
 
 export const notFoundSeo = {
-  title: "Sayfa Bulunamadı | Fixoku",
+  title: "Sayfa Bulunamadı | Fixoku Akademi",
   description:
-    "Aradığınız sayfa bulunamadı. Fixoku ana sayfasına veya Hızlı Okuma içerik merkezine dönebilirsiniz.",
+    "Aradığınız sayfa bulunamadı. Fixoku Akademi ana sayfasına veya Hızlı Okuma içerik merkezine dönebilirsiniz.",
   robots: "noindex, nofollow",
 };
 

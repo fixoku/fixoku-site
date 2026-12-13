@@ -79,7 +79,7 @@ export default function ConsentManager() {
           <div>
             <p className="fixoku-consent-eyebrow">Gizlilik tercihleri</p>
             <div id="fixoku-consent-title" role="heading" aria-level="2" className="fixoku-consent-heading">Çerezleri nasıl kullandığımızı seçin</div>
-            <p>Fixoku, zorunlu çerezleri hizmeti sunmak için kullanır. Analitik ve reklam çerezleri yalnızca izninizle etkinleşir.</p>
+            <p>Fixoku Akademi, zorunlu çerezleri hizmeti sunmak için kullanır. Analitik ve reklam çerezleri yalnızca izninizle etkinleşir.</p>
           </div>
           <div className="fixoku-consent-actions" aria-label="Çerez tercihleri işlemleri">
             <button type="button" className="fixoku-consent-primary" onClick={() => commit(grantedConsent(), "banner_accept_all")}>Tümünü Kabul Et</button>

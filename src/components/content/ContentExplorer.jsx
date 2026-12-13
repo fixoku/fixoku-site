@@ -137,7 +137,7 @@ export default function ContentExplorer() {
               <div className="content-explorer-sheet-handle" aria-hidden="true" />
               <header className="content-explorer-sheet-header">
                 <div>
-                  <span>Fixoku içerikleri</span>
+                  <span>Fixoku Akademi içerikleri</span>
                   <strong id={`${idPrefix}-mobile-title`}>Tüm İçerikler</strong>
                 </div>
                 <button

@@ -344,7 +344,7 @@ export default function LiveEducationEngine({ variant = "desktop" }) {
   return (
     <section
       className={`live-education-engine live-education-engine--${variant}`}
-      aria-label="Fixoku eğitim motoru simülasyonu"
+      aria-label="Fixoku Akademi eğitim motoru simülasyonu"
     >
       <header className="lee-header">
         <div className="lee-brand">
@@ -352,7 +352,7 @@ export default function LiveEducationEngine({ variant = "desktop" }) {
             <ModuleIcon moduleKey="dikkat" />
           </span>
           <span>
-            <span className="lee-eyebrow">Fixoku Eğitim Sistemi</span>
+            <span className="lee-eyebrow">Fixoku Akademi Eğitim Sistemi</span>
             <strong className="lee-title">{variant === "mobile" ? "Gelişim Paneli" : "Eğitim Motoru"}</strong>
           </span>
         </div>

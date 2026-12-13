@@ -106,13 +106,13 @@ export default function TopAchievementBanner() {
   }, []);
 
   return (
-    <div className="top-achievement-banner" aria-label="Fixoku öğrenci başarıları">
+    <div className="top-achievement-banner" aria-label="Fixoku Akademi öğrenci başarıları">
       <div className="top-achievement-inner">
         <div className="top-achievement-art" aria-hidden="true">
           <TrophyTargetArtwork />
         </div>
         <p className="top-achievement-copy">
-          <span className="top-achievement-prefix">Binlerce Öğrenci Fixoku Eğitimleri ile</span>
+          <span className="top-achievement-prefix">Binlerce Öğrenci Fixoku Akademi Eğitimleri ile</span>
           <span className="top-achievement-suffix" key={achievementMessages[messageIndex]} aria-live="polite">
             {achievementMessages[messageIndex]}
           </span>

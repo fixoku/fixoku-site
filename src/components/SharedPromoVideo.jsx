@@ -5,8 +5,8 @@ import "./shared-promo-video.css";
 export default function SharedPromoVideo({
   context = "home",
   className = "",
-  title = "Neden Fixoku?",
-  label = "Neden Fixoku tanıtım videosunu oynat",
+  title = "Neden Fixoku Akademi?",
+  label = "Neden Fixoku Akademi tanıtım videosunu oynat",
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const poster = nedenFixokuPromoVideo.posters[context] ?? nedenFixokuPromoVideo.posters.home;

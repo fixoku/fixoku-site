@@ -6,7 +6,7 @@ export const quickReadingHub = {
   navLabel: "Hızlı Okuma",
   eyebrow: "Hızlı Okuma İçerik Merkezi",
   heading: "Hızlı Okuma: Temel Bilgiler ve Eğitim Yaklaşımları",
-  seoTitle: "Hızlı Okuma Rehberi: Temel Bilgiler ve Eğitim | Fixoku",
+  seoTitle: "Hızlı Okuma Rehberi: Temel Bilgiler ve Eğitim | Fixoku Akademi",
   metaDescription:
     "Hızlı okumanın ne olduğunu, anlama ile ilişkisini, kimler için uygun olabileceğini ve eğitim modeli seçerken nelere bakılması gerektiğini öğrenin.",
   readingTime: "4 dakika",
@@ -43,9 +43,9 @@ export const quickReadingHub = {
     "Konuya temel tanımdan başlayabilir, ihtiyacınıza göre eğitim modelleri veya hız-anlama ilişkisi gibi daha özel başlıklara geçebilirsiniz.",
   cta: {
     title: "Okuma becerilerinizi planlı bir çalışmayla ele alın",
-    text: "Fixoku eğitim seçeneklerini inceleyebilir veya hangi yaklaşımın ihtiyacınıza uygun olabileceği hakkında bilgi alabilirsiniz.",
+    text: "Fixoku Akademi eğitim seçeneklerini inceleyebilir veya hangi yaklaşımın ihtiyacınıza uygun olabileceği hakkında bilgi alabilirsiniz.",
     primary: { label: "Eğitim Programlarını İncele", to: "/egitimler" },
-    secondary: { label: "Fixoku ile İletişime Geç", to: "/iletisim" },
+    secondary: { label: "Fixoku Akademi ile İletişime Geç", to: "/iletisim" },
   },
 };
 
@@ -58,7 +58,7 @@ export const quickReadingArticles = [
     icon: "question",
     eyebrow: "Temel Kavramlar",
     heading: "Hızlı Okuma Nedir?",
-    seoTitle: "Hızlı Okuma Nedir, Nasıl Çalışır? | Fixoku Rehberi",
+    seoTitle: "Hızlı Okuma Nedir, Nasıl Çalışır? | Fixoku Akademi Rehberi",
     metaDescription:
       "Hızlı okumanın temel mantığını; göz hareketleri, kelime grupları, görme alanı, iç seslendirme ve anlama dengesi üzerinden sade biçimde keşfedin.",
     readingTime: "6 dakika",
@@ -132,7 +132,7 @@ export const quickReadingArticles = [
     icon: "speed",
     eyebrow: "Okuma Verimliliği",
     heading: "Hızlı Okuma Neden Önemli?",
-    seoTitle: "Hızlı Okuma Neden Önemli? Kullanım Alanları | Fixoku",
+    seoTitle: "Hızlı Okuma Neden Önemli? Kullanım Alanları | Fixoku Akademi",
     metaDescription:
       "Hızlı okumanın zaman yönetimi, odaklanma, akademik metinler, sınavlar ve iş hayatındaki rolünü; anlama dengesini koruyan bir yaklaşımla inceleyin.",
     readingTime: "5 dakika",
@@ -200,7 +200,7 @@ export const quickReadingArticles = [
     icon: "student",
     eyebrow: "İhtiyaç ve Seviye",
     heading: "Kimler Hızlı Okuma Eğitimi Almalı?",
-    seoTitle: "Hızlı Okuma Eğitimi Kimler İçin Uygundur? | Fixoku",
+    seoTitle: "Hızlı Okuma Eğitimi Kimler İçin Uygundur? | Fixoku Akademi",
     metaDescription:
       "Yavaş okuyanlar, dikkat ve anlama güçlüğü yaşayanlar, sınav öğrencileri, yetişkinler ve okuma alışkanlığı kazanmak isteyenler için açıklayıcı rehber.",
     readingTime: "6 dakika",
@@ -278,7 +278,7 @@ export const quickReadingArticles = [
     cta: {
       title: "İhtiyacınıza uygun çalışma biçimini değerlendirin",
       text: "Yaş, seviye ve okuma hedefi hakkında bilgi paylaşarak eğitim seçeneklerini daha yakından inceleyebilirsiniz.",
-      primary: { label: "Fixoku ile İletişime Geç", to: "/iletisim" },
+      primary: { label: "Fixoku Akademi ile İletişime Geç", to: "/iletisim" },
       secondary: { label: "Eğitim Programlarını İncele", to: "/egitimler" },
     },
   },
@@ -290,7 +290,7 @@ export const quickReadingArticles = [
     icon: "chart",
     eyebrow: "Program Seçme Rehberi",
     heading: "Hızlı Okuma Firmaları ve Eğitim Modelleri",
-    seoTitle: "Hızlı Okuma Firmaları ve Eğitim Modelleri | Fixoku",
+    seoTitle: "Hızlı Okuma Firmaları ve Eğitim Modelleri | Fixoku Akademi",
     metaDescription:
       "Hızlı okuma firması veya eğitim modeli seçerken seviye tespiti, şeffaf hedefler, yaşa uygunluk, ölçüm, eğitmen desteği ve sürdürülebilirliği değerlendirin.",
     readingTime: "7 dakika",
@@ -369,9 +369,9 @@ export const quickReadingArticles = [
     ],
     cta: {
       title: "Programları ölçütleriyle birlikte değerlendirin",
-      text: "Fixoku eğitim seçeneklerinin kapsamı ve çalışma biçimi hakkında ayrıntılı bilgi alabilirsiniz.",
+      text: "Fixoku Akademi eğitim seçeneklerinin kapsamı ve çalışma biçimi hakkında ayrıntılı bilgi alabilirsiniz.",
       primary: { label: "Eğitim Programlarını İncele", to: "/egitimler" },
-      secondary: { label: "Fixoku ile İletişime Geç", to: "/iletisim" },
+      secondary: { label: "Fixoku Akademi ile İletişime Geç", to: "/iletisim" },
     },
   },
   {
@@ -382,7 +382,7 @@ export const quickReadingArticles = [
     icon: "book",
     eyebrow: "Hız ve Anlama Dengesi",
     heading: "Hızlı Okursam Anlar mıyım?",
-    seoTitle: "Hızlı Okursam Anlar mıyım? Hız ve Anlama | Fixoku",
+    seoTitle: "Hızlı Okursam Anlar mıyım? Hız ve Anlama | Fixoku Akademi",
     metaDescription:
       "Hızlı okurken anlamanın nasıl korunacağını; metin türü, okuma amacı, esnek tempo, iç seslendirme ve anlama kontrolleri üzerinden pratik biçimde öğrenin.",
     readingTime: "6 dakika",

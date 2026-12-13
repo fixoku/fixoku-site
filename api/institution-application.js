@@ -8,6 +8,16 @@ import {
 import { cleanPreviewGateResponse } from "../src/server/auth/preview-contract.js";
 
 export const INSTITUTION_APPLICATION_RECIPIENT = "info@fixoku.com";
+export const INSTRUCTOR_APPLICATION_PATH = "/hizli-okuma-egitmeni-ol";
+export const SOFTWARE_INTEREST_PATH = "/fixoku-egitimi/yazilim";
+export const SOFTWARE_USER_TYPE_OPTIONS = ["Eğitmen", "Öğrenci", "Kurum Sahibi"];
+
+// Aynı e-posta servisi üç kamuya açık formu karşılar; her formun kendi sayfa adresi ve konu satırı vardır.
+const FORM_TYPES = {
+  [INSTITUTION_READING_LANDING_PATH]: { kind: "institution", subject: "Fixoku Akademi Kurum Başvurusu" },
+  [INSTRUCTOR_APPLICATION_PATH]: { kind: "instructor", subject: "Fixoku Akademi Eğitmen Başvurusu" },
+  [SOFTWARE_INTEREST_PATH]: { kind: "software", subject: "Fixoku Akademi Yazılım Bilgi Talebi" },
+};
 export const FORM_RATE_LIMIT_STATUS = "BEST_EFFORT_INSTANCE_LOCAL";
 
 const BODY_LIMIT_BYTES = 24 * 1024;
@@ -135,7 +145,24 @@ function validatePayload(body, currentTime) {
     message: cleanText(body.message),
     consent: body.consent === true,
     route: cleanText(body.route),
+    userType: cleanText(body.userType),
   };
+
+  const formType = FORM_TYPES[payload.route];
+  if (!formType) {
+    throw new RequestError(400, "Form bilgileri doğrulanamadı.");
+  }
+  payload.formKind = formType.kind;
+  payload.formSubject = formType.subject;
+
+  if (formType.kind === "software") {
+    if (!SOFTWARE_USER_TYPE_OPTIONS.includes(payload.userType)) {
+      throw new RequestError(400, "Form bilgileri doğrulanamadı.");
+    }
+    if (!payload.institutionName) payload.institutionName = `Yazılım bilgi talebi - ${payload.fullName}`.slice(0, 140);
+    if (!payload.institutionType) payload.institutionType = "Belirtilmedi";
+    if (!Number.isFinite(payload.studentCount)) payload.studentCount = 0;
+  }
 
   const boundedFields = [
     [payload.fullName, 2, 100],
@@ -154,12 +181,11 @@ function validatePayload(body, currentTime) {
     [payload.fullName, payload.institutionName, payload.email].some(hasHeaderInjection) ||
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(payload.email) ||
     !/^[0-9+()\s.-]{7,24}$/u.test(payload.phone) ||
-    !institutionTypeOptions.includes(payload.institutionType) ||
+    (formType.kind !== "software" && !institutionTypeOptions.includes(payload.institutionType)) ||
     !Number.isInteger(payload.studentCount) ||
     payload.studentCount < 0 ||
     payload.studentCount > 100000 ||
-    !payload.consent ||
-    payload.route !== INSTITUTION_READING_LANDING_PATH
+    !payload.consent
   ) {
     throw new RequestError(400, "Form bilgileri doğrulanamadı.");
   }
@@ -224,8 +250,11 @@ function getSmtpConfiguration(env) {
 }
 
 function buildMail(payload, from) {
-  const subjectInstitution = payload.institutionName.replace(/\s+/gu, " ").slice(0, 120);
+  const subjectName = (payload.formKind === "institution" ? payload.institutionName : payload.fullName)
+    .replace(/\s+/gu, " ")
+    .slice(0, 120);
   const rows = [
+    ["Form", payload.formSubject],
     ["Ad Soyad", payload.fullName],
     ["Kurum Adı", payload.institutionName],
     ["E-posta", payload.email],
@@ -233,7 +262,8 @@ function buildMail(payload, from) {
     ["İl", payload.city],
     ["İlçe", payload.district],
     ["Kurum Türü", payload.institutionType],
-    ["Yaklaşık Öğrenci Sayısı", String(payload.studentCount)],
+    ...(payload.formKind === "institution" ? [["Yaklaşık Öğrenci Sayısı", String(payload.studentCount)]] : []),
+    ...(payload.formKind === "software" ? [["Kullanıcı Tipi", payload.userType]] : []),
     ["Mesaj", payload.message],
     ["Aydınlatma Onayı", "Evet"],
     ["Başvuru Route", payload.route],
@@ -249,7 +279,7 @@ function buildMail(payload, from) {
     from,
     to: INSTITUTION_APPLICATION_RECIPIENT,
     replyTo: payload.email,
-    subject: `Fixoku Kurum Başvurusu — ${subjectInstitution}`,
+    subject: `${payload.formSubject} — ${subjectName}`,
     text,
     html: `<table style="border-collapse:collapse;font-family:Arial,sans-serif">${htmlRows}</table>`,
   };

@@ -109,7 +109,7 @@ assert.equal(delivery.configurations.length, 1);
 assert.equal(delivery.calls[0].to, INSTITUTION_APPLICATION_RECIPIENT);
 assert.equal(delivery.calls[0].to, "info@fixoku.com");
 assert.equal(delivery.calls[0].replyTo, "deniz@example.test");
-assert.equal(delivery.calls[0].subject, "Fixoku Kurum Başvurusu — Örnek Eğitim Kurumu");
+assert.equal(delivery.calls[0].subject, "Fixoku Akademi Kurum Başvurusu — Örnek Eğitim Kurumu");
 for (const expected of [
   "Deniz Yılmaz",
   "Örnek Eğitim Kurumu",
@@ -195,4 +195,42 @@ for (let index = 0; index < 6; index += 1) {
 assert.deepEqual(rateStatuses, [200, 200, 200, 200, 200, 429]);
 assert.equal(rateLimited.calls.length, 5);
 
-console.log("Institution application contract tests passed: 16 scenarios, real SMTP delivery disabled.");
+// Eğitmen başvurusu (InstructorReadingLanding.jsx ile aynı alanlar)
+const instructor = createFakeHandler();
+const instructorResult = await invoke(instructor.handler, {
+  body: createPayload({
+    institutionName: "Bireysel Eğitmen - Deniz Yılmaz",
+    institutionType: "Diğer",
+    studentCount: "0",
+    route: "/hizli-okuma-egitmeni-ol",
+    applicationType: "instructor",
+  }),
+});
+assert.equal(instructorResult.statusCode, 200, JSON.stringify(instructorResult.json));
+assert.equal(instructor.calls[0].subject, "Fixoku Akademi Eğitmen Başvurusu — Deniz Yılmaz");
+
+// Yazılım bilgi formu (SoftwareInterestForm.jsx ile aynı alanlar)
+const software = createFakeHandler();
+const softwareBody = {
+  fullName: "Deniz Yılmaz",
+  email: "deniz@example.test",
+  phone: "0532 000 00 00",
+  userType: "Öğrenci",
+  city: "İzmir",
+  district: "Konak",
+  message: "Yazılımın nasıl kullanıldığını öğrenmek istiyorum.",
+  consent: true,
+  website: "",
+  startedAt: fixedNow - 5000,
+  route: "/fixoku-egitimi/yazilim",
+};
+const softwareResult = await invoke(software.handler, { body: softwareBody });
+assert.equal(softwareResult.statusCode, 200, JSON.stringify(softwareResult.json));
+assert.equal(software.calls[0].subject, "Fixoku Akademi Yazılım Bilgi Talebi — Deniz Yılmaz");
+assert.ok(software.calls[0].text.includes("Kullanıcı Tipi: Öğrenci"));
+const softwareBadType = await invoke(createFakeHandler().handler, { body: { ...softwareBody, userType: "Diğer" } });
+assert.equal(softwareBadType.statusCode, 400);
+const unknownRoute = await invoke(createFakeHandler().handler, { body: createPayload({ route: "/baska-sayfa" }) });
+assert.equal(unknownRoute.statusCode, 400);
+
+console.log("Institution application contract tests passed: 20 scenarios, real SMTP delivery disabled.");

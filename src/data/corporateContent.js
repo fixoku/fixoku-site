@@ -25,7 +25,7 @@ export const corporateHub = {
         "Fixoku Akademi; bireylerin okuma, anlama, dikkat, odaklanma ve akademik düşünme becerilerini geliştirmek amacıyla eğitim içerikleri, basılı yayınlar ve yeni nesil eğitim teknolojileri geliştiren kapsamlı bir eğitim markasıdır.",
         "Fixoku Akademi’nin eğitim yaklaşımı yalnızca daha hızlı okumaya dayanmaz. Sistem; bireyin okuduğunu doğru anlamasını, bilgiyi analiz etmesini, dikkatini daha etkili yönetmesini ve öğrendiği bilgiyi akademik yaşamında kullanabilmesini hedefler.",
         "Akıcı okuma, hızlı okuma, okuduğunu anlama, paragraf çözümleme teknikleri, dikkat ve odaklanma çalışmaları Fixoku Akademi’nin temel eğitim alanlarını oluşturur. Bu alanlar; yaş grubuna özel kitaplar, yapay zekâ destekli yazılım, uygulamalı egzersizler, ölçüm araçları, gelişim raporları ve eğitmen desteğiyle bütüncül bir eğitim modeline dönüştürülür.",
-        "İlkokuldan yetişkinlere kadar farklı yaş ve eğitim seviyelerine özel olarak hazırlanan Fixoku programları; öğrencilerin akademik becerilerini geliştirmelerine, sınav süreçlerini daha verimli yönetmelerine ve öğrenme kapasitelerini güçlendirmelerine yardımcı olur.",
+        "İlkokuldan yetişkinlere kadar farklı yaş ve eğitim seviyelerine özel olarak hazırlanan Fixoku Akademi programları; öğrencilerin akademik becerilerini geliştirmelerine, sınav süreçlerini daha verimli yönetmelerine ve öğrenme kapasitelerini güçlendirmelerine yardımcı olur.",
         "25 yılı aşkın eğitim ve iletişim deneyiminden beslenen Fixoku Akademi; geleneksel eğitim yöntemlerini modern öğrenme yaklaşımları ve yapay zekâ destekli teknolojilerle birleştirerek ölçülebilir, sürdürülebilir ve kişiselleştirilebilir bir gelişim sistemi sunar.",
         "Fixoku Akademi, yalnızca bugünün eğitim ihtiyaçlarına cevap veren bir program değil; geleceğin öğrenme modellerini geliştirmeyi hedefleyen bir eğitim teknolojileri markasıdır.",
       ],
@@ -71,7 +71,7 @@ export const corporateHub = {
         {
           title: "2. Yapay Zekâ Destekli Yazılım",
           paragraphs: [
-            "Fixoku yazılımı, öğrencinin eğitim sürecindeki performansını takip eder, yaptığı çalışmaları analiz eder ve gelişim verilerini düzenli olarak kayıt altına alır.",
+            "Fixoku Akademi yazılımı, öğrencinin eğitim sürecindeki performansını takip eder, yaptığı çalışmaları analiz eder ve gelişim verilerini düzenli olarak kayıt altına alır.",
             "Öğrenciler yazılım üzerinden günlük egzersizlerini gerçekleştirirken okuma, anlama, dikkat ve odaklanma alanlarındaki gelişimlerini somut verilerle görebilir.",
           ],
         },
@@ -86,7 +86,7 @@ export const corporateHub = {
           title: "4. Ölçme ve Gelişim Raporları",
           paragraphs: [
             "Eğitim sürecinde öğrencinin performansı yalnızca tek bir puan üzerinden değerlendirilmez.",
-            "Fixoku sistemi; öğrencinin gelişimini 9 farklı beceri alanında analiz ederek güçlü yönlerini, desteklenmesi gereken alanları ve genel gelişim durumunu ortaya koyar.",
+            "Fixoku Akademi sistemi; öğrencinin gelişimini 9 farklı beceri alanında analiz ederek güçlü yönlerini, desteklenmesi gereken alanları ve genel gelişim durumunu ortaya koyar.",
             "Eğitim sonunda hazırlanan raporlar sayesinde öğrenci, veli, eğitmen veya kurum eğitim sürecini somut veriler üzerinden değerlendirebilir.",
           ],
         },
@@ -109,7 +109,7 @@ export const corporateHub = {
         {
           title: "2. Kişiye ve Seviyeye Uygun Eğitim",
           paragraphs: [
-            "Öğrenci, yaş grubuna ve eğitim seviyesine uygun Fixoku kitabı ile çalışmaya başlar.",
+            "Öğrenci, yaş grubuna ve eğitim seviyesine uygun Fixoku Akademi kitabı ile çalışmaya başlar.",
             "Eğitim içerikleri; ilkokul öğrencilerinde akıcı okuma ve temel dikkat becerilerine, ortaokul öğrencilerinde paragraf ve sınav becerilerine, lise öğrencilerinde ileri düzey paragraf analizi ve akademik okumaya, yetişkinlerde ise hızlı ve verimli okumaya odaklanır.",
           ],
         },
@@ -138,10 +138,10 @@ export const corporateHub = {
     },
     {
       id: "fixoku-metodu",
-      title: "Fixoku Metodu",
+      title: "Fixoku Akademi Metodu",
       paragraphs: [
-        "Fixoku Metodu; okuma, anlama, dikkat ve akademik düşünme becerilerini bir arada geliştiren bütüncül bir eğitim yaklaşımıdır.",
-        "Geleneksel hızlı okuma eğitimleri çoğunlukla yalnızca belirli bir sürede okunan kelime sayısına odaklanır. Fixoku Metodu ise hızın tek başına yeterli olmadığını kabul eder.",
+        "Fixoku Akademi Metodu; okuma, anlama, dikkat ve akademik düşünme becerilerini bir arada geliştiren bütüncül bir eğitim yaklaşımıdır.",
+        "Geleneksel hızlı okuma eğitimleri çoğunlukla yalnızca belirli bir sürede okunan kelime sayısına odaklanır. Fixoku Akademi Metodu ise hızın tek başına yeterli olmadığını kabul eder.",
         "Bir öğrencinin gerçek gelişimi;",
       ],
       bullets: [
@@ -155,7 +155,7 @@ export const corporateHub = {
       ],
       afterBullets: [
         "ile değerlendirilir.",
-        "Bu nedenle Fixoku Metodu, öğrenciyi yalnızca daha hızlı okuyan değil; okuyan, anlayan, yorumlayan ve gelişimini sürdürebilen bir birey haline getirmeyi hedefler.",
+        "Bu nedenle Fixoku Akademi Metodu, öğrenciyi yalnızca daha hızlı okuyan değil; okuyan, anlayan, yorumlayan ve gelişimini sürdürebilen bir birey haline getirmeyi hedefler.",
       ],
     },
     {
@@ -328,7 +328,7 @@ export const corporateHub = {
       title: "Eğitmen ve Kurum Modeli",
       paragraphs: [
         "Fixoku Akademi, bireysel kullanıcıların yanında eğitmenlere ve eğitim kurumlarına da uygulanabilir bir sistem sunar.",
-        "Eğitmenler, Fixoku eğitim modelini kullanarak öğrencilerinin gelişimini sistemli biçimde takip edebilir; kitap, yazılım, uygulama planı ve gelişim raporlarını bir bütün halinde kullanabilir.",
+        "Eğitmenler, Fixoku Akademi eğitim modelini kullanarak öğrencilerinin gelişimini sistemli biçimde takip edebilir; kitap, yazılım, uygulama planı ve gelişim raporlarını bir bütün halinde kullanabilir.",
         "Kurumlar ise öğrencilerine ortak bir eğitim standardı sunabilir, öğrenci performanslarını ayrı ayrı değerlendirebilir ve eğitim sonuçlarını raporlar üzerinden inceleyebilir.",
         "Bu yapı sayesinde Fixoku Akademi; bireysel eğitimden sınıf uygulamalarına, eğitmen destekli programlardan kurumsal eğitim modellerine kadar farklı ihtiyaçlara uyarlanabilir.",
       ],
@@ -374,8 +374,8 @@ export const corporateHub = {
   cta: {
     title: "Fixoku Akademi eğitim yaklaşımını birlikte değerlendirelim",
     text: "Eğitim modelinin yaş, seviye ve kurum ihtiyaçlarına göre nasıl uygulanabileceği hakkında bilgi alabilirsiniz.",
-    primary: { label: "Fixoku ile İletişime Geçin", to: "/iletisim" },
-    secondary: { label: "Fixoku Eğitimini İnceleyin", to: "/fixoku-egitimi" },
+    primary: { label: "Fixoku Akademi ile İletişime Geçin", to: "/iletisim" },
+    secondary: { label: "Fixoku Akademi Eğitimini İnceleyin", to: "/fixoku-egitimi" },
   },
 };
 
@@ -390,19 +390,19 @@ const corporateArticleDefinitions = [
     navLabel: "Kurumunuzda Eğitim Verin",
     icon: "school",
     eyebrow: "Okullar ve Eğitim Kurumları",
-    heading: "Kurumunuzda Fixoku Eğitimi Nasıl Uygulanır?",
-    seoTitle: "Kurumlar İçin Fixoku Eğitimi ve Uygulama Modeli | Fixoku",
+    heading: "Kurumunuzda Fixoku Akademi Eğitimi Nasıl Uygulanır?",
+    seoTitle: "Kurumlar İçin Fixoku Akademi Eğitimi ve Uygulama Modeli | Fixoku Akademi",
     metaDescription:
-      "Fixoku eğitiminin okullarda ve eğitim kurumlarında nasıl planlanabileceğini, eğitmen hazırlığını, sınıf düzenini ve takip yaklaşımını inceleyin.",
+      "Fixoku Akademi eğitiminin okullarda ve eğitim kurumlarında nasıl planlanabileceğini, eğitmen hazırlığını, sınıf düzenini ve takip yaklaşımını inceleyin.",
     readingTime: "7 dakika",
     audience: "Öğrencileri için okuma, anlama ve dikkat çalışmaları planlamak isteyen okullar ve eğitim kurumları",
     cardLabel: "Kurumsal uygulamayı incele →",
     summary:
-      "Kurumlarda Fixoku uygulaması; öğrenci profili, kurumun eğitim düzeni, eğitmen hazırlığı, materyal kullanımı ve takip yaklaşımının önceden birlikte planlanmasına dayanır.",
+      "Kurumlarda Fixoku Akademi uygulaması; öğrenci profili, kurumun eğitim düzeni, eğitmen hazırlığı, materyal kullanımı ve takip yaklaşımının önceden birlikte planlanmasına dayanır.",
     sections: [
       {
         id: "kurumsal-uygulama",
-        title: "Kurumlarda Fixoku uygulaması ne anlama gelir?",
+        title: "Kurumlarda Fixoku Akademi uygulaması ne anlama gelir?",
         paragraphs: [
           "Kurumsal uygulama, tek bir hazır programın bütün okullara aynı biçimde aktarılması değildir. Kurumun öğrenci grupları, ders programı, eğitmen yapısı ve çalışma hedefi ön görüşmede değerlendirilir.",
           "Bu değerlendirme sonucunda kullanılacak materyaller, çalışma sırası, ölçüm yaklaşımı ve kurum ile eğitmenlerin sorumlulukları açık bir plan içinde ele alınabilir.",
@@ -472,9 +472,9 @@ const corporateArticleDefinitions = [
     icon: "trainer",
     eyebrow: "Eğitmen Hazırlığı",
     heading: "Hızlı Okuma Eğitmeni Olmak",
-    seoTitle: "Hızlı Okuma Eğitmeni Olmak ve Eğitim Süreci | Fixoku",
+    seoTitle: "Hızlı Okuma Eğitmeni Olmak ve Eğitim Süreci | Fixoku Akademi",
     metaDescription:
-      "Fixoku hızlı okuma eğitmenliğinin hedef kitlesini, eğitim yaklaşımını, kullanılacak materyalleri ve kurum içindeki uygulama sorumluluklarını inceleyin.",
+      "Fixoku Akademi hızlı okuma eğitmenliğinin hedef kitlesini, eğitim yaklaşımını, kullanılacak materyalleri ve kurum içindeki uygulama sorumluluklarını inceleyin.",
     readingTime: "6 dakika",
     audience: "Okuma ve anlama çalışmaları alanında eğitim vermeyi değerlendiren öğretmenler ve eğitimciler",
     cardLabel: "Eğitmenlik yaklaşımını incele →",
@@ -552,27 +552,27 @@ const corporateArticleDefinitions = [
     navLabel: "Sık Sorulan Sorular",
     icon: "question",
     eyebrow: "Kurumsal Bilgilendirme",
-    heading: "Fixoku Hakkında Sık Sorulan Sorular",
-    seoTitle: "Fixoku Hakkında Sık Sorulan Sorular ve Yanıtlar | Fixoku",
+    heading: "Fixoku Akademi Hakkında Sık Sorulan Sorular",
+    seoTitle: "Sık Sorulan Sorular ve Yanıtlar | Fixoku Akademi",
     metaDescription:
-      "Fixoku eğitim modelinin kurumlarda uygulanması, eğitmen hazırlığı, sınıf planlaması, kitap, yazılım ve ölçüm süreciyle ilgili yanıtları inceleyin.",
+      "Fixoku Akademi eğitim modelinin kurumlarda uygulanması, eğitmen hazırlığı, sınıf planlaması, kitap, yazılım ve ölçüm süreciyle ilgili yanıtları inceleyin.",
     readingTime: "7 dakika",
-    audience: "Fixoku eğitim yaklaşımı ve kurumsal uygulama hakkında temel bilgi arayan öğrenciler, veliler, eğitimciler ve kurumlar",
+    audience: "Fixoku Akademi eğitim yaklaşımı ve kurumsal uygulama hakkında temel bilgi arayan öğrenciler, veliler, eğitimciler ve kurumlar",
     cardLabel: "Soruları ve yanıtları incele →",
     summary:
-      "Bu sayfa, Fixoku eğitim yaklaşımı, kurumsal uygulama, eğitmen hazırlığı, sınıf planlaması ve materyal kullanımı hakkında sık karşılaşılan soruları ölçülü yanıtlarla açıklar.",
+      "Bu sayfa, Fixoku Akademi eğitim yaklaşımı, kurumsal uygulama, eğitmen hazırlığı, sınıf planlaması ve materyal kullanımı hakkında sık karşılaşılan soruları ölçülü yanıtlarla açıklar.",
     sections: [
       {
         id: "fixoku-nedir",
-        title: "Fixoku tam olarak nedir?",
+        title: "Fixoku Akademi tam olarak nedir?",
         paragraphs: [
-          "Fixoku; hızlı okuma, okuduğunu anlama, dikkat ve odaklanma çalışmalarını kitap, dijital egzersizler ve eğitmen rehberliğiyle birlikte ele alan bir eğitim yaklaşımıdır.",
+          "Fixoku Akademi; hızlı okuma, okuduğunu anlama, dikkat ve odaklanma çalışmalarını kitap, dijital egzersizler ve eğitmen rehberliğiyle birlikte ele alan bir eğitim yaklaşımıdır.",
           "Amaç yalnızca okuma süresini kısaltmak değildir. Okurun metin türüne göre temposunu ayarlaması, ana düşünceyi izlemesi ve anlama sonucunu kontrol etmesi de çalışma planının parçasıdır.",
         ],
       },
       {
         id: "kurumlarda-uygulama",
-        title: "Fixoku kurumlarda nasıl uygulanabilir?",
+        title: "Fixoku Akademi kurumlarda nasıl uygulanabilir?",
         paragraphs: [
           "Kurum uygulaması öğrenci profili, sınıf yapısı, kurumun ders programı ve eğitmenlerin görevleri değerlendirilerek planlanabilir.",
           "Kurumun kendi eğitmenlerinin hazırlanması veya uygun eğitmen desteğinin değerlendirilmesi gibi seçeneklerin güncel olarak sunulup sunulmadığı ön görüşmede netleştirilmelidir.",
@@ -582,8 +582,8 @@ const corporateArticleDefinitions = [
         id: "egitmen-hazirligi",
         title: "Eğitmenlerin hazırlık sürecine katılması gerekir mi?",
         paragraphs: [
-          "Fixoku materyal ve yaklaşımını uygulayacak eğitmenin içerik, ölçüm ve öğrenci yönlendirme ilkelerini öğrenmesi gerekir. Başka bir eğitmenden alınan kısa aktarım, yapılandırılmış hazırlık sürecinin yerine geçmez.",
-          "Güncel katılım ve uygulama koşulları doğrudan Fixoku ile görüşülerek doğrulanmalıdır.",
+          "Fixoku Akademi materyal ve yaklaşımını uygulayacak eğitmenin içerik, ölçüm ve öğrenci yönlendirme ilkelerini öğrenmesi gerekir. Başka bir eğitmenden alınan kısa aktarım, yapılandırılmış hazırlık sürecinin yerine geçmez.",
+          "Güncel katılım ve uygulama koşulları doğrudan Fixoku Akademi ile görüşülerek doğrulanmalıdır.",
         ],
       },
       {
@@ -614,7 +614,7 @@ const corporateArticleDefinitions = [
         id: "egitsel-sinirlar",
         title: "Eğitimsel çalışma hangi sınırlar içinde değerlendirilir?",
         paragraphs: [
-          "Fixoku çalışmaları eğitim amaçlıdır; klinik değerlendirme veya özel eğitim desteğinin yerine geçmez. Süreğen okuma ya da dikkat güçlüğü öğrencinin günlük yaşamını belirgin biçimde etkiliyorsa uygun uzman desteği değerlendirilmelidir.",
+          "Fixoku Akademi çalışmaları eğitim amaçlıdır; klinik değerlendirme veya özel eğitim desteğinin yerine geçmez. Süreğen okuma ya da dikkat güçlüğü öğrencinin günlük yaşamını belirgin biçimde etkiliyorsa uygun uzman desteği değerlendirilmelidir.",
           "Ölçüm sonuçları bir sağlık değerlendirmesi veya öğrencinin kapasitesi hakkında kesin hüküm olarak kullanılmaz.",
         ],
       },
@@ -627,7 +627,7 @@ const corporateArticleDefinitions = [
     cta: {
       title: "Yanıtını bulamadığınız konular için bilgi alın",
       text: "Programın güncel kapsamı, materyalleri veya kurumsal uygulaması hakkında doğrudan bilgi alabilirsiniz.",
-      primary: { label: "Fixoku ile İletişime Geçin", to: "/iletisim" },
+      primary: { label: "Fixoku Akademi ile İletişime Geçin", to: "/iletisim" },
       secondary: { label: "Kurumsal Merkeze Dönün", to: CORPORATE_HUB_PATH },
     },
   },

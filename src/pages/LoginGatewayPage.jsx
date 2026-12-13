@@ -42,8 +42,8 @@ export default function LoginGatewayPage() {
       <div className="fixoku-gateway-decor fixoku-gateway-decor-right" aria-hidden="true" />
       <div className="fixoku-gateway-shell">
         <header className="fixoku-gateway-topbar">
-          <Link className="fixoku-gateway-brand" to="/" aria-label="Fixoku ana sayfaya dön">
-            <img src="/images/login-gateway/siyah-logo-fixoku.png" alt="Fixoku" />
+          <Link className="fixoku-gateway-brand" to="/" aria-label="Fixoku Akademi ana sayfaya dön">
+            <img src="/images/login-gateway/siyah-logo-fixoku.png" alt="Fixoku Akademi" />
           </Link>
           <Link className="fixoku-gateway-home" to="/">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10M9 21v-7h6v7"/></svg>
@@ -53,7 +53,7 @@ export default function LoginGatewayPage() {
         </header>
 
         <div className="fixoku-gateway-heading">
-          <h1>Fixoku’ya <span>Hoş Geldiniz</span></h1>
+          <h1>Fixoku Akademi’ye <span>Hoş Geldiniz</span></h1>
           <div className="fixoku-gateway-heading-mark" aria-hidden="true" />
           <p>Yapmak istediğiniz işleme göre giriş alanınızı seçin.</p>
         </div>
@@ -63,7 +63,7 @@ export default function LoginGatewayPage() {
             <div className="fixoku-gateway-card-heading">
               <span className="fixoku-gateway-card-icon"><GatewayIcon type="software" /></span>
               <div>
-                <h2 id="fixoku-gateway-software-title">Fixoku Yazılım Paneli</h2>
+                <h2 id="fixoku-gateway-software-title">Fixoku Akademi Yazılım Paneli</h2>
                 <p>Egzersizler ve öğrenci takibi</p>
               </div>
             </div>
@@ -84,7 +84,7 @@ export default function LoginGatewayPage() {
             <div className="fixoku-gateway-card-heading">
               <span className="fixoku-gateway-card-icon"><GatewayIcon type="platform" /></span>
               <div>
-                <h2 id="fixoku-gateway-platform-title">Fixoku Eğitim Platformu Paneli</h2>
+                <h2 id="fixoku-gateway-platform-title">Fixoku Akademi Eğitim Platformu Paneli</h2>
                 <p>Eğitim kaynakları ve eğitmen iletişimi</p>
               </div>
             </div>
@@ -93,7 +93,7 @@ export default function LoginGatewayPage() {
               <p><strong>Öğrenciler:</strong> Eğitmenleriyle iletişim kurabilir, profilini inceleyebilir ve eğitim süreçlerini takip edebilir.</p>
             </div>
             <div className="fixoku-gateway-previews">
-              <GatewayPreview src="platform-instructor.webp" alt="Fixoku eğitmen panelinden kişisel bilgi içermeyen örnek ekran" label="Eğitmen Paneli" />
+              <GatewayPreview src="platform-instructor.webp" alt="Fixoku Akademi eğitmen panelinden kişisel bilgi içermeyen örnek ekran" label="Eğitmen Paneli" />
               <GatewayPreview src="platform-roles.webp" alt="Öğrenciyim ve Eğitmenim seçeneklerinin yer aldığı giriş ekranı" label="Öğrenci ve Eğitmen Girişi" />
             </div>
             <Link className="fixoku-gateway-cta" to={platformRoute}>

@@ -144,10 +144,10 @@ export default function HomeStudentPackagesShowcase() {
   };
 
   return (
-    <section className="fx-home-packages" aria-label="Fixoku eğitim paketleri" id="egitim-paketleri-vitrini">
+    <section className="fx-home-packages" aria-label="Fixoku Akademi eğitim paketleri" id="egitim-paketleri-vitrini">
       <div className="fx-home-packages__inside">
         <header className="fx-home-packages__header">
-          <span className="fx-home-packages__eyebrow">Fixoku Eğitim Paketleri</span>
+          <span className="fx-home-packages__eyebrow">Fixoku Akademi Eğitim Paketleri</span>
           <h2>Eğitim Paketlerimiz</h2>
           <p>Okuma, anlama, dikkat ve akademik gelişimi destekleyen eğitim seçeneklerimizi keşfedin.</p>
         </header>

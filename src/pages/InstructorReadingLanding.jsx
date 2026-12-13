@@ -156,7 +156,7 @@ function InstructorHeroArtwork() {
     <div
       className="instructor-hero-artwork"
       role="img"
-      aria-label="Fixoku eğitmeni ile masaüstü ve mobil eğitim sistemi görünümü"
+      aria-label="Fixoku Akademi eğitmeni ile masaüstü ve mobil eğitim sistemi görünümü"
     >
       <span className="instructor-hero-orbit instructor-hero-orbit-one" aria-hidden="true" />
       <span className="instructor-hero-orbit instructor-hero-orbit-two" aria-hidden="true" />
@@ -281,7 +281,7 @@ export default function InstructorReadingLanding() {
       if (response.ok && result?.ok === true) {
         setFormStatus({
           type: "success",
-          message: "Eğitmen başvurunuz alınmıştır. Ekibimiz sizinle iletişime geçecektir.",
+          message: "Teşekkür ederiz! Eğitmen başvurunuz Fixoku Akademi ekibine ulaştı. En kısa sürede sizinle iletişime geçeceğiz.",
         });
         setFormValues(initialInstructorFormValues);
         formStartedAt.current = Date.now();
@@ -488,7 +488,7 @@ export default function InstructorReadingLanding() {
           <div className="instructor-shell">
             <InstructorSectionTitle
               id="instructor-process-title"
-              lead="FİXOKU EĞİTMEN MODELİ"
+              lead="FİXOKU AKADEMİ EĞİTMEN MODELİ"
               accent="NASIL UYGULANIR?"
             />
 
@@ -515,11 +515,11 @@ export default function InstructorReadingLanding() {
         <div
           className="instructor-trainer-stories"
           data-video-type="trainer-stories"
-          aria-label="Fixoku eğitmen video deneyimleri"
+          aria-label="Fixoku Akademi eğitmen video deneyimleri"
         >
           <TrainerStoriesSection
             className="instructor-shared-trainers"
-            subtitle="Fixoku sistemini uygulayan eğitmenler; yazılım takibi, egzersiz süreci, öğrenci gelişimi ve veli geri dönüşleriyle ilgili deneyimlerini paylaşıyor."
+            subtitle="Fixoku Akademi sistemini uygulayan eğitmenler; yazılım takibi, egzersiz süreci, öğrenci gelişimi ve veli geri dönüşleriyle ilgili deneyimlerini paylaşıyor."
           />
         </div>
 

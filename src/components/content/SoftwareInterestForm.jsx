@@ -1,6 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { pushEvent } from "../../martech/events.js";
 import "./software-interest-form.css";
+
+const SOFTWARE_INTEREST_ROUTE = "/fixoku-egitimi/yazilim";
 
 const USER_TYPE_OPTIONS = ["Eğitmen", "Öğrenci", "Kurum Sahibi"];
 
@@ -12,6 +15,8 @@ const INITIAL_VALUES = {
   city: "",
   district: "",
   message: "",
+  consent: false,
+  website: "",
 };
 
 const FIELD_LIMITS = {
@@ -49,6 +54,9 @@ function validateForm(values) {
   if (values.message.trim().length < 10) {
     errors.message = "Mesajınızı en az 10 karakterle açıklayın.";
   }
+  if (!values.consent) {
+    errors.consent = "Aydınlatma metni onayı zorunludur.";
+  }
 
   return errors;
 }
@@ -65,14 +73,23 @@ function FieldError({ id, children }) {
 export default function SoftwareInterestForm() {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState({ type: "idle", message: "" });
+  const formStartedAt = useRef(0);
+  useEffect(() => {
+    formStartedAt.current = Date.now();
+  }, []);
+  const trackingStarted = useRef(false);
 
   const updateField = (event) => {
-    const { name, value } = event.target;
+    if (!trackingStarted.current) {
+      trackingStarted.current = true;
+      pushEvent("form_start", { form_id: "software_interest" });
+    }
+    const { name, value, type, checked } = event.target;
     const limit = FIELD_LIMITS[name];
     setValues((current) => ({
       ...current,
-      [name]: typeof limit === "number" ? value.slice(0, limit) : value,
+      [name]: type === "checkbox" ? checked : typeof limit === "number" ? value.slice(0, limit) : value,
     }));
     setErrors((current) => {
       if (!current[name]) return current;
@@ -80,24 +97,54 @@ export default function SoftwareInterestForm() {
       delete next[name];
       return next;
     });
-    setStatus("");
+    if (status.type !== "submitting") setStatus({ type: "idle", message: "" });
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (status.type === "submitting") return;
     const nextErrors = validateForm(values);
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
-      setStatus("Lütfen işaretli alanları kontrol edin.");
+      pushEvent("form_error", { form_id: "software_interest", error_count: Object.keys(nextErrors).length });
+      setStatus({ type: "error", message: "Lütfen işaretli alanları kontrol edin." });
       const firstInvalidName = Object.keys(nextErrors)[0];
       event.currentTarget.elements[firstInvalidName]?.focus();
       return;
     }
 
-    setStatus(
-      "Form gönderim servisi henüz bağlı değil. Bilgi almak için İletişim sayfasından ekibimize ulaşabilirsiniz.",
-    );
+    setStatus({ type: "submitting", message: "Bilgileriniz güvenli biçimde gönderiliyor…" });
+    try {
+      const response = await fetch("/api/institution-application", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...values,
+          startedAt: formStartedAt.current,
+          route: SOFTWARE_INTEREST_ROUTE,
+        }),
+      });
+      const result = await response.json().catch(() => null);
+      if (response.ok && result?.ok === true) {
+        pushEvent("generate_lead", { form_id: "software_interest" });
+        pushEvent("form_submit_success", { form_id: "software_interest" });
+        setStatus({ type: "success", message: "Teşekkür ederiz! Bilgi talebiniz Fixoku Akademi ekibine ulaştı. En kısa sürede sizinle iletişime geçeceğiz." });
+        setValues(INITIAL_VALUES);
+        formStartedAt.current = Date.now();
+        return;
+      }
+      pushEvent("form_error", { form_id: "software_interest", response_status: response.status });
+      const message = response.status === 429
+        ? "Kısa sürede çok sayıda deneme yapıldı. Lütfen biraz bekleyip yeniden deneyin."
+        : response.status === 400
+          ? "Form bilgileri doğrulanamadı. Alanları kontrol edip yeniden deneyin."
+          : "Talebiniz şu anda gönderilemedi. Bilgileriniz formda korundu; lütfen tekrar deneyin veya İletişim sayfasından bize ulaşın.";
+      setStatus({ type: "error", message });
+    } catch {
+      pushEvent("form_error", { form_id: "software_interest", response_status: 0 });
+      setStatus({ type: "error", message: "Bağlantı kurulamadı. Bilgileriniz formda korundu; lütfen tekrar deneyin." });
+    }
   };
 
   return (
@@ -240,28 +287,42 @@ export default function SoftwareInterestForm() {
               />
               <FieldError id="software-interest-message-error">{errors.message}</FieldError>
             </label>
+            <div className="software-interest-honeypot" aria-hidden="true">
+              <label htmlFor="software-interest-website">Web sitesi</label>
+              <input id="software-interest-website" name="website" value={values.website} onChange={updateField} tabIndex="-1" autoComplete="off" />
+            </div>
+
+            <div className="software-interest-field software-interest-field-full software-interest-consent">
+              <label htmlFor="software-interest-consent">
+                <input
+                  id="software-interest-consent"
+                  name="consent"
+                  type="checkbox"
+                  checked={values.consent}
+                  onChange={updateField}
+                  required
+                  aria-invalid={Boolean(errors.consent)}
+                  aria-describedby={errors.consent ? "software-interest-consent-error" : undefined}
+                />
+                <span>
+                  Kişisel verilerimin bilgi talebime dönüş yapılması amacıyla işlenmesine ilişkin{" "}
+                  <Link to="/kvkk-aydinlatma-metni" target="_blank" rel="noreferrer">aydınlatma metnini</Link> okudum.
+                </span>
+              </label>
+              <FieldError id="software-interest-consent-error">{errors.consent}</FieldError>
+            </div>
           </div>
 
-          {status && (
-            <p className={`software-interest-form-status ${Object.keys(errors).length ? "is-error" : "is-unresolved"}`} role="status" aria-live="polite">
-              {status}
-              {!Object.keys(errors).length && (
-                <>
-                  {" "}
-                  <Link to="/iletisim">İletişim sayfasına geçin.</Link>
-                </>
-              )}
+          {status.message && (
+            <p className={`software-interest-form-status ${status.type === "error" ? "is-error" : status.type === "success" ? "is-success" : "is-unresolved"}`} role="status" aria-live="polite">
+              {status.message}
             </p>
           )}
 
-          <button type="submit" className="software-interest-submit">
-            Formu Kontrol Et <span aria-hidden="true">→</span>
+          <button type="submit" className="software-interest-submit" disabled={status.type === "submitting"}>
+            {status.type === "submitting" ? "Gönderiliyor…" : <>Bilgi Talebimi Gönder <span aria-hidden="true">→</span></>}
           </button>
         </form>
-
-        <p className="software-interest-form-note">
-          Form bilgileri bu sayfada geçici olarak tutulur; gönderim servisi bağlanana kadar otomatik olarak iletilmez.
-        </p>
       </div>
     </section>
   );

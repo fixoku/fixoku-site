@@ -216,3 +216,45 @@
     transition: none;
   }
 }
+
+.software-interest-form-status.is-success {
+  border: 1px solid rgba(31, 128, 76, 0.22);
+  background: rgba(31, 128, 76, 0.08);
+  color: #17643b;
+}
+
+.software-interest-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.software-interest-consent > label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+.software-interest-consent input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--content-orange);
+}
+
+.software-interest-consent a {
+  color: var(--content-orange);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.software-interest-submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}

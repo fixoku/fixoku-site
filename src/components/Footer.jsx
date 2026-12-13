@@ -21,10 +21,10 @@ const footerColumns = [
     links: trainingFooterLinks,
   },
   {
-    title: "Fixoku Eğitimi",
+    title: "Fixoku Akademi Eğitimi",
     links: [
-      { label: "Fixoku Eğitimi", to: "/fixoku-egitimi" },
-      { label: "Neden Fixoku?", to: "/fixoku-egitimi/neden-fixoku" },
+      { label: "Fixoku Akademi Eğitimi", to: "/fixoku-egitimi" },
+      { label: "Neden Fixoku Akademi?", to: "/fixoku-egitimi/neden-fixoku" },
       { label: "Eğitim Nasıl Veriliyor", to: "/fixoku-egitimi/egitim-sureci" },
       { label: "Yapay Zekâ Destekli Yazılım", to: "/fixoku-egitimi/yazilim" },
       { label: "Hızlı Okuma Kitabı", to: "/fixoku-egitimi/hizli-okuma-kitabi" },
@@ -94,20 +94,20 @@ function Footer({ showCta = true }) {
       <div className="footer-main">
         <div className="footer-main-inner">
           <div className="footer-brand">
-            <Link to="/" className="footer-logo" aria-label="Fixoku Ana Sayfa">
-              <img src="/logo-fixoku.webp" alt="Fixoku Logo" width="250" height="150" loading="lazy" decoding="async" />
+            <Link to="/" className="footer-logo" aria-label="Fixoku Akademi Ana Sayfa">
+              <img src="/logo-fixoku.webp" alt="Fixoku Akademi Logo" width="250" height="150" loading="lazy" decoding="async" />
             </Link>
 
             <p className="footer-brand-subtitle">YENİ NESİL AKADEMİK GELİŞİM SİSTEMİ</p>
 
             <p className="footer-brand-text">
-              Fixoku; kitap, yazılım ve uzman eğitmen desteğini bir araya getiren
+              Fixoku Akademi; kitap, yazılım ve uzman eğitmen desteğini bir araya getiren
               hızlı okuma, anlama, dikkat ve odaklanma, paragraf teknikleri ile
               öğrencilerin akademik başarılarına katkı sağlayan eğitim sistemidir.
             </p>
 
             <div className="footer-socials">
-              <a href="https://www.instagram.com/fixokuakademi" target="_blank" rel="noopener noreferrer" aria-label="Fixoku Instagram hesabını yeni sekmede aç" className="footer-social-link">
+              <a href="https://www.instagram.com/fixokuakademi" target="_blank" rel="noopener noreferrer" aria-label="Fixoku Akademi Instagram hesabını yeni sekmede aç" className="footer-social-link">
                 <svg viewBox="0 0 24 24" fill="none">
                   <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.8" />
                   <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
@@ -115,7 +115,7 @@ function Footer({ showCta = true }) {
                 </svg>
               </a>
 
-              <a href="https://www.youtube.com/@fixoku" target="_blank" rel="noopener noreferrer" aria-label="Fixoku YouTube kanalını yeni sekmede aç" className="footer-social-link">
+              <a href="https://www.youtube.com/@fixoku" target="_blank" rel="noopener noreferrer" aria-label="Fixoku Akademi YouTube kanalını yeni sekmede aç" className="footer-social-link">
                 <svg viewBox="0 0 24 24" fill="none">
                   <path
                     d="M21 12c0 2.7-.3 4.4-.6 5.3a2.8 2.8 0 0 1-2 2C17.4 20 15 20 12 20s-5.4 0-6.4-.7a2.8 2.8 0 0 1-2-2C3.3 16.4 3 14.7 3 12s.3-4.4.6-5.3a2.8 2.8 0 0 1 2-2C6.6 4 9 4 12 4s5.4 0 6.4.7a2.8 2.8 0 0 1 2 2c.3.9.6 2.6.6 5.3Z"
@@ -126,7 +126,7 @@ function Footer({ showCta = true }) {
                 </svg>
               </a>
 
-              <a href="https://www.facebook.com/fixoku" target="_blank" rel="noopener noreferrer" aria-label="Fixoku Facebook sayfasını yeni sekmede aç" className="footer-social-link">
+              <a href="https://www.facebook.com/fixokuakademi" target="_blank" rel="noopener noreferrer" aria-label="Fixoku Akademi Facebook sayfasını yeni sekmede aç" className="footer-social-link">
                 <svg viewBox="0 0 24 24" fill="none">
                   <path
                     d="M13.2 21v-7h2.4l.4-2.8h-2.8V9.4c0-.8.2-1.4 1.4-1.4H16V5.4c-.2 0-.9-.1-1.8-.1-1.8 0-3.1 1.1-3.1 3.2v1.8H8.8V14H11v7h2.2Z"
@@ -135,7 +135,7 @@ function Footer({ showCta = true }) {
                 </svg>
               </a>
 
-              <a href="https://www.linkedin.com/company/fixoku" target="_blank" rel="noopener noreferrer" aria-label="Fixoku LinkedIn sayfasını yeni sekmede aç" className="footer-social-link">
+              <a href="https://www.linkedin.com/company/fixoku" target="_blank" rel="noopener noreferrer" aria-label="Fixoku Akademi LinkedIn sayfasını yeni sekmede aç" className="footer-social-link">
                 <svg viewBox="0 0 24 24" fill="none">
                   <path
                     d="M6.2 8.8H3.4V20h2.8V8.8Zm.2-3.4A1.6 1.6 0 1 1 3.2 5.4a1.6 1.6 0 0 1 3.2 0ZM20.6 13.1c0-3.3-1.8-4.8-4.2-4.8-1.9 0-2.8 1.1-3.3 1.8v-1.5h-2.7V20h2.8v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h2.8v-6.9Z"
@@ -179,10 +179,10 @@ function Footer({ showCta = true }) {
               </span>
               <div className="footer-contact-details">
                 <span className="footer-contact-label">{contactPhones.mobile.label}</span>
-                <a href={contactPhones.mobile.telUri} aria-label="Fixoku cep telefonunu ara" data-analytics-placement="footer" data-cta-id="footer-mobile-phone">
+                <a href={contactPhones.mobile.telUri} aria-label="Fixoku Akademi cep telefonunu ara" data-analytics-placement="footer" data-cta-id="footer-mobile-phone">
                   {contactPhones.mobile.display}
                 </a>
-                <a href={`${contactPhones.mobile.whatsappUrl}?text=${encodeURIComponent("Merhaba Fixoku, internet siteniz üzerinden size ulaşıyorum. Eğitimleriniz ve hizmetleriniz hakkında bilgi ve destek almak istiyorum. Yardımcı olabilir misiniz?")}`} target="_blank" rel="noopener noreferrer" aria-label="Fixoku WhatsApp destek hattını aç" data-analytics-placement="footer" data-cta-id="footer-whatsapp">
+                <a href={`${contactPhones.mobile.whatsappUrl}?text=${encodeURIComponent("Merhaba Fixoku Akademi, internet siteniz üzerinden size ulaşıyorum. Eğitimleriniz ve hizmetleriniz hakkında bilgi ve destek almak istiyorum. Yardımcı olabilir misiniz?")}`} target="_blank" rel="noopener noreferrer" aria-label="Fixoku Akademi WhatsApp destek hattını aç" data-analytics-placement="footer" data-cta-id="footer-whatsapp">
                   WhatsApp üzerinden yazın
                 </a>
               </div>
@@ -200,7 +200,7 @@ function Footer({ showCta = true }) {
               </span>
               <div className="footer-contact-details">
                 <span className="footer-contact-label">{contactPhones.office.label}</span>
-                <a href={contactPhones.office.telUri} aria-label="Fixoku ofis telefonunu ara" data-analytics-placement="footer" data-cta-id="footer-office-phone">
+                <a href={contactPhones.office.telUri} aria-label="Fixoku Akademi ofis telefonunu ara" data-analytics-placement="footer" data-cta-id="footer-office-phone">
                   {contactPhones.office.display}
                 </a>
               </div>
@@ -247,8 +247,8 @@ function Footer({ showCta = true }) {
       <div className="footer-bottom">
         <div className="footer-bottom-inner">
           <div className="footer-legal-copy">
-            <p>© 2026 Fixoku. Tüm hakları saklıdır.</p>
-            <p className="footer-agency-text">Fixoku, Mavi Yeşil Ajans kuruluşudur.</p>
+            <p>© 2026 Fixoku Akademi. Tüm hakları saklıdır.</p>
+            <p className="footer-agency-text">Fixoku Akademi, Mavi Yeşil Ajans kuruluşudur.</p>
             <p className="footer-legal-name">
               Fixoku Yayınları — Mavi Yeşil Ajans
             </p>

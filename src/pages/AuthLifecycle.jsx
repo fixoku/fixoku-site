@@ -37,7 +37,7 @@ function Shell({ title, description, children }) {
   const path = location.pathname;
   const owner = new URLSearchParams(location.search).get("alan") === "owner";
   const unified = ["/ogrenci-girisi", "/ogretmen-girisi", "/ogrenci-kayit", "/ogretmen-basvuru", "/sifremi-unuttum", "/sifre-sifirla"].includes(path);
-  if (!unified) return <main className="fixoku-login-page auth-lifecycle-page"><section className="fixoku-login-card auth-lifecycle-card"><div className="fixoku-login-logo"><img src="/siyah-logo-fixoku.png" alt="Fixoku" /></div><h1>{title}</h1>{description && <p>{description}</p>}{children}</section></main>;
+  if (!unified) return <main className="fixoku-login-page auth-lifecycle-page"><section className="fixoku-login-card auth-lifecycle-card"><div className="fixoku-login-logo"><img src="/siyah-logo-fixoku.png" alt="Fixoku Akademi" /></div><h1>{title}</h1>{description && <p>{description}</p>}{children}</section></main>;
   const trainer = !owner && (path === "/ogretmen-girisi" || path === "/ogretmen-basvuru" || new URLSearchParams(location.search).get("alan") === "egitmen");
   const loginPath = owner ? "/seniseviim" : trainer ? "/ogretmen-girisi" : "/ogrenci-girisi";
   const registerPath = trainer ? "/ogretmen-basvuru" : "/ogrenci-kayit";
@@ -46,9 +46,9 @@ function Shell({ title, description, children }) {
   const isRegistration = path === "/ogrenci-kayit" || path === "/ogretmen-basvuru";
 
   return <main className="fixoku-login-page auth-lifecycle-page fixu-page">
-    <section className="fixu-layout" aria-label="Fixoku güvenli giriş ve üyelik merkezi">
+    <section className="fixu-layout" aria-label="Fixoku Akademi güvenli giriş ve üyelik merkezi">
       <aside className="fixu-aside">
-        <img className="fixu-aside-logo" src="/fixoku-giris-beyaz-logo.png" alt="Fixoku - Okuyan, Anlayan, Gelişen Nesiller" />
+        <img className="fixu-aside-logo" src="/fixoku-giris-beyaz-logo.png" alt="Fixoku Akademi - Okuyan, Anlayan, Gelişen Nesiller" />
         <div className="fixu-aside-role"><span className="fixu-aside-icon"><AuthRoleIcon trainer={trainer} /></span><strong>{owner ? "Owner alanı" : trainer ? "Eğitmen alanı" : "Öğrenci alanı"}</strong></div>
         <h2>{owner ? "Yönetici erişiminizi güvenle yönetin." : trainer ? "Eğitim süreçlerinizi tek merkezden yönetin." : "Derslerinizi, paketlerinizi ve gelişiminizi tek yerden takip edin."}</h2>
         <p>{owner ? "Şifre sıfırlama bağlantısı yalnızca hesabınızın e-posta adresine gönderilir." : trainer ? "Öğrencilerinizi, atamalarınızı ve uzmanlık alanlarınızı kolayca yönetin." : "Öğrenci panelinizden tüm eğitim sürecinizi kolayca yönetin."}</p>

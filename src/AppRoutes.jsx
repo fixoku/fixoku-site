@@ -3,6 +3,7 @@ import "./platform/student/child-profiles-021a.css";
 import { Suspense } from "react";
 import ConsentManager from "./martech/ConsentManager.jsx";
 import "./martech/events.js";
+import "./martech/aiReferral.js";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import App from "./App.jsx";
 import SeoRouteManager from "./components/seo/Seo.jsx";

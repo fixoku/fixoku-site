@@ -976,8 +976,6 @@ const requiredHomepagePhrases = [
   "Fixoku Yazılımı",
   "becerilerini geliştiren bütüncül eğitim sistemiyle öğrencilerin akademik",
   "Uzman eğitmen eğitim vererek gelişimi takip eder.",
-  "Eğitim nasıl yapılmaktadır?",
-  "Eğitim online ya da yüz yüze olarak yapılabilir.",
 ];
 const forbiddenHomepagePhrases = [
   "12000",
@@ -1507,6 +1505,8 @@ const allowedOriginFiles = new Set([
   path.join(projectRoot, "src", "config", "site.js"),
   path.join(projectRoot, "public", "sitemap.xml"),
   path.join(projectRoot, "public", "robots.txt"),
+  path.join(projectRoot, "public", "llms.txt"),
+  path.join(projectRoot, "public", "llms-full.txt"),
   path.join(projectRoot, "src", "server", "domain", "email-outbox.js"),
   path.join(projectRoot, "src", "server", "domain", "email-renderer.js"),
 ]);

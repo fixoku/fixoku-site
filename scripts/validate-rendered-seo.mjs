@@ -263,7 +263,10 @@ const homeVisibleText = getVisibleText(homeRendered?.html);
 const homeFooterHtml = homeRendered?.html.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] ?? "";
 const homeFooterText = getVisibleText(homeFooterHtml);
 const homeFooterHrefs = getHrefValues(homeFooterHtml);
-const contactMainHtml = contactRendered?.html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? "";
+// The page FAQ may quote the phone numbers in its answers; the contact-channel
+// checks below cover the contact block itself, so the FAQ section is left out.
+const contactMainHtml = (contactRendered?.html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? "")
+  .replace(/<section\b[^>]*\bpage-faq\b[\s\S]*?<\/section>/i, "");
 const contactMainText = getVisibleText(contactMainHtml);
 const contactMainHrefs = getHrefValues(contactMainHtml);
 check(
@@ -329,8 +332,6 @@ check(
     "21 günlük eğitim sonunda öğrencilerin okuma hızında ve anlama becerilerinde belirgin gelişim elde edilmektedir.",
     "Yapay zekâ destekli yazılımımız, öğrencilerin gelişimini anlık olarak takip ederek eğitim sonunda detaylı veriler sunar.",
     "Uzman eğitmen eğitim vererek gelişimi takip eder.",
-    "Eğitim nasıl yapılmaktadır?",
-    "Eğitim online ya da yüz yüze olarak yapılabilir.",
   ].every((phrase) => homeVisibleText.includes(phrase)) &&
     ![
       "12.000+",

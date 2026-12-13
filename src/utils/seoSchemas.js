@@ -5,7 +5,7 @@ import { faqsFromSections, getPageFaqs } from "../data/seoFaqs.js";
 export const SEO_OG_IMAGE_PATH = "/brand/fixoku-og-1200x630.jpg";
 export const SEO_OG_IMAGE_ALT = "Fixoku hızlı okuma, anlama, dikkat ve odaklanma eğitimi";
 const CONTENT_DATE_PUBLISHED = "2026-07-19";
-const CONTENT_DATE_MODIFIED = "2026-12-11";
+const CONTENT_DATE_MODIFIED = "2026-12-13";
 
 const organizationRef = () => ({ "@id": `${buildSiteUrl("/")}#organization` });
 
@@ -27,7 +27,7 @@ function buildFaqSchema(route) {
     mainEntity: faqs.map((item) => ({
       "@type": "Question",
       name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
+      acceptedAnswer: { "@type": "Answer", text: item.list?.length ? `${item.a} ${item.list.join(" ")}` : item.a },
     })),
   };
 }

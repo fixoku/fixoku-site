@@ -9,7 +9,7 @@ export const CANONICAL_EVENTS = [
   "institution_application_submit", "student_package_interest", "start_test", "complete_test",
   "attention_test_start", "attention_test_complete", "attention_test_result_view",
   "reading_test_start", "reading_test_complete", "reading_test_result_view",
-  "digital_content_interest", "account_verified",
+  "digital_content_interest", "account_verified", "ai_referral",
 ];
 
 const EVENT_ALIASES = Object.freeze({
@@ -29,7 +29,7 @@ const EVENT_CATEGORY = {
   institution_application_submit: "analytics", student_package_interest: "analytics", start_test: "analytics", complete_test: "analytics",
   attention_test_start: "analytics", attention_test_complete: "analytics", attention_test_result_view: "analytics",
   reading_test_start: "analytics", reading_test_complete: "analytics", reading_test_result_view: "analytics",
-  digital_content_interest: "analytics", account_verified: "analytics",
+  digital_content_interest: "analytics", account_verified: "analytics", ai_referral: "analytics",
 };
 
 const ATTRIBUTION_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid", "fbclid", "ttclid"];
@@ -46,6 +46,12 @@ export function createAnonymousId() {
 }
 
 function normalizeEventName(event) { return EVENT_ALIASES[event] || event; }
+
+// Set by aiReferral.js when the session started from an AI assistant; every
+// later event carries it so AI-originated conversions can be segmented.
+function sessionAiPlatform(target) {
+  try { return JSON.parse(target?.sessionStorage?.getItem("fixoku_ai_referral") || "null")?.ai_platform || ""; } catch { return ""; }
+}
 
 export function captureAttribution({ location = globalThis.location, storage, consent } = {}) {
   const receipt = consent || readConsent();
@@ -109,6 +115,7 @@ export function createEvent(event, properties = {}, { target = globalThis, sourc
     source,
     source_page: context.page_path,
     consent_state: { ...categories },
+    ...(categories.analytics && sessionAiPlatform(target) ? { ai_platform: sessionAiPlatform(target) } : {}),
     ...(includeAttribution && categories.analytics ? { attribution: getAttribution({ location: target?.location, storage: target?.localStorage, consent: receipt }) } : {}),
   };
   envelope.event_timestamp = envelope.event_time;

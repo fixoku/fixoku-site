@@ -14,6 +14,7 @@ export default function PageFaq({ path, title = "Sık Sorulan Sorular" }) {
           <details className="page-faq-item" key={item.q}>
             <summary><h3>{item.q}</h3></summary>
             <p>{item.a}</p>
+            {item.list?.length > 0 && <ul>{item.list.map((line) => <li key={line}>{line}</li>)}</ul>}
           </details>
         ))}
       </div>

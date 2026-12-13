@@ -1252,7 +1252,7 @@ function App() {
               </span>
               <span className="faq-toggle" />
             </summary>
-            <div className="faq-answer">{item.a}</div>
+            <div className="faq-answer">{item.a}{item.list?.length > 0 && <ul>{item.list.map((line) => <li key={line}>{line}</li>)}</ul>}</div>
           </details>
         ))}
       </div>

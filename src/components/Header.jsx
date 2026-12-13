@@ -42,6 +42,7 @@ const desktopIconPaths = {
   trainer: <><circle cx="8" cy="8" r="3.2" /><circle cx="16" cy="7" r="2.8" /><path d="M3 20c.7-4 2.7-6 5-6s4.3 2 5 6" /><path d="M13.5 14.6c.8-.6 1.6-.9 2.7-.9 2 0 3.8 1.8 4.4 5.5" /></>,
   question: <><circle cx="12" cy="12" r="9" /><path d="M9.7 9a2.5 2.5 0 1 1 4.4 1.7c-.8.8-1.6 1.2-1.8 2.5" /><path d="M12 17h.01" /></>,
   message: <><path d="M4 5h16v11H8l-4 4V5Z" /><path d="M8 9h8M8 12h5" /></>,
+  phone: <path d="M6 3.5h3.2l1.8 4.6-2.3 1.5a11.5 11.5 0 0 0 5.7 5.7l1.5-2.3 4.6 1.8V18a2.5 2.5 0 0 1-2.5 2.5C10.3 20.5 3.5 13.7 3.5 6A2.5 2.5 0 0 1 6 3.5Z" />,
 };
 
 const BLOG_PATH = "/blog";
@@ -114,7 +115,11 @@ const desktopMenuItems = [
     key: "kurumsal",
     label: "KURUMSAL",
     to: CORPORATE_HUB_PATH,
-    items: corporateMenuItems,
+    items: [
+      ...corporateMenuItems,
+      { label: "Eğitimleri İncele", to: TRAINING_HUB_PATH, icon: "book" },
+      { label: "İletişim", to: "/iletisim", icon: "phone" },
+    ],
   },
 ];
 
@@ -191,6 +196,7 @@ function DesktopDropdownIcon({ type }) {
 function MobileIcon({ type }) {
   const common = { stroke: "currentColor", strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round" };
   const icons = {
+    catalog: <><rect x="4" y="4" width="7" height="7" rx="1.6" {...common} /><rect x="13" y="4" width="7" height="7" rx="1.6" {...common} /><rect x="4" y="13" width="7" height="7" rx="1.6" {...common} /><rect x="13" y="13" width="7" height="7" rx="1.6" {...common} /></>,
     home: <><path d="M3 11.5 12 4l9 7.5" {...common} /><path d="M5.5 10.5V20h13v-9.5" {...common} /><path d="M9.5 20v-5h5v5" {...common} /></>,
     book: <><path d="M5 5h7a4 4 0 0 1 4 4v10H9a4 4 0 0 0-4-4V5Z" {...common} /><path d="M5 5v14M16 9h3v10h-3" {...common} /></>,
     spark: <path d="M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3Z" {...common} />,
@@ -452,12 +458,10 @@ function Header() {
                   )}
                 </div>
               ))}
-              <Link to="/iletisim" className="nav-link contact-nav-link">İLETİŞİM</Link>
             </nav>
 
             <div className="top-actions">
-              <Link to={TRAINING_HUB_PATH} className="action-btn store-btn">Eğitimleri İncele</Link>
-              <Link to="/egitim-paketleri" className="action-btn purchase-btn">Satın Al</Link>
+              <Link to="/egitim-paketleri" className="action-btn purchase-btn">Eğitim Paketleri</Link>
               <Link to="/giris" className="action-btn login-btn">Giriş Yap</Link>
             </div>
           </div>
@@ -543,15 +547,18 @@ function Header() {
                 </div>
               ))}
 
+              <Link to={TRAINING_HUB_PATH} className={`mobile-main-link ${location.pathname === TRAINING_HUB_PATH ? "is-active" : ""}`} onClick={closeMobileMenu}>
+                <span className="mobile-main-icon"><MobileIcon type="catalog" /></span><span>Eğitimleri İncele</span>
+              </Link>
+
               <Link to="/iletisim" className={`mobile-main-link ${location.pathname === "/iletisim" ? "is-active" : ""}`} onClick={closeMobileMenu}>
                 <span className="mobile-main-icon"><MobileIcon type="phone" /></span><span>İletişim</span>
               </Link>
             </nav>
 
             <div className="mobile-actions">
-              <Link to={TRAINING_HUB_PATH} className="action-btn store-btn" onClick={closeMobileMenu}>Eğitimleri İncele</Link>
-              <Link to="/egitim-paketleri" className="action-btn purchase-btn">Satın Al</Link>
-              <Link to="/giris" className="action-btn login-btn">Giriş Yap</Link>
+              <Link to="/egitim-paketleri" className="action-btn purchase-btn" onClick={closeMobileMenu}>Eğitim Paketleri</Link>
+              <Link to="/giris" className="action-btn login-btn" onClick={closeMobileMenu}>Giriş Yap</Link>
             </div>
 
             <div className="mobile-menu-contact">
@@ -1460,8 +1467,7 @@ function Header() {
         @media (min-width: 1101px) {
           .glass-menu .nav { gap: 0; justify-content: flex-start; }
           .glass-menu .nav-item { display: flex; align-items: center; }
-          .glass-menu .nav-item + .nav-item::before,
-          .glass-menu .nav-item + .contact-nav-link::before {
+          .glass-menu .nav-item + .nav-item::before {
             content: "";
             position: absolute;
             left: 0;
@@ -1482,8 +1488,6 @@ function Header() {
             line-height: 1;
           }
           .glass-menu .nav-item:first-child .nav-link { margin-left: 0; }
-          .glass-menu .contact-nav-link { position: relative; margin-left: 11px; }
-          .glass-menu .contact-nav-link::before { left: -11px !important; }
           .nav-caret-svg { flex-shrink: 0; opacity: .55; transition: transform .22s ease, opacity .22s ease; }
           .glass-menu .nav-link:hover .nav-caret-svg,
           .glass-menu .nav-link[aria-expanded="true"] .nav-caret-svg { opacity: 1; }
@@ -1491,47 +1495,76 @@ function Header() {
         }
         @media (min-width: 1101px) {
           .glass-menu .nav-item { flex: 1 0 auto; justify-content: center; }
-          .glass-menu .contact-nav-link { flex: 0 0 auto; }
-        }
-        /* Dar masaüstünde: üstte Eğitimleri İncele, altta Satın Al + Giriş Yap */
-        @media (min-width: 1101px) and (max-width: 1799px) {
-          .glass-menu .top-actions {
-            display: grid !important;
-            grid-template-columns: auto auto;
-            gap: 5px;
-          }
-          .glass-menu .top-actions .action-btn {
-            display: inline-flex !important;
-            align-items: center;
-            justify-content: center;
-            padding: 7px 14px !important;
-            font-size: 11.5px !important;
-            line-height: 1.1;
-          }
-          .glass-menu .top-actions .store-btn { grid-column: 1 / -1; }
         }
         @media (min-width: 1400px) {
           .glass-topbar .topbar-wrap,
           .desktop-logo-wrap { max-width: 1500px; }
         }
-        @media (min-width: 1800px) {
-          .glass-topbar .topbar-wrap,
-          .desktop-logo-wrap { max-width: 1680px; }
-        }
         @media (min-width: 1101px) and (max-width: 1499px) {
           .glass-menu .nav-link { margin: 0 3px; padding: 9px 8px; font-size: 11.5px; gap: 5px; }
-          .glass-menu .contact-nav-link { margin-left: 8px; }
-          .glass-menu .contact-nav-link::before { left: -8px !important; }
         }
         @media (min-width: 1101px) and (max-width: 1219px) {
           .glass-menu .nav-link { margin: 0 2px; padding: 8px 6px; font-size: 10.5px; gap: 4px; letter-spacing: .1px; }
-          .glass-menu .contact-nav-link { margin-left: 6px; }
-          .glass-menu .contact-nav-link::before { left: -6px !important; }
         }
         @media (min-width: 1101px) and (max-width: 1159px) {
           .glass-menu .nav-link { padding: 8px 5px; font-size: 10px; }
         }
 
+        /* FIXOKU_HEADER_BUTTONS: Eğitim Paketleri (büyük, turuncu) + Giriş Yap (mor), aynı yükseklik */
+        @media (min-width: 1101px) {
+          .glass-menu .top-actions { display: flex !important; gap: 10px; }
+          .glass-menu .top-actions .action-btn {
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            height: 48px;
+            border-radius: 999px;
+            line-height: 1;
+            white-space: nowrap;
+          }
+          .glass-menu .top-actions .purchase-btn {
+            padding: 0 26px !important;
+            font-size: 15px !important;
+            font-weight: 900 !important;
+            box-shadow: 0 12px 26px rgba(243, 112, 33, .32) !important;
+          }
+          .glass-menu .top-actions .login-btn {
+            padding: 0 22px !important;
+            font-size: 14px !important;
+            font-weight: 800 !important;
+            background: linear-gradient(135deg, #7c43ff, #5127d9) !important;
+            color: #fff !important;
+            border: none !important;
+            box-shadow: 0 12px 26px rgba(81, 39, 217, .26) !important;
+          }
+        }
+        @media (min-width: 1101px) and (max-width: 1399px) {
+          .glass-menu .top-actions { gap: 8px; }
+          .glass-menu .top-actions .action-btn { height: 44px; }
+          .glass-menu .top-actions .purchase-btn { padding: 0 18px !important; font-size: 13.5px !important; }
+          .glass-menu .top-actions .login-btn { padding: 0 16px !important; font-size: 13px !important; }
+        }
+        @media (min-width: 1101px) and (max-width: 1219px) {
+          .glass-menu .top-actions { gap: 6px; }
+          .glass-menu .top-actions .action-btn { height: 42px; }
+          .glass-menu .top-actions .purchase-btn { padding: 0 14px !important; font-size: 12.5px !important; }
+          .glass-menu .top-actions .login-btn { padding: 0 12px !important; font-size: 12px !important; }
+        }
+        /* Mobil çekmece: Eğitim Paketleri turuncu (masaüstüyle aynı), Giriş Yap mor */
+        @media (max-width: 1100px) {
+          .mobile-actions .purchase-btn {
+            background: linear-gradient(135deg, #ff8a00, #f37021) !important;
+            color: #fff !important;
+            border: none !important;
+            box-shadow: 0 10px 24px rgba(243, 112, 33, .3) !important;
+          }
+          .mobile-actions .login-btn {
+            background: linear-gradient(135deg, #7c43ff, #5127d9) !important;
+            color: #fff !important;
+            border: none !important;
+            box-shadow: 0 10px 24px rgba(81, 39, 217, .26) !important;
+          }
+        }
       `)}</style>
     </>
   );

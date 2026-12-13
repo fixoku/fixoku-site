@@ -15,6 +15,21 @@ import { INSTITUTION_READING_LANDING_PATH } from "../data/institutionReadingLand
 import { INSTRUCTOR_READING_LANDING_PATH } from "../data/instructorReadingLanding.js";
 import TopAchievementBanner from "./TopAchievementBanner.jsx";
 
+// Strip comments and collapse whitespace in the inline header styles (cached per string).
+const inlineCssCache = new Map();
+function minifyInlineCss(css) {
+  let out = inlineCssCache.get(css);
+  if (out === undefined) {
+    out = css
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\s+/g, " ")
+      .replace(/\s*([{};])\s*/g, "$1")
+      .trim();
+    inlineCssCache.set(css, out);
+  }
+  return out;
+}
+
 const desktopIconPaths = {
   book: <><path d="M5 5.8C5 4.8 5.8 4 6.8 4H11c1.4 0 2.6.5 3.5 1.3A5.2 5.2 0 0 1 18 4h.7c1 0 1.8.8 1.8 1.8V19c0 .6-.4 1-1 1h-1.8c-1.2 0-2.3.4-3.2 1.1A5.5 5.5 0 0 0 11 20H6.8C5.8 20 5 19.2 5 18.2V5.8Z" /><path d="M14.5 5.3v15.6" /></>,
   speed: <><path d="M4 14a8 8 0 1 1 16 0" /><path d="M12 14l4-5" /><path d="M7.5 14h9" /></>,
@@ -202,7 +217,7 @@ function WhatsAppIcon() {
 function Header() {
   const location = useLocation();
   const isHomePath = location.pathname === "/";
-  const headerLogoSrc = (isHomePath || location.pathname === "/hizli-okuma-egitmeni-ol" || location.pathname === "/iletisim") ? "/logo-fixoku.png" : "/siyah-logo-fixoku.png";
+  const headerLogoSrc = (isHomePath || location.pathname === "/hizli-okuma-egitmeni-ol" || location.pathname === "/iletisim") ? "/logo-fixoku.webp" : "/siyah-logo-fixoku.webp";
   const [desktopActiveMenu, setDesktopActiveMenu] = useState("");
   const [mobileActiveMenu, setMobileActiveMenu] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -544,7 +559,7 @@ function Header() {
         <Link to={TRAINING_HUB_PATH} className={location.pathname.startsWith(TRAINING_HUB_PATH) ? "is-active" : ""}><MobileIcon type="book" /><span>Eğitimler</span></Link>
       </nav>
 
-      <style>{`
+      <style>{minifyInlineCss(`
         .mobile-top-header,
         .mobile-topbar,
         .mobile-bottom-nav,
@@ -1430,7 +1445,7 @@ function Header() {
           }
         }
 
-      `}</style>
+      `)}</style>
     </>
   );
 }

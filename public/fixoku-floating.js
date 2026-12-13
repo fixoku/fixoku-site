@@ -127,6 +127,8 @@
     // Native link click: preserve existing site's delegated conversion tracking.
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.open)handleOpen();});
-  function mount(){if(!document.body)return;document.body.append(root);render();refreshVisibility();window.addEventListener('scroll',refreshVisibility,{passive:true});const observe=new MutationObserver(refreshVisibility);observe.observe(document.getElementById('root')||document.body,{subtree:true,childList:true});window.addEventListener('popstate',refreshVisibility);}
+  let refreshQueued=0;
+  function scheduleRefresh(){if(refreshQueued)return;refreshQueued=requestAnimationFrame(()=>{refreshQueued=0;refreshVisibility();});}
+  function mount(){if(!document.body)return;root.style.display=activePath()?'':'none';document.body.append(root);render();scheduleRefresh();window.addEventListener('scroll',scheduleRefresh,{passive:true});const observe=new MutationObserver(scheduleRefresh);observe.observe(document.getElementById('root')||document.body,{subtree:true,childList:true});window.addEventListener('popstate',scheduleRefresh);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();

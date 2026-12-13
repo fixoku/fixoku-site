@@ -95,7 +95,7 @@ function Footer({ showCta = true }) {
         <div className="footer-main-inner">
           <div className="footer-brand">
             <Link to="/" className="footer-logo" aria-label="Fixoku Ana Sayfa">
-              <img src="/logo-fixoku.png" alt="Fixoku Logo" width="250" height="150" loading="lazy" decoding="async" />
+              <img src="/logo-fixoku.webp" alt="Fixoku Logo" width="250" height="150" loading="lazy" decoding="async" />
             </Link>
 
             <p className="footer-brand-subtitle">YENİ NESİL AKADEMİK GELİŞİM SİSTEMİ</p>

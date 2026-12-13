@@ -432,11 +432,11 @@ function Header() {
                       aria-haspopup="menu"
                       aria-expanded={desktopActiveMenu === menu.key}
                     >
-                      {menu.label}<span className="nav-caret" aria-hidden="true">▾</span>
+                      {menu.label}<svg className="nav-caret-svg" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     </Link>
                   ) : (
                     <button type="button" className="nav-link" aria-expanded={desktopActiveMenu === menu.key}>
-                      {menu.label}<span className="nav-caret" aria-hidden="true">▾</span>
+                      {menu.label}<svg className="nav-caret-svg" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     </button>
                   )}
 
@@ -1454,6 +1454,82 @@ function Header() {
             left: auto !important;
             right: 0 !important;
           }
+        }
+
+        /* FIXOKU_MENU_SPACING: menü başlıkları arasında net boşluk ve ayırıcı */
+        @media (min-width: 1101px) {
+          .glass-menu .nav { gap: 0; justify-content: flex-start; }
+          .glass-menu .nav-item { display: flex; align-items: center; }
+          .glass-menu .nav-item + .nav-item::before,
+          .glass-menu .nav-item + .contact-nav-link::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 1px;
+            height: 18px;
+            transform: translateY(-50%);
+            background: rgba(66, 17, 95, .16);
+            pointer-events: none;
+          }
+          .glass-menu .nav-link {
+            gap: 6px;
+            margin: 0 5px;
+            padding: 10px 11px;
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: .2px;
+            line-height: 1;
+          }
+          .glass-menu .nav-item:first-child .nav-link { margin-left: 0; }
+          .glass-menu .contact-nav-link { position: relative; margin-left: 11px; }
+          .glass-menu .contact-nav-link::before { left: -11px !important; }
+          .nav-caret-svg { flex-shrink: 0; opacity: .55; transition: transform .22s ease, opacity .22s ease; }
+          .glass-menu .nav-link:hover .nav-caret-svg,
+          .glass-menu .nav-link[aria-expanded="true"] .nav-caret-svg { opacity: 1; }
+          .glass-menu .nav-link[aria-expanded="true"] .nav-caret-svg { transform: rotate(180deg); }
+        }
+        @media (min-width: 1101px) {
+          .glass-menu .nav-item { flex: 1 0 auto; justify-content: center; }
+          .glass-menu .contact-nav-link { flex: 0 0 auto; }
+        }
+        /* Dar masaüstünde: üstte Eğitimleri İncele, altta Satın Al + Giriş Yap */
+        @media (min-width: 1101px) and (max-width: 1799px) {
+          .glass-menu .top-actions {
+            display: grid !important;
+            grid-template-columns: auto auto;
+            gap: 5px;
+          }
+          .glass-menu .top-actions .action-btn {
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 14px !important;
+            font-size: 11.5px !important;
+            line-height: 1.1;
+          }
+          .glass-menu .top-actions .store-btn { grid-column: 1 / -1; }
+        }
+        @media (min-width: 1400px) {
+          .glass-topbar .topbar-wrap,
+          .desktop-logo-wrap { max-width: 1500px; }
+        }
+        @media (min-width: 1800px) {
+          .glass-topbar .topbar-wrap,
+          .desktop-logo-wrap { max-width: 1680px; }
+        }
+        @media (min-width: 1101px) and (max-width: 1499px) {
+          .glass-menu .nav-link { margin: 0 3px; padding: 9px 8px; font-size: 11.5px; gap: 5px; }
+          .glass-menu .contact-nav-link { margin-left: 8px; }
+          .glass-menu .contact-nav-link::before { left: -8px !important; }
+        }
+        @media (min-width: 1101px) and (max-width: 1219px) {
+          .glass-menu .nav-link { margin: 0 2px; padding: 8px 6px; font-size: 10.5px; gap: 4px; letter-spacing: .1px; }
+          .glass-menu .contact-nav-link { margin-left: 6px; }
+          .glass-menu .contact-nav-link::before { left: -6px !important; }
+        }
+        @media (min-width: 1101px) and (max-width: 1159px) {
+          .glass-menu .nav-link { padding: 8px 5px; font-size: 10px; }
         }
 
       `)}</style>

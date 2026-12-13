@@ -16321,3 +16321,31 @@ iframe {
 /* Contact form placeholder uses the page font */
 .contact-form textarea { font-family: inherit; }
 /* FIXOKU MOBILE UX R2 END */
+
+/* FIXOKU: içerik sayfalarına (hızlı okuma, dikkat, Fixoku Akademi eğitimi) gömülen ücretsiz testler. */
+.free-tests-section.content-assessment-tests {
+  margin: 28px 0;
+  padding: 0;
+  border-radius: 28px;
+  overflow: hidden;
+}
+.content-assessment-tests .free-tests-bg {
+  padding: 34px 20px 30px;
+}
+.content-assessment-tests .free-tests-title {
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+.content-assessment-tests .free-tests-cards {
+  display: grid;
+  margin-bottom: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+.content-assessment-tests .free-test-card {
+  width: auto;
+  max-width: none;
+  margin: 0;
+}

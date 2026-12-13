@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createAnonymousId, pushEvent } from "./martech/events.js";
+import { DIFFERENCE_MASK_SEGMENTS } from "./data/attentionDifferenceMasks.js";
+import TestResultLeadForm from "./components/assessment/TestResultLeadForm.jsx";
 
 const LEVELS = [
   {
@@ -241,6 +243,15 @@ function uniqueNumberOptions(correctAnswer, minGap = 4) {
   return shuffle([...values]);
 }
 
+// Spot-the-difference: half accuracy, half how many of all differences were found,
+// so finding a single difference no longer scores 100%.
+function calculateFocusPercent(correctValue, wrongValue, totalTargets) {
+  if (!correctValue) return 0;
+  const accuracy = correctValue / (correctValue + wrongValue);
+  const coverage = totalTargets ? Math.min(1, correctValue / totalTargets) : accuracy;
+  return Math.max(0, Math.min(100, Math.round(((accuracy + coverage) / 2) * 100)));
+}
+
 function calculatePercent(correctValue, wrongValue) {
   const total = correctValue + wrongValue;
   if (!total) return 0;
@@ -362,12 +373,7 @@ export default function AttentionFocusTest({ isOpen, onClose }) {
   const [focusWrong, setFocusWrong] = useState(0);
   const [focusWarning, setFocusWarning] = useState("");
   const [missPoint, setMissPoint] = useState(null);
-  const [realDifferenceMask, setRealDifferenceMask] = useState(null);
-  const [realDifferenceError, setRealDifferenceError] = useState(false);
-  // Each picture is measured from its intrinsic ratio. The hit area and the
-  // feedback marks share this exact drawing rectangle, not the outer card.
-  const [focusLeftPictureRatio, setFocusLeftPictureRatio] = useState(1);
-  const [focusRightPictureRatio, setFocusRightPictureRatio] = useState(1);
+  const foundDifferencesRef = useRef([]);
 
   const [trackTimeLeft, setTrackTimeLeft] = useState(TRACK_TOTAL_SECONDS);
   const [trackPhase, setTrackPhase] = useState("show");
@@ -419,7 +425,6 @@ export default function AttentionFocusTest({ isOpen, onClose }) {
     studentClass: "",
     city: "",
   });
-  const [showAttentionPhoneNumber, setShowAttentionPhoneNumber] = useState(false);
   const attentionSessionId = useRef(null);
 
   useEffect(() => {
@@ -437,6 +442,23 @@ export default function AttentionFocusTest({ isOpen, onClose }) {
   const currentFocusSet = focusSets[focusSetIndex] || focusSets[0];
   const realDifferenceConfig = REAL_DIFFERENCE_MASKS[currentFocusSet?.right];
   const realDifferenceTargets = realDifferenceConfig?.targets || [];
+  // The hit map is built from bundled data, never read back from a canvas,
+  // so colour management or canvas quirks in any browser cannot change it.
+  const realDifferenceMask = useMemo(() => {
+    const right = currentFocusSet?.right;
+    const config = REAL_DIFFERENCE_MASKS[right];
+    const segments = DIFFERENCE_MASK_SEGMENTS[right];
+    if (!config || !segments) return null;
+    const cells = new Uint8Array(config.width * config.height);
+    for (let i = 0; i + 3 < segments.length; i += 4) {
+      const rowStart = segments[i] * config.width;
+      cells.fill(segments[i + 3], rowStart + segments[i + 1], rowStart + segments[i + 2] + 1);
+    }
+    return { right, cells, width: config.width, height: config.height };
+  }, [currentFocusSet]);
+  const realDifferenceError = !realDifferenceMask;
+  const focusTotalTargets = focusSets.reduce((total, set) => total + (REAL_DIFFERENCE_MASKS[set.right]?.targets.length || 0), 0);
+  const focusPictureRatio = realDifferenceConfig ? realDifferenceConfig.width / realDifferenceConfig.height : 0.64;
 
   const currentNumberCount = selectedLevel.rounds[roundIndex] || selectedLevel.rounds[0];
   const progress = useMemo(() => ((TOTAL_SECONDS - timeLeft) / TOTAL_SECONDS) * 100, [timeLeft]);
@@ -514,7 +536,6 @@ export default function AttentionFocusTest({ isOpen, onClose }) {
       studentClass: "",
       city: "",
     });
-    setShowAttentionPhoneNumber(false);
   };
 
   const closeModal = () => {
@@ -766,50 +787,14 @@ export default function AttentionFocusTest({ isOpen, onClose }) {
   }, [screen, paused, textPhase, textRound]);
 
   useEffect(() => {
-    let cancelled = false;
-    setRealDifferenceMask(null);
-    setRealDifferenceError(false);
-    const entry = REAL_DIFFERENCE_MASKS[currentFocusSet?.right];
-    if (!entry) {
-      setRealDifferenceError(true);
-      return undefined;
-    }
-    const image = new Image();
-    image.onload = () => {
-      if (cancelled) return;
-      try {
-        const canvas = document.createElement("canvas");
-        canvas.width = entry.width;
-        canvas.height = entry.height;
-        const context = canvas.getContext("2d", { willReadFrequently: true });
-        if (!context) throw new Error("Görsel işleme başlatılamadı");
-        context.drawImage(image, 0, 0, entry.width, entry.height);
-        const pixels = context.getImageData(0, 0, entry.width, entry.height).data;
-        setRealDifferenceMask({
-          right: currentFocusSet.right,
-          pixels,
-          width: entry.width,
-          height: entry.height,
-        });
-      } catch {
-        if (!cancelled) setRealDifferenceError(true);
-      }
-    };
-    image.onerror = () => {
-      if (!cancelled) setRealDifferenceError(true);
-    };
-    image.src = `${entry.src}?v=022D`;
-    return () => {
-      cancelled = true;
-      image.onload = null;
-      image.onerror = null;
-    };
+    foundDifferencesRef.current = [];
   }, [currentFocusSet]);
 
   const startFocusGame = () => {
     setFocusSetIndex(0);
     setFocusTimeLeft(FOCUS_TOTAL_SECONDS);
     setFoundDifferences([]);
+    foundDifferencesRef.current = [];
     setFocusCorrect(0);
     setFocusWrong(0);
     setFocusWarning("");
@@ -825,31 +810,58 @@ export default function AttentionFocusTest({ isOpen, onClose }) {
     }
 
     setFocusSetIndex((value) => value + 1);
+    foundDifferencesRef.current = [];
     setFoundDifferences([]);
     setFocusWarning("");
     setMissPoint(null);
   };
 
+  const findDifferenceAt = (pixelX, pixelY) => {
+    const { cells, width, height } = realDifferenceMask;
+    const direct = cells[pixelY * width + pixelX];
+    if (direct) return direct;
+    // Finger taps are imprecise: accept the nearest difference within a small radius.
+    const radius = Math.max(4, Math.round(width * 0.035));
+    let best = 0;
+    let bestDistance = Infinity;
+    for (let dy = -radius; dy <= radius; dy += 1) {
+      const y = pixelY + dy;
+      if (y < 0 || y >= height) continue;
+      for (let dx = -radius; dx <= radius; dx += 1) {
+        const x = pixelX + dx;
+        if (x < 0 || x >= width) continue;
+        const distance = dx * dx + dy * dy;
+        if (distance > radius * radius || distance >= bestDistance) continue;
+        const value = cells[y * width + x];
+        if (value) {
+          best = value;
+          bestDistance = distance;
+        }
+      }
+    }
+    return best;
+  };
+
   const handleDifferenceClick = (event) => {
-    if (screen !== "focusGame" || paused || focusTimeLeft <= 0 || realDifferenceError) return;
-    if (!realDifferenceMask || realDifferenceMask.right !== currentFocusSet.right) return;
+    if (screen !== "focusGame" || paused || focusTimeLeft <= 0 || !realDifferenceMask) return;
+    if (realDifferenceMask.right !== currentFocusSet.right) return;
     const picture = event.currentTarget.querySelector(".attention-difference-picture");
     const rect = picture?.getBoundingClientRect();
     if (!rect || rect.width <= 0 || rect.height <= 0) return;
 
     const x = (event.clientX - rect.left) / rect.width;
     const y = (event.clientY - rect.top) / rect.height;
-    if (x < 0 || x > 1 || y < 0 || y > 1) return;
+    if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || x > 1 || y < 0 || y > 1) return;
 
     const pixelX = Math.min(realDifferenceMask.width - 1, Math.floor(x * realDifferenceMask.width));
     const pixelY = Math.min(realDifferenceMask.height - 1, Math.floor(y * realDifferenceMask.height));
-    const index = (pixelY * realDifferenceMask.width + pixelX) * 4;
-    const targetId = realDifferenceMask.pixels[index];
-    const targetIndex = targetId - 1;
+    const targetIndex = findDifferenceAt(pixelX, pixelY) - 1;
 
     if (targetIndex >= 0 && targetIndex < realDifferenceTargets.length) {
-      if (foundDifferences.includes(targetIndex)) return;
-      const nextFound = [...foundDifferences, targetIndex];
+      const alreadyFound = foundDifferencesRef.current;
+      if (alreadyFound.includes(targetIndex)) return;
+      const nextFound = [...alreadyFound, targetIndex];
+      foundDifferencesRef.current = nextFound;
       setFoundDifferences(nextFound);
       setFocusCorrect((value) => value + 1);
       setFocusWarning("");
@@ -1051,7 +1063,7 @@ export default function AttentionFocusTest({ isOpen, onClose }) {
 
   const resultItems = [
     { key: "eye", title: "Göz\nEgzersizi", icon: "eye", percent: calculatePercent(correct, wrong) },
-    { key: "focus", title: "Dikkat ve\nOdaklanma", icon: "brain", percent: calculatePercent(focusCorrect, focusWrong) },
+    { key: "focus", title: "Dikkat ve\nOdaklanma", icon: "brain", percent: calculateFocusPercent(focusCorrect, focusWrong, focusTotalTargets) },
     { key: "number", title: "Sayısal\nİşlem", icon: "puzzle", percent: calculatePercent(trackCorrect, trackWrong) },
     { key: "text", title: "Metin\nEgzersizi", icon: "text", percent: calculatePercent(textCorrect, textWrong) },
     { key: "memory", title: "Hafıza\nEgzersizi", icon: "memory", percent: calculatePercent(memoryCorrect, memoryWrong) },
@@ -1060,7 +1072,7 @@ export default function AttentionFocusTest({ isOpen, onClose }) {
     resultItems.reduce((total, item) => total + item.percent, 0) / resultItems.length
   );
   const resultNoteText = "Test sonucu öğrencinin dikkat ve bilişsel becerileri hakkında genel bir değerlendirme sunmaktadır. Sonucun doğru yorumlanması ve öğrencinin gelişim alanlarının belirlenmesi için uzman eğitmen görüşü önerilir.";
-  const attentionWhatsappMessage = `Merhaba FixOku, ben ${attentionFormData.parentName || "veli"}. ${
+  const attentionWhatsappMessage = `Merhaba Fixoku Akademi, ben ${attentionFormData.parentName || "veli"}. ${
     attentionFormData.city ? `Size ${attentionFormData.city} şehrinden yazıyorum.` : ""
   } Çocuğum için yaptığımız dikkat testi sonucunu uzman eğitmenle değerlendirmek ve gelişim planı hakkında detaylı bilgi almak isterim.
 
@@ -1333,17 +1345,14 @@ export default function AttentionFocusTest({ isOpen, onClose }) {
                 <div className="attention-difference-image">
                   <span
                     className="attention-difference-picture"
-                    style={{ "--attention-picture-ratio": focusLeftPictureRatio }}
+                    style={{ "--attention-picture-ratio": focusPictureRatio }}
                   >
                     <img
                       src={currentFocusSet.left}
                       alt="Sol resim"
-                      onLoad={(event) => {
-                        const image = event.currentTarget;
-                        if (image.naturalWidth > 0 && image.naturalHeight > 0) {
-                          setFocusLeftPictureRatio(image.naturalWidth / image.naturalHeight);
-                        }
-                      }}
+                      width={realDifferenceConfig?.width}
+                      height={realDifferenceConfig?.height}
+                      draggable={false}
                     />
                   </span>
                 </div>
@@ -1356,17 +1365,14 @@ export default function AttentionFocusTest({ isOpen, onClose }) {
                 >
                   <span
                     className="attention-difference-picture"
-                    style={{ "--attention-picture-ratio": focusRightPictureRatio }}
+                    style={{ "--attention-picture-ratio": focusPictureRatio }}
                   >
                     <img
                       src={currentFocusSet.right}
                       alt="Sağ resim"
-                      onLoad={(event) => {
-                        const image = event.currentTarget;
-                        if (image.naturalWidth > 0 && image.naturalHeight > 0) {
-                          setFocusRightPictureRatio(image.naturalWidth / image.naturalHeight);
-                        }
-                      }}
+                      width={realDifferenceConfig?.width}
+                      height={realDifferenceConfig?.height}
+                      draggable={false}
                     />
 
                     {foundDifferences.map((index) => {
@@ -1745,49 +1751,24 @@ export default function AttentionFocusTest({ isOpen, onClose }) {
 
             <div className="attention-result-cta">
               <h3>Sonucu uzman eğitmenle değerlendirin</h3>
-              <div className="attention-result-form">
-                <input
-                  placeholder="Veli adı soyadı"
-                  value={attentionFormData.parentName}
-                  onChange={(event) => setAttentionFormData({ ...attentionFormData, parentName: event.target.value })}
-                />
-                <input
-                  placeholder="Telefon"
-                  value={attentionFormData.phone}
-                  onChange={(event) => setAttentionFormData({ ...attentionFormData, phone: event.target.value })}
-                />
-                <input
-                  placeholder="Öğrencinin sınıfı"
-                  value={attentionFormData.studentClass}
-                  onChange={(event) => setAttentionFormData({ ...attentionFormData, studentClass: event.target.value })}
-                />
-                <input
-                  placeholder="Şehir"
-                  value={attentionFormData.city}
-                  onChange={(event) => setAttentionFormData({ ...attentionFormData, city: event.target.value })}
-                />
-              </div>
-              <div className="attention-result-actions">
-                <a
-                  className="attention-whatsapp-btn"
-                  href={`https://wa.me/905334789253?text=${encodeURIComponent(attentionWhatsappMessage)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  WhatsApp ile Bilgi Al
-                </a>
-                {showAttentionPhoneNumber ? (
-                  <strong className="attention-phone-number">0 533 478 92 53</strong>
-                ) : (
-                  <button
-                    type="button"
-                    className="attention-call-btn"
-                    onClick={() => setShowAttentionPhoneNumber(true)}
-                  >
-                    Telefonla Bilgi Al
-                  </button>
-                )}
-              </div>
+              <TestResultLeadForm
+                testType="attention"
+                formData={attentionFormData}
+                setFormData={setAttentionFormData}
+                whatsappMessage={attentionWhatsappMessage}
+                result={{
+                  level: `${selectedLevel.label} - ${selectedLevel.difficulty}`,
+                  average: averageResultPercent,
+                  items: resultItems.map((item) => ({ title: item.title.replace(/\n/g, " "), percent: item.percent })),
+                }}
+                classes={{
+                  form: "attention-result-form",
+                  actions: "attention-result-actions",
+                  whatsapp: "attention-whatsapp-btn",
+                  call: "attention-call-btn",
+                  phoneNumber: "attention-phone-number",
+                }}
+              />
             </div>
           </section>
         )}
@@ -3998,7 +3979,8 @@ const attentionStyles = `
 .attention-difference-grid .attention-difference-picture img {
   display: block;
   width: 100%;
-  height: 100%;
+  /* Same size as the hit map, so height follows width even where aspect-ratio is unsupported. */
+  height: auto;
   max-width: none;
   max-height: none;
   object-fit: fill;
@@ -4032,6 +4014,25 @@ const attentionStyles = `
 @media (max-width: 480px) {
   .attention-difference-grid .attention-difference-picture {
     --attention-picture-height: 260px;
+  }
+}
+/* FIXOKU: telefon ve tablette iki resim yan yana, ikisi de kaydırmadan görünür. */
+@media (max-width: 820px) {
+  .attention-difference-card .attention-difference-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .attention-difference-grid .attention-difference-picture {
+    --attention-picture-height: min(52vh, 460px);
+  }
+  .attention-difference-grid .attention-difference-image {
+    border-radius: 14px;
+  }
+  .attention-difference-picture .attention-found-mark,
+  .attention-difference-picture .attention-miss-mark {
+    width: 26px;
+    height: 26px;
+    font-size: 17px;
   }
 }
 

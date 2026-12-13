@@ -1,7 +1,12 @@
+import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import ContentCta from "../../components/content/ContentCta.jsx";
 import ContentPageLayout from "../../components/content/ContentPageLayout.jsx";
 import PageFaq from "../../components/seo/PageFaq.jsx";
+import {
+  AssessmentTestCards,
+  AssessmentTestExperience,
+} from "../../components/assessment/AssessmentTests.jsx";
 
 function TopicCard({ card }) {
   const content = (
@@ -84,7 +89,18 @@ function ContentSection({ section }) {
   );
 }
 
-export default function TopicHub({ articles = [], hub }) {
+export default function TopicHub({ articles = [], hub, showAssessmentTests = false }) {
+  if (showAssessmentTests) {
+    return (
+      <AssessmentTestExperience>
+        {({ openTest }) => <TopicHubContent articles={articles} hub={hub} onStartTest={openTest} />}
+      </AssessmentTestExperience>
+    );
+  }
+  return <TopicHubContent articles={articles} hub={hub} />;
+}
+
+function TopicHubContent({ articles = [], hub, onStartTest }) {
   const hasSeparateArticleGrid = Boolean(hub.cards?.length && articles.length);
   const primaryCards = hasSeparateArticleGrid ? articles : (hub.cards ?? articles);
   const categoryCards = (hub.cards ?? []).map((card) => {
@@ -97,7 +113,19 @@ export default function TopicHub({ articles = [], hub }) {
 
   return (
     <ContentPageLayout page={hub}>
-      {hub.sections.map((section) => <ContentSection key={section.id} section={section} />)}
+      {hub.sections.map((section, index) => (
+        <Fragment key={section.id}>
+          <ContentSection section={section} />
+          {onStartTest && index === 0 && (
+            <AssessmentTestCards
+              className="content-assessment-tests"
+              id="ucretsiz-testler"
+              onStartTest={onStartTest}
+              showCounter={false}
+            />
+          )}
+        </Fragment>
+      ))}
 
       {hub.showHubLinks !== false && (
         <section className="content-section content-hub-links" aria-labelledby={`${hub.slug ?? "topic"}-cards-title`}>

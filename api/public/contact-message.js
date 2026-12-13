@@ -4,7 +4,7 @@ import { queueAcceptedPublicOwnerEmail } from "../../src/server/domain/owner-pub
 import { getSmtpConfig } from "../../src/server/domain/email-outbox.js";
 import { cleanPreviewGateResponse } from "../../src/server/auth/preview-contract.js";
 
-const RECIPIENT = "destek@fixoku.com";
+const RECIPIENT = "info@fixoku.com";
 const SUBJECTS = new Set([
   "Öğrenci eğitimi hakkında bilgi almak istiyorum",
   "Fixoku Akademi eğitmeni olmak istiyorum",

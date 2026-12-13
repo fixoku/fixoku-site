@@ -30,6 +30,7 @@ const directMutationRoutes = [
   "api/paytr/callback.js",
   "api/platform-sign-in.js",
   "api/public/contact-message.js",
+  "api/public/test-result.js",
   "api/trainer-candidate.js",
 ];
 

@@ -146,7 +146,7 @@ export default function AppRoutes() {
         ))}
         <Route
           path={attentionFocusHub.path}
-          element={<TopicHub articles={attentionFocusArticles} hub={attentionFocusHub} />}
+          element={<TopicHub articles={attentionFocusArticles} hub={attentionFocusHub} showAssessmentTests />}
         />
         {attentionFocusArticles.map((article) => (
           <Route
@@ -157,7 +157,7 @@ export default function AppRoutes() {
         ))}
         <Route
           path={fixokuEducationHub.path}
-          element={<TopicHub articles={fixokuEducationArticles} hub={fixokuEducationHub} />}
+          element={<TopicHub articles={fixokuEducationArticles} hub={fixokuEducationHub} showAssessmentTests />}
         />
         {fixokuEducationArticles.map((article) => (
           <Route

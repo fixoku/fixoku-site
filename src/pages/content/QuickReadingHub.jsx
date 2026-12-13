@@ -2,5 +2,5 @@ import { quickReadingArticles, quickReadingHub } from "../../data/quickReadingCo
 import TopicHub from "./TopicHub.jsx";
 
 export default function QuickReadingHub() {
-  return <TopicHub articles={quickReadingArticles} hub={quickReadingHub} />;
+  return <TopicHub articles={quickReadingArticles} hub={quickReadingHub} showAssessmentTests />;
 }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { getNextReadingText } from "./utils/readingTextRotation.js";
 import { createAnonymousId, pushEvent } from "./martech/events.js";
+import TestResultLeadForm from "./components/assessment/TestResultLeadForm.jsx";
 
 function getReadingGradeKey(level, subLevel) {
   if (level === "ilkokul" && subLevel === "3-sinif") return "3";
@@ -66,7 +67,6 @@ export default function ReadingSpeedTest({ isOpen, onClose }) {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [formData, setFormData] = useState({ parentName: "", phone: "", studentClass: "", city: "" });
   const [readingWarning, setReadingWarning] = useState("");
-  const [showPhoneNumber, setShowPhoneNumber] = useState(false);
   const [readingFontSize, setReadingFontSize] = useState(18);
   const readingSessionId = useRef(null);
 
@@ -129,7 +129,6 @@ export default function ReadingSpeedTest({ isOpen, onClose }) {
     setQuestionIndex(0);
     setFormData({ parentName: "", phone: "", studentClass: "", city: "" });
     setReadingWarning("");
-    setShowPhoneNumber(false);
     setReadingFontSize(18);
   };
 
@@ -387,42 +386,33 @@ export default function ReadingSpeedTest({ isOpen, onClose }) {
 
             <div className="reading-lead-box">
               <h3>Sonucu uzman eğitmenle değerlendirin</h3>
-              <div className="reading-form-grid">
-                <input placeholder="Veli adı soyadı" value={formData.parentName} onChange={(e) => setFormData({ ...formData, parentName: e.target.value })} />
-                <input placeholder="Telefon" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} />
-                <input placeholder="Öğrencinin sınıfı" value={formData.studentClass} onChange={(e) => setFormData({ ...formData, studentClass: e.target.value })} />
-                <input placeholder="Şehir" value={formData.city} onChange={(e) => setFormData({ ...formData, city: e.target.value })} />
-              </div>
-              <div className="reading-cta-row">
-  <a
-  href={`https://wa.me/905334789253?text=${encodeURIComponent(
-    `Merhaba FixOku, ben ${formData.parentName || "veli"}. ${
+              <TestResultLeadForm
+                testType="reading"
+                formData={formData}
+                setFormData={setFormData}
+                whatsappMessage={`Merhaba Fixoku Akademi, ben ${formData.parentName || "veli"}. ${
       formData.city ? `Size ${formData.city} şehrinden yazıyorum.` : ""
     } Çocuğum için yaptığımız okuma testi sonucunda ${speed} kelime/dakika ve %${comprehension} anlama sonucu elde ettik. Bu seviyeye göre nasıl bir gelişim planı önerirsiniz? Detaylı bilgi almak isterim.
 
 *Velinin Adı Soyadı:* ${formData.parentName || "-"}
 *Telefon:* ${formData.phone || "-"}
 *Öğrencinin Sınıfı:* ${formData.studentClass || "-"}
-*Bulunduğumuz Şehir:* ${formData.city || "-"}`
-  )}`}
-  target="_blank"
-  rel="noreferrer"
->
-  WhatsApp ile Bilgi Al
-</a>
-
-  {showPhoneNumber ? (
-    <strong className="reading-phone-number">0 533 478 92 53</strong>
-  ) : (
-    <button
-      type="button"
-      className="reading-phone-btn"
-      onClick={() => setShowPhoneNumber(true)}
-    >
-      Telefonla Bilgi Al
-    </button>
-  )}
-</div>
+*Bulunduğumuz Şehir:* ${formData.city || "-"}`}
+                result={{
+                  level: [level, subLevel].filter(Boolean).join(" / "),
+                  speed,
+                  comprehension,
+                  correct: correctCount,
+                  total: totalQuestions,
+                }}
+                classes={{
+                  form: "reading-form-grid",
+                  actions: "reading-cta-row",
+                  whatsapp: "",
+                  call: "reading-phone-btn",
+                  phoneNumber: "reading-phone-number",
+                }}
+              />
             </div>
           </div>
         )}

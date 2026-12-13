@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ATTENTION_FOCUS_HUB_PATH,
@@ -202,6 +202,7 @@ function MobileIcon({ type }) {
     blog: <><path d="M5 4h14v16H5z" {...common} /><path d="M8 8h8M8 12h8M8 16h5" {...common} /></>,
     mail: <><path d="M3 6h18v12H3z" {...common} /><path d="M3 7l9 6 9-6" {...common} /></>,
     phone: <path d="M6 2h4l2 5-2 2a14 14 0 0 0 6 6l2-2 5 2v4c0 1-1 2-2 2C10 21 3 14 3 6c0-1 1-2 2-2Z" {...common} />,
+    whatsapp: <><path d="M20.2 11.8a8.3 8.3 0 0 1-12.6 7.1L3 20l1.2-4.3a8.4 8.4 0 1 1 16-3.9Z" {...common} /><path d="M9 8.4c-.6-.6-1 .3-1 1 0 2.5 3 5.4 5.5 5.7.7.1 2-.6 1.5-1.3l-1.5-1-1.1 1c-1.4-.6-2.1-1.4-2.7-2.7l.9-1.1Z" {...common} /></>,
   };
   return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">{icons[type] || icons.book}</svg>;
 }
@@ -221,6 +222,15 @@ function Header() {
   const [desktopActiveMenu, setDesktopActiveMenu] = useState("");
   const [mobileActiveMenu, setMobileActiveMenu] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
+  // On phones the floating WhatsApp launcher sits in the bottom nav's fourth slot;
+  // this opens the same support panel (no tracking fires until a WhatsApp link is chosen).
+  const openWhatsAppSupport = useCallback(() => {
+    const root = document.getElementById("fxw-root");
+    const launch = root?.querySelector(".fxw-launch");
+    if (launch && root.style.display !== "none") launch.click();
+    else navigate("/iletisim");
+  }, [navigate]);
   const [isAfterHero, setIsAfterHero] = useState(false);
   const mobileMenuButtonRef = useRef(null);
   const mobileDrawerRef = useRef(null);
@@ -460,7 +470,7 @@ function Header() {
         <div className="topbar-wrap">
           <div className="logo-floating">
             <Link to="/" className="logo-area" aria-label="Fixoku Ana Sayfa" onClick={closeMobileMenu}>
-              <img src={headerLogoSrc} alt="Fixoku Logo" className="site-logo" width="250" height="150" />
+              <img src={isHomePath ? "/logo-fixoku.webp" : "/siyah-logo-fixoku.webp"} alt="Fixoku Logo" className="site-logo" width="250" height="150" />
             </Link>
           </div>
 
@@ -557,6 +567,7 @@ function Header() {
         <Link to="/" className={location.pathname === "/" ? "is-active" : ""}><MobileIcon type="home" /><span>Ana Sayfa</span></Link>
         <Link to="/#testler" className={location.pathname === "/" && (location.hash === "#testler" || ["reading", "attention"].includes(new URLSearchParams(location.search).get("test"))) ? "is-active" : ""}><MobileIcon type="target" /><span>Testler</span></Link>
         <Link to={TRAINING_HUB_PATH} className={location.pathname.startsWith(TRAINING_HUB_PATH) ? "is-active" : ""}><MobileIcon type="book" /><span>Eğitimler</span></Link>
+        <button type="button" className="mobile-bottom-nav-wa" onClick={openWhatsAppSupport} aria-label="WhatsApp destek menüsünü aç"><MobileIcon type="whatsapp" /><span>WhatsApp</span></button>
       </nav>
 
       <style>{minifyInlineCss(`
@@ -925,7 +936,7 @@ function Header() {
             z-index: 1300;
             color: #23103d !important;
             animation: fixokuDrawerLeft .26s ease both;
-            background: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(246,250,255,0.68) 54%, rgba(255,244,237,0.72)) !important;
+            background: linear-gradient(145deg, rgba(255,255,255,0.98), rgba(246,250,255,0.97) 54%, rgba(255,244,237,0.98)) !important;
             backdrop-filter: blur(28px) saturate(180%) !important;
             -webkit-backdrop-filter: blur(28px) saturate(180%) !important;
             border-right: 1px solid rgba(255,255,255,0.78) !important;
@@ -1291,7 +1302,7 @@ function Header() {
             border-radius: 0 30px 30px 0;
             overscroll-behavior: contain;
             scrollbar-gutter: stable;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(247, 242, 252, 0.94) 60%, rgba(255, 244, 237, 0.96)) !important;
+            background: linear-gradient(155deg, #ffffff, #f7f2fc 60%, #fff4ed) !important;
             box-shadow: 26px 0 70px rgba(20, 0, 38, 0.28), inset -1px 0 0 rgba(255, 255, 255, 0.84) !important;
           }
 

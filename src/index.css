@@ -16257,3 +16257,67 @@ iframe {
 @media (prefers-reduced-motion: reduce) {
   .process-pin { animation: none; }
 }
+
+/* FIXOKU MOBILE UX R2 START */
+/* WhatsApp item in the bottom nav, styled like its siblings */
+.mobile-bottom-nav .mobile-bottom-nav-wa {
+  appearance: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #007a43;
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 850;
+  cursor: pointer;
+}
+.mobile-bottom-nav .mobile-bottom-nav-wa svg { width: 22px; height: 22px; }
+@media (max-width: 768px) {
+  .mobile-bottom-nav .mobile-bottom-nav-wa { min-height: 42px; border-radius: 14px; gap: 2px; font-size: 9.5px; line-height: 1.05; }
+  .mobile-bottom-nav .mobile-bottom-nav-wa svg { width: 18px; height: 18px; }
+}
+@media (max-width: 360px) and (max-height: 600px) {
+  .mobile-bottom-nav .mobile-bottom-nav-wa { min-height: 38px; border-radius: 12px; gap: 1px; font-size: 9px; }
+  .mobile-bottom-nav .mobile-bottom-nav-wa svg { width: 17px; height: 17px; }
+}
+
+/* Software section: keep the intro text above the decorative shapes */
+.fixoku-experience-head { position: relative; z-index: 5; }
+@media (max-width: 768px) {
+  .fixoku-bg-shape { display: none !important; }
+  .fixoku-experience-head p { text-shadow: 0 1px 3px rgba(40, 10, 80, 0.45); }
+
+  /* Laptop labels: centred, sized for the phone width */
+  .fixoku-label,
+  .label-left-top,
+  .label-left-bottom,
+  .label-right-top,
+  .label-right-bottom {
+    left: auto !important;
+    right: auto !important;
+    max-width: calc(100% - 8px) !important;
+    min-height: 46px !important;
+    padding: 0 18px !important;
+    font-size: 18px !important;
+    white-space: normal !important;
+    text-align: center;
+  }
+
+  .fixoku-experience-bottom h2 { font-size: 32px; overflow-wrap: normal; }
+
+  /* Social proof card: the avatar stack keeps its width */
+  .trusted-avatar-stack { flex-shrink: 0; }
+  .trusted-users-content { min-width: 0; }
+}
+
+/* Contact form placeholder uses the page font */
+.contact-form textarea { font-family: inherit; }
+/* FIXOKU MOBILE UX R2 END */

@@ -79,3 +79,10 @@
   color: #102c43 !important;
 }
 /* FIXOKU_WA_LAUNCHER_R3_END */
+/* FIXOKU MOBILE UX R2: on phones the launcher lives in the bottom nav (4th slot) */
+@media (max-width:1100px){
+body:has(.mobile-bottom-nav) #fxw-root .fxw-actions > .fxw-launch{display:none !important}
+body:has(.mobile-bottom-nav) #fxw-root{bottom:calc(84px + env(safe-area-inset-bottom)) !important}
+body:has(.mobile-bottom-nav) #fxw-root .fxw-panel{bottom:0 !important;max-height:calc(100dvh - 180px) !important}
+}
+body.fixoku-menu-open #fxw-root{display:none !important}

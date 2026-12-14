@@ -9,7 +9,7 @@ import {
   normalizeConsent,
 } from "./consent.js";
 import "./consent.css";
-import { consentAllowsGoogle, initializeGoogleRuntime, loadGoogleTagManager, updateGoogleConsent } from "./googleTagManager.js";
+import { initializeGoogleRuntime, loadGoogleTagManager, updateGoogleConsent } from "./googleTagManager.js";
 import { loadMetaPixel } from "./metaPixel.js";
 
 export default function ConsentManager() {
@@ -25,9 +25,10 @@ export default function ConsentManager() {
       setReceipt(stored);
       setDraft(stored.categories);
       updateGoogleConsent(stored.categories, window);
-      if (consentAllowsGoogle(stored.categories)) loadGoogleTagManager({ target: window, consent: stored.categories });
       loadMetaPixel({ target: window, consent: stored.categories });
     }
+    // Consent Mode: GTM her ziyaretçide yüklenir; izin yoksa "denied" kalır (çerezsiz ölçüm).
+    loadGoogleTagManager({ target: window, consent: stored?.categories });
     const onOpen = () => {
       setDraft(readConsent()?.categories || deniedConsent());
       setOpen(true);
@@ -61,7 +62,7 @@ export default function ConsentManager() {
     setReceipt(next);
     setDraft(next.categories);
     updateGoogleConsent(next.categories, window);
-    if (consentAllowsGoogle(next.categories)) loadGoogleTagManager({ target: window, consent: next.categories });
+    loadGoogleTagManager({ target: window, consent: next.categories });
     loadMetaPixel({ target: window, consent: next.categories });
     window.dispatchEvent(new CustomEvent("fixoku:consent-updated", { detail: next }));
     setOpen(false);

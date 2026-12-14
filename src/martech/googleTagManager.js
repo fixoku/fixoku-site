@@ -1,6 +1,6 @@
 import { consentModeValues, deniedConsent, normalizeConsent, readConsent } from "./consent.js";
 
-/** The browser has one Google entry point: a consent-gated GTM container. */
+/** The browser has one Google entry point: a GTM container running under Consent Mode (default denied). */
 export const GTM_CONTAINER_ID = typeof globalThis.__FIXOKU_GTM_ID__ === "string" ? globalThis.__FIXOKU_GTM_ID__ : "";
 export const GTM_SCRIPT_ID = "fixoku-google-tag-manager";
 
@@ -30,10 +30,12 @@ export function updateGoogleConsent(categories, target = globalThis) {
 
 export function loadGoogleTagManager({ target = globalThis, containerId = GTM_CONTAINER_ID, consent = readConsent()?.categories } = {}) {
   const browser = getTarget(target);
-  if (!containerId || !consentAllowsGoogle(consent) || !browser?.document?.createElement) return false;
+  if (!containerId || !browser?.document?.createElement) return false;
   initializeGoogleRuntime(browser);
-  // Direct callers and stored-consent reloads share the same synchronous sequence.
-  if (browser.__fixokuGoogleConsent !== JSON.stringify(consentModeValues(consent))) updateGoogleConsent(consent, browser);
+  // Google Consent Mode (gelişmiş): GTM izin olmadan da yüklenir. Varsayılan durum
+  // "denied" olduğundan Google etiketleri çerez yazmaz, yalnızca kimliksiz ping gönderir.
+  // Onay verilmişse aynı senkron sırada "update" uygulanır.
+  if (consent && browser.__fixokuGoogleConsent !== JSON.stringify(consentModeValues(consent))) updateGoogleConsent(consent, browser);
   if (browser.__fixokuGtmLoaded || browser.document.getElementById(GTM_SCRIPT_ID)) {
     browser.__fixokuGtmLoaded = true;
     return false;

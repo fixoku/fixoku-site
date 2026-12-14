@@ -128,7 +128,11 @@ export function pushEvent(event, properties = {}, options = {}) {
   const receipt = options.consent || readConsent();
   const canonicalEvent = normalizeEventName(event);
   const category = EVENT_CATEGORY[canonicalEvent] || EVENT_CATEGORY[event] || "analytics";
-  if (!hasConsent(category, receipt)) return { pushed: false, reason: "consent_required", event: null };
+  // Google Consent Mode (gelişmiş): olay izin olmadan da dataLayer'a gider. Google
+  // etiketleri izin "denied" iken çerez yazmadan, kimliksiz ping gönderir; atıf
+  // bilgisi (UTM vb.) createEvent içinde yalnızca analitik izniyle eklenir. Meta'ya
+  // iletim ise reklam izni olmadan hiç yapılmaz.
+  const consented = hasConsent(category, receipt);
   if (!CANONICAL_EVENTS.includes(event)) return { pushed: false, reason: "unsupported_event", event: null };
   if (options.onceKey) {
     const keys = target.__fixokuEventKeys instanceof Set ? target.__fixokuEventKeys : new Set();
@@ -141,10 +145,10 @@ export function pushEvent(event, properties = {}, options = {}) {
   target.dataLayer = Array.isArray(target.dataLayer) ? target.dataLayer : [];
   target.dataLayer.push(envelope);
   // Meta Pixel (metaPixel.js) installs this forwarder only after advertising consent.
-  if (typeof target.__fixokuMetaForward === "function") {
+  if (hasConsent("advertising", receipt) && typeof target.__fixokuMetaForward === "function") {
     try { target.__fixokuMetaForward(envelope); } catch { /* the pixel must never break the page */ }
   }
-  return { pushed: true, reason: "ok", event: envelope };
+  return { pushed: true, reason: consented ? "ok" : "consent_mode_cookieless", event: envelope };
 }
 
 export function installCanonicalTracking(target = globalThis) {

@@ -68,6 +68,8 @@
   .fixoku-gateway-card-heading p { font-size: clamp(16px, 3vw, 20px); }
   .fixoku-gateway-copy p { font-size: 15px; }
   .fixoku-gateway-preview figcaption { font-size: 13px; }
+  /* Mobilden yazılım paneline giriş yapılmıyor: mor kart tamamen gizlenir. */
+  .fixoku-gateway-card-purple { display: none; }
 }
 @media (max-width: 480px) {
   .fixoku-gateway-brand img { width: 135px; }
